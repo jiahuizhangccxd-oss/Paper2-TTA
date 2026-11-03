@@ -1,0 +1,188 @@
+{
+  "paper_id": "M03",
+  "title": "Smoothing the Shift: Towards Stable Test-Time Adaptation under Complex Multimodal Noises",
+  "group": "直接多模态 TTA/CTTA",
+  "counts_as_confirmed": true,
+  "selection_reason": "READING_GUIDE 第3/5组指定的复杂多模态污染工作；补查wild/mixed是否等于持续流，并核查IQR所需总迭代数与真实评分顺序。",
+  "related_questions": [
+    "Q001：在线适应的权限、数据流与状态边界",
+    "下一轮 Setting 讨论：模态质量/缺失、因果评价、跨域状态与计算预算"
+  ],
+  "prior_reading_scope": "已核对本地PDF前两页身份，读取摘要、方法与关键评估段落；位置：§3.2–3.4/PDF4–6、算法1/PDF6、§4/PDF7–9。未完成全文精读、附录系统核对或代码审查。",
+  "pages_read": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "appendix_scope": "附录A/B（PDF14–15）细读数据/缺失表示/IQR实现；C.1–C.3（16–18）定向读任务扩展和参数敏感性；其余结果页未逐表审查。",
+  "reading_status": "partial",
+  "reading_scope": "已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。",
+  "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\topic_survey_batch01_20261019\\library\\P01_dynamic_multimodal_balance\\R13_2025_Smoothing_the_Shift_Towards_Stable_Test_Time_Adaptation_under_Complex_Multimodal_Noises.pdf",
+  "pdf_sha256": "3a62011c35e1de5525325743126cf1541aac9d88052d43b232db445d57a4a08a",
+  "version": "publisher",
+  "authors": "Zirun Guo; Tao Jin",
+  "year": "2025",
+  "venue": "ICLR 2025",
+  "identity_note": "既有强标识/题录与PDF身份证据通过",
+  "task": {
+    "task": "主实验：音视频动作/声音事件单标签分类。附录另有文本-音频-视觉情感二分类、图文食物分类。[S1,S5]",
+    "raw_data": "Kinetics50：YouTube约10秒动作片段，50类，29204训练对/2466测试对；VGGSound：约10秒音视频对应片段。原始wav和预抽取图像路径按JSON一条记录配对。[S5,C3]",
+    "modalities": "主实验audio+video；弱OOD仅一模态污染，强OOD为Both、Vmiss、Amiss、Mix。缺失在论文中零向量替换。[S1,S5]",
+    "sample_unit": "一条原视频片段的音频及视觉帧，非工业设备连续波形窗口；当前代码eval取预抽10帧的中间帧，非全部视频帧序列。[C3]",
+    "input_type": "音频经Kaldi fbank、裁剪/补零及固定均值方差归一化；视觉为resize/center-crop/normalize后的RGB单帧。不是把原wav直接送模型。[C3]",
+    "input_shape": "代码默认音频[B,1024,128]（time×mel）；视觉[B,3,224,224]。CAV-MAE内部audio先unsqueeze并transpose成[B,1,128,1024]再patchify。此为静态默认配置证据，非实际运行测量。[C3]",
+    "output_type": "融合/单模态logits，softmax概率用于熵和KL；argmax分类用于accuracy。[S1,C1]",
+    "output_shape": "[B,C]，主实验C=50或309（代码main.py设置）；单模态logits同C。特征均值拼接的选择向量为[B,2D]，当前CAV-MAE D=768属代码默认。[C1,C3]",
+    "domains": "clean源训练集→人工corruption目标集；21弱OOD和4强OOD；mixed为人工混合类型与严重度/强OOD比例，不自动代表真实采集时间流。[S1,S3,S5]",
+    "permissions": "适应无源样本、无目标标签；固定源模型权重/输入归一化常数可用；无源原型/源memory要求被明确提出。代码可读取labels但仅评分；总目标batch数iters=len(loader)用于f(t)，需事先知道流长度。[S1,S2,C2,C3]"
+  },
+  "flow": {
+    "chain": "wav+frame文件/JSON配对→fbank与图像预处理→shuffle目标loader→三路（audioonly/multimodal/videoonly）编码→IQR和熵筛选→损失/一步更新→再forward同batch→评分。[C1–C3]",
+    "batch": "论文B=16/64对应Kinetics50/VGGSound；仓库main默认32，drop_last=False；未核对发布运行命令能否覆盖为论文值。音视频按记录配对，不存在代码级跨传感器同步校准证明。[S3,C2,C3]",
+    "ordering": "官方main.py shuffle=True；不是保留原采集顺序。论文wild描述混合污染，未证明时间相关工业流。[C2,S3]",
+    "domain_switch": "main.py每个corruption调用initiate新建模型、加载源checkpoint、新Adam；当前入口为逐corruption重置。论文mixed是混合域数据集实验，不等于跨域无reset的CTTA。[C2,S3]",
+    "repetition": "train.py range(1)一遍loader；一个batch在适应/评分中多次forward。未见目标样本回放buffer；同基础视频可产生不同corruption副本用于不同实验。[C1,C2]",
+    "access": "IQR由当前batch拼接表示逐维min/max插值得Q1/Q3（附录B），非全目标特征统计；模型参数/Adam跨当前loader batch保留。[S2,S5,C1]",
+    "predict_update_evaluate": "实际代码先得到三路logits、更新，再用更新后outputs2重新预测；train.py:66评分outputs[1]。论文Alg1未明确最终评分哪次预测，因此不能与MiDl严格predict-before-update直接等同。[C1,C2]",
+    "future_access": "筛选统计未用未来样本，但f(t)=t/iter和MIS截止iter/2需要已知总迭代数。它与无限未知长度流不同；未查到无标签选模/未知流长替代实现。[S2,C2]",
+    "example": "示意：到达16个音视频对，三路forward→若IQR+熵筛出5个，只用这5个反馈更新LayerNorm→再对全部16个forward并计分。示意数16/5不对应复现实验。"
+  },
+  "update": {
+    "source_training": "使用源训练集上预训练/微调CAV-MAE；本轮未审查源训练代码和权重来源内部配置。[S3,C2]",
+    "initialization": "每corruption从源checkpoint重建模型和Adam；steps默认1。无teacher/EMA。[C1,C2]",
+    "trainable": "论文归一化affine；当前代码只收集nn.LayerNorm的weight、bias。[S3,C1]",
+    "frozen": "configure_model先全冻结再打开LayerNorm；融合attention/分类头的非LN参数冻结。[C1]",
+    "normalization": "LayerNorm没有BN式running_mean/var跨batch更新；输入归一化固定源常数。代码注释“force batch statistics”不能当BN统计更新事实。[C1,C3]",
+    "loss_feedback": "筛选交集：IQR逐维稳定比例与低多模态熵+较高单模态熵；指数熵权重×（融合熵+λ两模态KL共享）；另有类别平衡负熵（附录B）。强OOD仅前半迭代MIS，弱OOD论文称全程。[S2,S3,S5]",
+    "forward_backward_steps": "当前代码每batch 3次adapt forward+1次update后forward；有选中样本才1 backward/Adam step。4次是源码调用计数，非FLOPs/实测时间等价。steps可配置循环，默认1。[C1]",
+    "state": "LN参数、Adam一二阶矩、AMP scaler跨batch保留；t和iters控制筛选/MIS。无显式样本memory/原型。[C1,C2]",
+    "reset": "当前main入口每corruption重建；episodic参数虽存储却未在SuMi.forward使用，不能据其名字推断reset。[C1,C2]",
+    "skip_trigger": "筛选后的entropy为空跳过backward/optimizer，仍执行更新后评分forward。[C1]",
+    "pseudocode": "按当前固定commit还原（不当成论文统一协议）：\nfor corruption in list:\n  model <- source_checkpoint; freeze_except_LayerNorm; Adam <- fresh\n  loader <- paired_target(shuffle=True); T <- len(loader)\n  for t, batch in enumerate(loader):\n    logitsA, logitsAV, logitsV, features <- three_forwards(batch)\n    ids <- IQR_minmax_interpolation(features,t/T) intersect entropy_filters\n    if ids nonempty:\n      L <- weighted_entropy + early_MIS + class_balance\n      backward(L); Adam.step()\n    logits_after <- forward(model,batch)\n    evaluate(logits_after, held_out_labels)\n[S2,C1,C2]"
+  },
+  "evaluation": {
+    "split_leakage": "clean训练/目标test分离；多corruption共享同基础视频，跨corruption平均不是独立对象数。人工帧/音频噪声≠设备工况漂移；未核对视频重复、采集主体泄漏。[S3,S5]",
+    "model_selection": "正文给固定阈值/系数，附录有敏感性曲线；没有明确独立无标签验证/调参划分，不能标记严格无目标标签选模已证实。[S3,S5]",
+    "metrics_seeds_repeats": "论文accuracy，5 seeds均值±std；当前代码每batch accuracy先round再等权平均，最后不满batch权重与逐样本准确率不同。main/train入口未见5-seed循环。[S3,C2]",
+    "budget": "三路熵/特征选择+更新后forward+反向；总预算应计4 forward调用、LN梯度、IQR以及已知总流长；未有统一墙钟/峰值显存/能源报告。[C1,C2]",
+    "boundary": "支持所测人工音视频污染/缺失及附录情感/图文任务的特定结果；不能直接证明未知边界单遍CTTA、类别先验变化、模态不同步或工业传感器漂移有效。"
+  },
+  "evidence": [
+    {
+      "id": "S1",
+      "level": "论文明确说明",
+      "claim": "任务/源目标权限/weak与strong OOD定义",
+      "location": "PDF4 §3.1"
+    },
+    {
+      "id": "S2",
+      "level": "论文明确说明",
+      "claim": "IQR、熵筛选、MIS、归一化更新与算法",
+      "location": "PDF4–7 §3.2–3.4；Eq3–8；PDF6 Algorithm1"
+    },
+    {
+      "id": "S3",
+      "level": "论文明确说明",
+      "claim": "数据、优化器、阈值、batch、5seeds、single/mixed-domain实验",
+      "location": "PDF7–9 §4.1–4.2；Tables1–4；Figs4–6"
+    },
+    {
+      "id": "S5",
+      "level": "论文明确说明",
+      "claim": "数据单位、零缺失、IQR插值、类别平衡、附录任务扩展",
+      "location": "PDF14–18 Appendix A/B/C.1–C.3"
+    },
+    {
+      "id": "C1",
+      "level": "代码已证实",
+      "claim": "三适应forward+更新后评分forward、筛选、仅LN、skip",
+      "location": "code/zrguo__SuMi/src/sumi.py:29–37,47–109,112–155；forward_and_adapt/configure_model"
+    },
+    {
+      "id": "C2",
+      "level": "代码已证实",
+      "claim": "每域新源模型/optimizer、shuffle、一遍及update后评价",
+      "location": "code/zrguo__SuMi/main.py:143–159；train.py:11–38,41–76；initiate/train_model"
+    },
+    {
+      "id": "C3",
+      "level": "代码已证实",
+      "claim": "张量shape/单帧选择/音频预处理/默认类别与统计",
+      "location": "code/zrguo__SuMi/main.py:29–55,99–138；dataloader.py:103–125,166–229,274–319；models/cav_mae.py forward_eval"
+    }
+  ],
+  "code_checks": {
+    "status": "静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。",
+    "repositories": [
+      "https://github.com/zrguo/SuMi"
+    ],
+    "files": [
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\README.md",
+        "read_scope": "完整；官方仓库关系",
+        "sha256": "2f5a0022e80621c9eecd429c9f2ed76464bde76fb21ae51ee6ecada46510f968"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\LICENSE",
+        "read_scope": "完整；MIT",
+        "sha256": "acb28f0c6ad384cb200466502930248a8b857ce5903997b8de89ba27ec2ae0bb"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\main.py",
+        "read_scope": "12–163：默认配置/loader/域循环",
+        "sha256": "4655b7bc5f153ef5628c7f619dbf7b03bbd8fb4e7227bc91984e37931471da78"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\train.py",
+        "read_scope": "完整：模型初始化、循环、评分",
+        "sha256": "4f37acceb7afcdfb53360de16b8f35d690ce1eaa6a3cd70344b119c38f9e6b4a"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\src\\sumi.py",
+        "read_scope": "完整：筛选、损失、更新与LN配置",
+        "sha256": "5f1d25871cac1671b9b13ca88d5d66f30ebd0c5c65e92bd684a1f546bd449128"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\dataloader.py",
+        "read_scope": "103–125,166–229,274–319：读取/预处理/返回值",
+        "sha256": "57a3baa482b66dc8023684cd803a4c4e6b7a329af9940e8c683d43531bcc9539"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\zrguo__SuMi\\models\\cav_mae.py",
+        "read_scope": "CAVMAEFT/forward_eval：输入patch与输出；未审查预训练decoder",
+        "sha256": "415f13cc5430307e5423a4105cfdd94c87e07602556030df8bc20432708d9de2"
+      }
+    ],
+    "commit": "d0c08a855c4401e5b6a820bbd772852eaa78f40e",
+    "commit_date": "2025-03-05T03:03:02Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "discrepancies": [
+      "论文Eq6的KL方向为unimodal||mixture，而代码F.kl_div(log_unimodal, mixture)实现mixture||unimodal。论文Eq4用单模态熵加和；代码75行除以(1+mu)，阈值标度不同。论文默认γu=e^-1；代码构造默认e/10，且train.py未传论文值。",
+      "论文weak OOD全程MIS、strong前半程；当前实现92行统一t<0.5*iters。",
+      "论文β=0.6/0.9；当前69行固定0.6，λ等默认与论文是否匹配未逐运行脚本确认；论文Alg1 quantile与附录B/代码min–max插值不是常规样本分位数估计，已保留其实际定义。",
+      "论文没有明确评分时序；代码使用更新后的同batch输出，且batch均值等权。"
+    ]
+  },
+  "open_questions": [
+    "发布默认超参数与论文实验命令的对应关系；weak/strong模式是否另有未发布入口。",
+    "未知长度流如何设iter和t0；是否允许事先获知完整目标长度。",
+    "混合比例/严重度的样本具体生成与shuffle种子，当前仅检查论文描述与公开单域入口。",
+    "独立无标签选模、时间相关真实流、长期回访遗忘、峰值内存尚无本轮充分证据。"
+  ]
+}

@@ -1,0 +1,163 @@
+﻿PaperID,标题,独立作品计数状态,组别,本轮实读PDF页节,附录范围,阅读状态,实际阅读范围,代码核查状态,固定commit,版本限制,本地PDF项目相对路径
+DOC001,Tent: Fully Test-Time Adaptation by Entropy Minimization,已确认独立作品,经典TTA/连续流基线（不属于近两年新增）,本轮PDF pp.3–5（§3、§4、§4.1），p13（附录A/B）；既有精读笔记用于背景，未声称本轮重读全部15页。,本轮读p13的附录A/B，p14–15图示未重新逐图核对。,partial,本轮为协议定向阅读，未据生成证据卡升级为全文精读。,已静态检查官方示例的适应/重置/评价入口；外部RobustBench loader/accuracy未逐文件核对；无运行。,e9e926a668d85244c66a6d5c006efbd2b82e83e8,,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R31_2021_Tent_Fully_Test_time_Adaptation_by_Entropy_Minimization.pdf
+EP68,Realistic Evaluation of Test-Time Adaptation: Unsupervised Model Selection,已确认独立作品,权限、评价与选模,"1
+2
+3
+4
+5
+6
+7
+8
+9
+11
+12",读PDF p11–12全部实验设置、数据集、batch表3、运行时间表4；p9–11参考文献仅查关联，不逐篇追溯。,partial,定向阅读正式版任务/方法分类/选模/实验/结果讨论及关键附录，静态读官方当前提交主要评价、Tent、base、预处理与模型接口；未逐个复核其余六方法实现、未重现结果。未标全文精读。,已静态检查官方当前commit部分文件；未运行、未安装、未前向。,69501de496fcbed478e8bd61895750278f0daa55,VISAPP2026正式PDF，12页，论文页75–86。作者仓库README引用较长题名，作为代码关系记录不改正式题录。[S11],papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R99_2026_Realistic_Evaluation_of_Test_Time_Adaptation_Unsupervised_Model_Selection.pdf
+Compute_eval,Evaluation of Test-Time Adaptation Under Computational Time Constraints,已确认独立作品,权限、评价与计算预算,"1
+2
+3
+4
+5
+6
+7
+8
+9
+12
+13
+14
+15
+16",读PDF p12 A.1在线计时及B.1；p13–14 batch/3seed/11orders；p15 C单模型、D架构与p16表图；p10–11参考文献非逐项核查。,partial,已定向读正式版任务、协议、全部主要实验讨论及关键附录；静态检查官方当前commit的evaluation/dataloader/config/Tent/CoTTA/Basic。未读完15适配器或发布配置，未复现实验，保持partial。,已静态检查官方作者repo当前commit部分文件；未执行/安装/前向。,8e21fad470f6bc4cd9a55cf52e3e0adb6f78bc65,ICML2024/PMLR235正式16页；arxiv2304.04795旧标题Revisiting…与此为同作品，不重复计选样。早于本轮近24月窗口，作为经典评价参照。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R24_2024_Evaluation_of_Test_Time_Adaptation_Under_Computational_Time_Constraints.pdf
+BoTTA,BoTTA: Benchmarking On-device Test Time Adaptation,已确认独立作品,权限、评价与端侧预算,"1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12",预印本无单列附录；读p1–12全部正文、设置及结果讨论。p13–14参考文献仅定位TTAB/既有方法，不逐篇核验；正式版PDF未读。,partial,定向读2025-04-16 arxivv2主体p1–12（含§2.3、§4全部、§5–9协议和结果、§10–11局限性解释）；没有官方源码检查、正式版全文对照或复现。保留partial。,未核验源码；只有官方代码声明和2026-10-29 API404记录。不能写代码已证实。,未取得,"作品正式SenSys2026、DOI10.1145/3774906.3800498；本卡实读2025 arxiv2504.10149v2（14页），只记录该版证据；正式版13页/UCI-HAR等扩充未据此混入。独立作品只计1篇。[S1,S22]",papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R28_2026_BoTTA_Benchmarking_On_device_Test_Time_Adaptation.pdf
+CoTTA,Continual Test-Time Domain Adaptation,已确认独立作品,经典TTA/连续流基线（不属于近两年新增）,"PDF pp.1,3–8：§3.1–3.2、Algorithm1、§4.1–4.5、Tables2–6。",本地11页为正式主文+参考文献；论文提及supplement未在该文件中，本轮未取得/核查额外supplement和分割实现。,partial,本轮为协议定向阅读，未据生成证据卡升级为全文精读。,官方CIFAR核心、loader、evaluation和config已静态核查；ImageNet/segmentation未核。,c212a204b32be4005092e4323105a24a29ad2952,,papers/P0_must_read/P02_2022_CVPR_CoTTA_Wang_et_al.pdf
+NOTE,NOTE: Robust Continual Test-time Adaptation Against Temporal Correlation,已确认独立作品,经典TTA/连续流基线（不属于近两年新增）,"PDF pp.1,3–10；p14 checklist（种子0/1/2）；未逐读11–13参考文献。",本地14页没有正文引用的Appendix A；其数据窗口shape和完整硬件/超参数细节不能从该文件补造。,partial,本轮为协议定向阅读，未据生成证据卡升级为全文精读。,官方视觉NOTE/IABN/PBRS/预加载/评价/配置已静态核查；没有HARTH/ExtraSensory/KITTI实现核验。,a714a2a2a9406903ba787b0bc240a95dd0342de5,,papers/P0_must_read/P03_2022_NeurIPS_NOTE_Gong_et_al.pdf
+M03,Smoothing the Shift: Towards Stable Test-Time Adaptation under Complex Multimodal Noises,已确认独立作品,直接多模态 TTA/CTTA,"1
+3
+4
+5
+6
+7
+8
+9
+14
+15
+16
+17
+18",附录A/B（PDF14–15）细读数据/缺失表示/IQR实现；C.1–C.3（16–18）定向读任务扩展和参数敏感性；其余结果页未逐表审查。,partial,已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。,静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。,d0c08a855c4401e5b6a820bbd772852eaa78f40e,历史计划版本说明保存在historical_citation_note。本轮已从https://proceedings.iclr.cc/paper_files/paper/2025/file/065e259a1d2d955e63b99aac6a3a3081-Paper-Conference.pdf取得publisher副本，18 PDF页；前两页题名/作者身份通过。正式发表年与预印本首发年分开；没有逐字比对其他正式/预印本版本，不宣称版本内容等同。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R13_2025_Smoothing_the_Shift_Towards_Stable_Test_Time_Adaptation_under_Complex_Multimodal_Noises.pdf
+M05,Test-Time Adaptation for Combating Missing Modalities in Egocentric Videos,已确认独立作品,直接多模态 TTA/CTTA,"1
+3
+4
+5
+6
+7
+8
+10
+14
+15",附录A/B.1–B.3（PDF14–15）细读完整模态更新理由、优化/种子；其余附录结果与所有架构训练细节未逐项审查。,partial,已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。,静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。,49ecb07108a69c950c944507b6f71b496d8fcac0,历史计划版本说明保存在historical_citation_note。本轮已从https://proceedings.iclr.cc/paper_files/paper/2025/file/cdd0640218a27e9e2c0e52e324e25db0-Paper-Conference.pdf取得publisher副本，20 PDF页；前两页题名/作者身份通过。正式发表年与预印本首发年分开；没有逐字比对其他正式/预印本版本，不宣称版本内容等同。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R15_2025_Test_Time_Adaptation_for_Combating_Missing_Modalities_in_Egocentric_Videos.pdf
+NMM01,Audio-Visual Continual Test-Time Adaptation without Forgetting,已确认独立作品,直接多模态 TTA/CTTA,"1
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15",所获18页会议版PDF未见独立附录，PDF15–18为结论/参考文献；方法§3–4与实验§5重点定向细读，未逐项核所有引用。,partial,已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。,未取得代码；2026-10-29 GitHub REST repository/commits/tree返回404。未声称检查过代码。 另已读取PDF1给出的官方项目页，HTML92行仍指向同一GitHub地址，未发现迁移入口。,None,,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R21_2026_Audio_Visual_Continual_Test_Time_Adaptation_without_Forgetting.pdf
+EM05,Decoupling Stability and Plasticity for Multi-Modal Test-Time Adaptation,已确认独立作品,直接多模态 TTA/CTTA,"1
+3
+4
+5
+6
+7
+8",本地10页author_manuscript标记CVPR2026页15020起；方法/实验主体已读，未找到本文件独立附录，未取supplement，不当完整附录已读。,partial,已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。,静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。,f43db39556d9bf14e96b83ea783bb41194a6e97b,,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R104_2026_Decoupling_Stability_and_Plasticity_for_Multi_Modal_Test_Time_Adaptation.pdf
+IND-D08,DiagConTA: Continual Test-Time Domain Adaptation for Industrial Fault Diagnosis Under Dynamic Working Conditions,已确认独立作品,工业真实数据与适配约束,"1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12",SI未取得，未读Algorithm S.1、Tables S.1/S.3–S.5及额外数据集/ResNet32结果。,partial,重读12页正文，重点§III–IV/PDF4–11、§V/PDF11–12；核对FFT输入、Top-k域级访问、SR/PGCA、阶段后准确率矩阵与选模描述。未取得SI；候选PHMT仓库仅静态检查，方法与最终论文的对应未确认。,候选仓库部分静态核查；未确认最终论文官方实现/分支，不能标官方复现完成。,48541657ba8a68e1d8c7dc22c3278cdfd92d3128（git ls-remote HEAD）,本轮使用既有publisher文件；题录、全文、PDF身份与阅读状态分开。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R108_2026_DiagConTA_Continual_Test_Time_Domain_Adaptation_for_Industrial_Fault_Diagnosis_Under_Dynamic_Working_Conditions.pdf
+IND02,TARD: Test-time domain adaptation for robust fault detection under evolving operating conditions,已确认独立作品,工业真实数据与适配约束,"1
+2
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+34
+35
+36
+37
+39
+40
+41
+42
+43
+44
+45",本文件无独立appendix段；已读52页版本的新增合成高维例§5.4与§6局限；正式版本/补充文件未取得核对。,partial,实际定向读arXiv2507.16354v2：PDF1–2、14–30、34–37、39–45，重点§3/4、Algorithm1、§5.1–5.4、§6；p21评分公式渲染核对，p22架构段核查。未逐页读52页，相关工作及全部参考文献未系统检查；未查到可确认官方代码。,无本地对应代码；公开检索未确认作者官方实现，不以第三方博客填补。,未确认,既有文件为preprint；正式DOI题录已映射，但未逐字比较正式PDF，不能把本文件标publisher。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R30_2026_TARD_Test_time_domain_adaptation_for_robust_fault_detection_under_evolving_operating_conditions.pdf
+IND-D21,Practical Test-Time Domain Adaptation for Industrial Condition Monitoring by Leveraging Normal-Class Data,已确认独立作品,工业真实数据与适配约束,"1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16",已读AppendixA图A1/A2（PDF15–16）；没有补充代码/完整AutoML配置。,partial,定向读PDF1–13正文任务/方法/实验/讨论，p14数据声明，p15–16 AppendixA图A1/A2；图3/p9及附录图渲染核对。参考文献p17–19未逐条检查；未取得论文官方代码。,没有本地对应论文代码，公开检索未确认官方实现；未声称完成代码核验。,未确认,本轮使用既有publisher文件；题录、全文、PDF身份与阅读状态分开。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R109_2025_Practical_Test_Time_Domain_Adaptation_for_Industrial_Condition_Monitoring_by_Leveraging_Normal_Class_Data.pdf
+TS-T09,CANDI: Curated Test-Time Adaptation for Multivariate Time-Series Anomaly Detection Under Distribution Shift,已确认独立作品,连续时间序列与异常检测,"1
+2
+3
+4
+5
+6
+7
+10
+11
+12
+13
+14
+15",已读PDF10–15 Supplemental：L10/batch256、last20%normal validation、SWaT5倍downsample、1/5steps、hard/mod各缓存≥16、SGD与grid、Table6–11和局限。,partial,实际读PDF1–7正文方法实验、10–15全部补充Dataset/Implementation/鲁棒性/TSB-AD/局限；p8–9参考文献未逐条检查。静态读官方kimanki/CANDI固定commit28c9679…的dataset/loader、MLP forward、FPM/adapt、predict/evaluation、config/示例sh与LICENSE；未执行代码，未系统核查TimesNet和TSB-AD分支。,官方论文p1明确GitHub链接；固定commit必要MLP/FPM/predict/loader/config路径已静态核查。未运行、未核查全部TimesNet/TSB-AD分支、未复现实验。,28c9679e503832f59e351208cde63657fcb51cad（git ls-remote HEAD；所有raw URL固定此SHA）,既有文件为preprint；正式DOI题录已映射，但未逐字比较正式PDF，不能把本文件标publisher。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R118_2026_CANDI_Curated_Test_Time_Adaptation_for_Multivariate_Time_Series_Anomaly_Detection_Under_Distribution_Shift.pdf
+M02,Test-Time Selective Adaptation for Uni-Modal Distribution Shift in Multi-Modal Data,待映射补充，不计确认数,直接多模态 TTA/CTTA,"1
+3
+4
+5
+6
+7
+16
+17",附录C/D/E（PDF16–17）定向读路由趋势、超参/平衡损失；理论证明附录未逐步审查。,partial,已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。,静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。,af7d4e7547465d18f121a45e23a6ab0b715dce1a,历史计划版本说明保存在historical_citation_note。本轮已从https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25ch/chen25ch.pdf取得publisher副本，17 PDF页；前两页题名/作者身份通过。正式发表年与预印本首发年分开；没有逐字比对其他正式/预印本版本，不宣称版本内容等同。,papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/R12_2025_Test_Time_Selective_Adaptation_for_Uni_Modal_Distribution_Shift_in_Multi_Modal_Data.pdf

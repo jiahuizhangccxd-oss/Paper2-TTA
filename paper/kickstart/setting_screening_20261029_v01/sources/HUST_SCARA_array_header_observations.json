@@ -1,0 +1,226 @@
+[
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_05Hz_6_data.npy",
+    "bytes": 31457408,
+    "shape": [
+      480,
+      2048,
+      4
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_05Hz_6_label.npy",
+    "bytes": 3968,
+    "shape": [
+      480
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_10Hz_6_data.npy",
+    "bytes": 31457408,
+    "shape": [
+      480,
+      2048,
+      4
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_10Hz_6_label.npy",
+    "bytes": 3968,
+    "shape": [
+      480
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_20Hz_6_data.npy",
+    "bytes": 31457408,
+    "shape": [
+      480,
+      2048,
+      4
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_20Hz_6_label.npy",
+    "bytes": 3968,
+    "shape": [
+      480
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_30Hz_6_data.npy",
+    "bytes": 31457408,
+    "shape": [
+      480,
+      2048,
+      4
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\HUST_motor_2048\\HUST_30Hz_6_label.npy",
+    "bytes": 3968,
+    "shape": [
+      480
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_0kg_4000r_e1600Hz_v1600Hz_data.npy",
+    "bytes": 14745728,
+    "shape": [
+      200,
+      1024,
+      9
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_0kg_4000r_e1600Hz_v1600Hz_label.npy",
+    "bytes": 1728,
+    "shape": [
+      200
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_3kg_4000r_e1600Hz_v1600Hz_data.npy",
+    "bytes": 14745728,
+    "shape": [
+      200,
+      1024,
+      9
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_3kg_4000r_e1600Hz_v1600Hz_label.npy",
+    "bytes": 1728,
+    "shape": [
+      200
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_6kg_4000r_e1600Hz_v1600Hz_data.npy",
+    "bytes": 14745728,
+    "shape": [
+      200,
+      1024,
+      9
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_6kg_4000r_e1600Hz_v1600Hz_label.npy",
+    "bytes": 1728,
+    "shape": [
+      200
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_9kg_4000r_e1600Hz_v1600Hz_data.npy",
+    "bytes": 14745728,
+    "shape": [
+      200,
+      1024,
+      9
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header only"
+  },
+  {
+    "path": "D:\\数据集\\机器人数据集\\SCARA_datasets\\electrical_vibration_1600Hz_vib\\第1批\\4000r\\1600Hz_elc\\SCARA_9kg_4000r_e1600Hz_v1600Hz_label.npy",
+    "bytes": 1728,
+    "shape": [
+      200
+    ],
+    "dtype": "float64",
+    "fortran_order": false,
+    "read_scope": "NPY header plus first four label entries only; no frequency/count/statistical analysis",
+    "first_four_label_entries": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]

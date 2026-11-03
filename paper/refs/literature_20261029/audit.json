@@ -1,0 +1,172 @@
+{
+  "date": "2026-10-29",
+  "objective": "100 recent TTA/CTTA-first literature records, no method design/experiments",
+  "selection": {
+    "records": 100,
+    "new_discoveries": 90,
+    "previously_listed_or_recommended": 10,
+    "membership_breakdown": {
+      "existing_master_list": 2,
+      "new_discovery": 90,
+      "historical_recommendation": 6,
+      "existing_library": 2
+    },
+    "groups": {
+      "TTA/CTTA主线与协议": 70,
+      "多模态/VLM测试时适应": 1,
+      "直接多模态TTA/CTTA（历史推荐）": 7,
+      "直接多模态TTA/CTTA": 8,
+      "工业故障/异常检测TTA/CTTA": 8,
+      "传感时序TTA（权限边界对照）": 6
+    },
+    "metadata_verified_records": 100,
+    "valid_local_pdf_copies": 95,
+    "missing_fulltexts": 5,
+    "pdf_reading_scope": {
+      "partial": 95,
+      "abstract_only": 5
+    },
+    "native_confirmed_identity_references": 60,
+    "native_pending_identity_references": 40,
+    "verified_arxiv_aliases_pending_canonical_registration": 19,
+    "read_only_verified_identity_counts": {
+      "confirmed_independent_works": 79,
+      "project_references": 100,
+      "valid_local_pdf_copies": 95,
+      "identity_review_references": 21,
+      "identity_count_exact": false,
+      "works_with_valid_local_pdf": 74,
+      "works_without_valid_local_pdf": 5,
+      "fulltext_acquired_references": 95,
+      "total_references": 100,
+      "selected_unique_papers": 79,
+      "downloaded_unique_papers": 74,
+      "project_pdfs": 95,
+      "missing_unique_papers": 5,
+      "missing_references": 5
+    },
+    "missing": [
+      {
+        "key": "M10",
+        "rid": "R20",
+        "title": "Adapt-then-fuse: Instance feature adaptation for multi-modal test-time adaptation",
+        "reason": "ScienceDirect正式页HTTP403；公开检索未定位可核验的合法全文。仅保留正式出版入口，不购买、不绕过访问限制。",
+        "landing_url": "https://www.sciencedirect.com/science/article/pii/S0950705126011536"
+      },
+      {
+        "key": "EM02",
+        "rid": "R101",
+        "title": "STA: Spatio-temporal alignment for multimodal test-time adaptation",
+        "reason": "正式ScienceDirect页403；公开SSRN作者预印本入口403。未取得合格全文，不绕过限制。",
+        "landing_url": "https://www.sciencedirect.com/science/article/pii/S0950705126012694"
+      },
+      {
+        "key": "EM03",
+        "rid": "R102",
+        "title": "Analytic Continual Test-Time Adaptation for Multi-Modality Corruption",
+        "reason": "ACM正式页403、PDF入口TLS交付失败。旧arXiv2410.22373v1五作者与正式七作者不同，未把旧文件冒充正式七作者版。",
+        "landing_url": "https://dl.acm.org/doi/10.1145/3746027.3755545"
+      },
+      {
+        "key": "papers/topic_survey_batch01_20261019/library#R01",
+        "rid": "R01",
+        "title": "A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions",
+        "reason": "公开正式入口未交付全文；SSRN 5142091摘要入口HTTP403，未登录/绕过；SSRN与正式版全文等同性未确认。保留正式DOI及SSRN补全线索。",
+        "landing_url": "https://linkinghub.elsevier.com/retrieve/pii/S089360802501072X"
+      },
+      {
+        "key": "papers/topic_survey_batch01_20261019/library#R02",
+        "rid": "R02",
+        "title": "A test-time adaptation method using evidential deep learning for online machinery fault diagnosis",
+        "reason": "ScienceDirect文章页HTTP403；检索未定位可确认作者公开全文。不将摘要/网页作为PDF。",
+        "landing_url": "https://linkinghub.elsevier.com/retrieve/pii/S0950705125018696"
+      }
+    ]
+  },
+  "primary_library": {
+    "confirmed_independent_works": 77,
+    "project_references": 119,
+    "valid_local_pdf_copies": 110,
+    "identity_review_references": 42,
+    "identity_count_exact": false,
+    "works_with_valid_local_pdf": 68,
+    "works_without_valid_local_pdf": 9,
+    "fulltext_acquired_references": 110,
+    "total_references": 119,
+    "selected_unique_papers": 77,
+    "downloaded_unique_papers": 68,
+    "project_pdfs": 110,
+    "missing_unique_papers": 9,
+    "missing_references": 9
+  },
+  "incremental_a_library": {
+    "confirmed_independent_works": 2,
+    "project_references": 3,
+    "valid_local_pdf_copies": 2,
+    "identity_review_references": 0,
+    "identity_count_exact": true,
+    "works_with_valid_local_pdf": 2,
+    "works_without_valid_local_pdf": 0,
+    "fulltext_acquired_references": 2,
+    "total_references": 3,
+    "selected_unique_papers": 2,
+    "downloaded_unique_papers": 2,
+    "project_pdfs": 2,
+    "missing_unique_papers": 0,
+    "missing_references": 1
+  },
+  "primary_new_library_references_this_session": 109,
+  "protection": {
+    "original_pdf_files": 21,
+    "original_pdf_sha256_unchanged": true,
+    "installed_skill_source_files": 32,
+    "installed_skill_unchanged": true,
+    "no_original_pdf_or_verification_report_overwritten": true,
+    "missing_csv_exact_manifest_subset": true,
+    "pdf_verification_is_last_csv_column": true,
+    "changed_original_files": [
+      "docs/00_research_questions.md",
+      "docs/01_paper_list.md",
+      "docs/03_reading_notes.md",
+      "papers/00_index.md",
+      "papers/curator_real_incremental_20261019/library_a/CURATION_OVERVIEW.md",
+      "papers/curator_real_incremental_20261019/library_a/manifest.csv",
+      "papers/curator_real_incremental_20261019/library_a/missing.csv",
+      "papers/curator_real_incremental_20261019/library_a/README.md",
+      "papers/curator_real_incremental_20261019/library_a/validation.json",
+      "papers/curator_real_incremental_20261019/library_a/P01_fault_diagnosis/INDEX.md",
+      "papers/curator_real_incremental_20261019/library_a/P01_fault_diagnosis/RECOMMENDATIONS.md",
+      "papers/topic_survey_batch01_20261019/library/CURATION_OVERVIEW.md",
+      "papers/topic_survey_batch01_20261019/library/manifest.csv",
+      "papers/topic_survey_batch01_20261019/library/missing.csv",
+      "papers/topic_survey_batch01_20261019/library/README.md",
+      "papers/topic_survey_batch01_20261019/library/validation.json",
+      "papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/INDEX.md",
+      "papers/topic_survey_batch01_20261019/library/P01_dynamic_multimodal_balance/RECOMMENDATIONS.md"
+    ],
+    "all_original_nonmanaged_evidence_unchanged": true
+  },
+  "pending": {
+    "fulltexts": "RECENT_100_missing.csv",
+    "identifier_registration_19": "pending_identifier_registration.csv",
+    "old_trial_metadata_updates_2": "pending_existing_updates.csv",
+    "background_publication_notice_scope": "EP11_publication_notice_review.json"
+  },
+  "status": "literature_stage_delivered_with_explicit_access_and_identifier_limits",
+  "no_model_training_forward_pass_statistics_experiments_paid_api_commit_push": true,
+  "next_stage_started": false,
+  "idempotence": {
+    "input": "repeat_validation_input_full_current.json",
+    "result": "idempotence_full_current_dry_run.json",
+    "no_new_or_changed_files": true,
+    "operations": {
+      "REUSE": 102
+    }
+  },
+  "local_links": {
+    "resolved_links_checked": 267,
+    "broken": 0,
+    "evidence": "link_check_resolved.json"
+  },
+  "reading_fields_verified_for_all_95_acquired_mainline_pdfs": true
+}

@@ -1,0 +1,167 @@
+{
+  "paper_id": "M02",
+  "title": "Test-Time Selective Adaptation for Uni-Modal Distribution Shift in Multi-Modal Data",
+  "group": "直接多模态 TTA/CTTA",
+  "counts_as_confirmed": false,
+  "selection_reason": "READING_GUIDE 指定单模态漂移选择性适应；作为补充读明确源/目标权限、router及traverse预算。强标识映射尚待复核，不占确认作品名额。",
+  "related_questions": [
+    "Q001：在线适应的权限、数据流与状态边界",
+    "下一轮 Setting 讨论：模态质量/缺失、因果评价、跨域状态与计算预算"
+  ],
+  "prior_reading_scope": "已核对本地PDF前两页身份，读取摘要、方法与关键评估段落；位置：§3.1/PDF3、§3.5–3.6/PDF5、§4.1/PDF6、表4/PDF7。未完成全文精读、附录系统核对或代码审查。",
+  "pages_read": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    16,
+    17
+  ],
+  "appendix_scope": "附录C/D/E（PDF16–17）定向读路由趋势、超参/平衡损失；理论证明附录未逐步审查。",
+  "reading_status": "partial",
+  "reading_scope": "已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。",
+  "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\topic_survey_batch01_20261019\\library\\P01_dynamic_multimodal_balance\\R12_2025_Test_Time_Selective_Adaptation_for_Uni_Modal_Distribution_Shift_in_Multi_Modal_Data.pdf",
+  "pdf_sha256": "9ff9b012c5c69665f58a1bce2d19faf713feccf301b5a80c1f6c2022c440c648",
+  "version": "publisher",
+  "authors": "Mingcai Chen; Baoming Zhang; Zongbo Han; Wenyu Jiang; Yanmeng Wang; Shuai Feng; Yuntao Du; Bingkun Bao",
+  "year": "2025",
+  "venue": "ICML 2025",
+  "identity_note": "正式页与PDF身份已通过；当前强标识映射待复核，单列不计确认作品",
+  "task": {
+    "task": "音视频动作/声音事件单标签分类，针对未知哪一模态漂移的uni-modal distribution shift；不是自动CTTA或类别增量。[S1]",
+    "raw_data": "Kinetics50约10秒动作clip，50类，29204训练视频；VGGSound约10秒声音事件clip，309类、14046测试片段。目标人工视频15/音频6corruption。[S3]",
+    "modalities": "audio+video；仅一个模态边缘分布变化，其他保持；标签条件分布P(Y|all modalities)不变。[S1]",
+    "sample_unit": "同视频clip配对的wav与RGB帧；不是独立工业异构传感器。code按JSON读取配对，eval中间帧。[C3]",
+    "input_type": "mel fbank裁剪/补零/源常数归一化+resize/crop/normalized RGB→两ViT encoder tokens→modality adapter/router→fusion/head。[S1,S2,C3]",
+    "input_shape": "代码默认音频[B,1024,128]、视觉[B,3,224,224]；tokens[B,Nm,768]，adapter768×768和router2维。1024来自命令默认target_length；实际每任务运行覆盖尚未核全。[C1,C3]",
+    "output_type": "融合类别logits/softmax与伪标签argmax；traverse多分支推理。[S2,C1]",
+    "output_shape": "[B,50]或[B,309]；traverse实现先组batch2B、再chunk两组logits相加回[B,C]。[C1,C2]",
+    "domains": "source clean训练→单模态corruption target；P(Y|X)不变是显式假设，未包括label/concept drift；每corruption独立评测，非无限真实连续流。[S1,S3,C3]",
+    "permissions": "部署source samples和target labels不可用；source checkpoint可用；router与adapter由自训练无标签反馈更新。没有源原型/memory要求；labels仅代码评分。[S2,S3,C1–C3]"
+  },
+  "flow": {
+    "chain": "JSON+wav/frame→预处理→shuffle batch→冻结encoders→Gumbel router软混原/adapter tokens→融合logits→confidence伪标签+balance损失→Adam→同batch两traverse分支→评分。[S2,C1–C3]",
+    "batch": "按D.1：K50-video16/audio64、VGG-video128/audio64；代码DataLoader shuffle=True、drop_last=False，一条record配对；非实采时间流。[S4,C3]",
+    "ordering": "各corruption、severity、seed独立重建source与optimizer；loader随机打乱；一遍目标set。论文streaming泛称不能覆盖这一具体协议。[C3]",
+    "domain_switch": "当前入口每corruption×severity×seed重建模型与Adam，因此清楚知道评测域边界并reset，不是unknown-boundary CTTA。[C3]",
+    "repetition": "一遍loader、每batch一次routed adaptation forward+一次encoder-eval调用含2B fusion traverse；同batch多组合访问，不是一次单forward预算；无replay memory。[C1–C3]",
+    "access": "目标当前batch用于pseudo/balance，未见whole-target选模/未来统计算法；pre-shuffled完整loader与实验各域切换由外层定义。[C1,C3]",
+    "predict_update_evaluate": "当前code先routed forward+更新再traverse两路预测，run_tsa:166取outputs[1]评分。因此adapt-then-predict，不能直接比较MiDl论文pre-update打分。[C2,C3]",
+    "future_access": "没有明确未来样本统计，但实验hyperparam依dataset/modality选择；实际无目标标签选模流程未说明。traverse当前batch多路预测是额外访问，不是未来数据。[S4,C1–C3]",
+    "example": "示意16对目标音视频到达→router给每例两模态权重，adapter自训练一步→对同16例分别只开audio adapter/只开video adapter→代码把两路logits相加后评类别；论文描述却是选最自信输出，保留差异。"
+  },
+  "update": {
+    "source_training": "CAV-MAE源训练集预训练/微调，同骨干权重对照；source训练集TTA时不可访问。[S3]",
+    "initialization": "a/v adapter零768×768，residual I保证初始identity，router参数[0,0]；每评测域/seed fresh Adam。[S2,C1,C3]",
+    "trainable": "a_adaptor、v_adaptor、weight_adaptor（router）；code.collect_params mode US只返回这三组；norm/qkv/head未在optimizer。[S2,C2]",
+    "frozen": "原encoders、fusion/head参数不在Adam更新；configure_model虽开LN requires_grad，但US optimizer不含LN，不应据requires_grad声称其被优化。[C2]",
+    "normalization": "固定输入均值/方差；未有BN running统计更新要求；LayerNorm未加入US optimizer。无teacher/EMA。[C2,C3]",
+    "loss_feedback": "伪标签maxprob超过τ才CE，batch类分布negative entropy balance，α=.5；无target label，router与两个adapter可微端到端训练。Gumbel-softmax温度.001，soft mixture。[S2,S4,C1,C2]",
+    "forward_backward_steps": "一步routed前向/1backward/Adam；随后再encoder前向并在2B融合batch上traverse。论文声称推理多个forward，源码共享eval encoder只扩fusion batch，不能机械当两个完整encoderforward。[S2,C1,C2]",
+    "state": "adapter/router、Adam与AMP scaler跨当前目标batch保留；无memory/EMA。新域/seed重建全部。[C2,C3]",
+    "reset": "当前run_tsa每corruption/severity/seed new model/checkpoint/Adam；未有连续域不reset入口被本轮证实。[C3]",
+    "skip_trigger": "伪标签低confidence使Lself对应样本zero，但batch balance仍可更新；code没有all-low-confidence全skip逻辑。[S2,C2]",
+    "pseudocode": "固定commit还原：\nfor corruption,severity,seed:\n  θ <- source_checkpoint; Φa,Φv<-0; S<-[0,0]; Adam<-fresh\n  for paired_batch in shuffled_loader(one_pass):\n    za,zv <- frozen_encoders(batch)\n    logits <- fused(gumbel_soft_mix(z, z@(I+Φ),S))\n    pseudo <- argmax(logits); mask <- maxprob>τ\n    L <- α masked_CE(logits,pseudo)+batch_balance\n    backward(L); Adam.step(Φa,Φv,S)\n    l1,l2 <- traverse_after_update(batch, audio_only_adapter, video_only_adapter)\n    evaluate(l1+l2,labels) # paper instead says most-confident selection\n[S2,C1–C3]"
+  },
+  "evaluation": {
+    "split_leakage": "source train/target test corruption分开；每个corruption复用基础test clips。没有设备/运行/时间分割工业有效性证据。[S3]",
+    "model_selection": "D.1按dataset/modality设置threshold/batch、fixedtemp/α；E敏感性曲线。没有明确grid/search验证集与目标标签权限，不能认定无标签调参公平。[S4]",
+    "metrics_seeds_repeats": "论文5 seeds均值；code seeds111/222/333/444/555，batch accuracy等权平均，drop_last=False末batch权重问题应记录。表4列trainable百万和seconds/epoch，不能替代恒速流公平预算。[S3,C3]",
+    "budget": "2个768² adapter+2router约1.18M；额外traverse需要编码后2B fusion、反向/Adam和源训练成本。表4每epoch秒数依GPU/B/dataset，无法与其它batch/teacher方式直接按参数量断定效率。[S3,C1,C2]",
+    "boundary": "支持单模态漂移、固定P(Y|X)且corruption评测的特定结论；不覆盖同时受损/永久缺失/异步/工业故障流/未知边界长期遗忘。M02当前strong-ID未映射，不纳入已确认作品数量，阅读证据独立有效。"
+  },
+  "evidence": [
+    {
+      "id": "S1",
+      "level": "论文明确说明",
+      "claim": "单模态边缘变化/条件标签不变、架构",
+      "location": "PDF3 §3.1–3.2"
+    },
+    {
+      "id": "S2",
+      "level": "论文明确说明",
+      "claim": "residual adapter/router/soft mix/traverse/伪标签与balance",
+      "location": "PDF4–5 §3.4–3.6；Eq4–11"
+    },
+    {
+      "id": "S3",
+      "level": "论文明确说明",
+      "claim": "数据/source权限/5seeds/算时",
+      "location": "PDF5–7 §4.1–4.2；Tables1–4"
+    },
+    {
+      "id": "S4",
+      "level": "论文明确说明",
+      "claim": "路由统计/超参/balance敏感性",
+      "location": "PDF16–17 Appendix C/D/E；Eq75–76"
+    },
+    {
+      "id": "C1",
+      "level": "代码已证实",
+      "claim": "adapter初始化、router/gumbel与traverse2B",
+      "location": "code/chenmc1996__Uni-Modal-Distribution-Shift/models/cav_mae.py:200–202,362–455；forward_adapt/forward_eval"
+    },
+    {
+      "id": "C2",
+      "level": "代码已证实",
+      "claim": "一次自训练更新/更新后traverse logits加和/US参数",
+      "location": "code/chenmc1996__Uni-Modal-Distribution-Shift/TTA/TSA.py:59–71,112–131,139–193,221–230"
+    },
+    {
+      "id": "C3",
+      "level": "代码已证实",
+      "claim": "新域新seed重建模型/Adam、shuffle、一遍与评分",
+      "location": "code/chenmc1996__Uni-Modal-Distribution-Shift/run_tsa.py:85–181；dataloader.py预处理/中间帧/返回fbank,image"
+    }
+  ],
+  "code_checks": {
+    "status": "静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。",
+    "repositories": [
+      "https://github.com/chenmc1996/Uni-Modal-Distribution-Shift"
+    ],
+    "files": [
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\chenmc1996__Uni-Modal-Distribution-Shift\\README.md",
+        "read_scope": "完整；官方实现与paper链接",
+        "sha256": "8bbbf9be0acc2cf7e7abb7708f0cd32cfd07b914b9ff4edb5aca237986a4d4d3"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\chenmc1996__Uni-Modal-Distribution-Shift\\run_tsa.py",
+        "read_scope": "完整：参数/seed/域循环/加载/optimizer/eval",
+        "sha256": "49581b01532fd3bcf28d4926cf5a6ae28c1a98d84da265f6a3127c057d467040"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\chenmc1996__Uni-Modal-Distribution-Shift\\TTA\\TSA.py",
+        "read_scope": "59–71,112–204,221–230：loss/forward/参数",
+        "sha256": "584d4f6cc72e79df1ac2a1fd59ca740bd36c7dea99a57de22e9a70bb5d5f9487"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\chenmc1996__Uni-Modal-Distribution-Shift\\models\\cav_mae.py",
+        "read_scope": "200–202,362–455：adapter/router与traverse",
+        "sha256": "fbb538af4e45a97073430fb58684c87e821e4a3c10565a2d6279c063b36824a8"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\chenmc1996__Uni-Modal-Distribution-Shift\\dataloader.py",
+        "read_scope": "eval image选择、wav fbank/cut/pad与返回shape定向检查",
+        "sha256": "3d192b021c4348b24186a3f820bbf995262da30e0abfcabc7c6e6477dadb0edc"
+      }
+    ],
+    "commit": "af7d4e7547465d18f121a45e23a6ab0b715dce1a",
+    "commit_date": "2025-05-14T12:15:43Z",
+    "license": null,
+    "discrepancies": [
+      "论文§3.5 traverse选最confident预测；TSA.py160–162直接两组logits相加。",
+      "论文Eq8里w(v)乘original，但紧接文字称w(v)≈1更接近adapted，方向自相矛盾；代码393–394明确audio=selection*original+(1-selection)*adapted、video反向。保留公式/文字差异。",
+      "论文未明确最终评分前后；代码完成Adam后traverse评分，且batch accuracy等权平均。",
+      "requires_grad与optimizer membership不同：configure_model开启LN并不代表US路径优化LN，collect_params仅三adapter/router参数。"
+    ]
+  },
+  "open_questions": [
+    "正式PMLR/PDF身份已通过；DOI/arXiv强标识映射仍待复核，不绕过Skill保护登记。",
+    "traverse最自信 vs logits和、Eq8文字方向、发布代码与主结果具体对应待核。",
+    "调参标签权限/长期连续不reset或返回旧域协议未确认。",
+    "本轮未逐步审理论附录证明，零均值/非零均值shift理论不外推任意工业故障漂移。"
+  ]
+}
