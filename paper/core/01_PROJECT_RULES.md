@@ -204,6 +204,16 @@ unmodified copies, and edit local variants surgically. Do not reinstall a framew
 that a repository deliberately removed. The repository-self-evolution Skill owns
 the bounded sync procedure; no global sync registry or new state machine is needed.
 
+### Research-question branches
+
+- `dev` is the shared integration branch; `master` remains the stable baseline.
+- Create one long-lived `research/<Sxx>-<short-name>` branch only when a research question formally enters code development. A candidate, literature review, Setting discussion or experiment plan alone does not trigger branch creation.
+- Create the branch from the latest `dev` after fetching `origin` and confirming a clean working tree. Do not branch from `master` or a stale commit.
+- Keep each research branch scoped to its own implementation, configs, tests and directly related experiment artifacts. Do not duplicate shared literature assets or unrelated research materials.
+- Use commits to record meaningful implementation and experiment-code states. Do not create a branch for every commit, parameter setting, random seed or experiment run. Preserve the exact code commit and relevant configuration for reproducibility.
+- Merge a reviewed research branch back into `dev` through a PR after relevant diff review and validation. Do not merge research branches directly into `master`.
+- Keep merged or paused research branches for historical traceability; do not delete them automatically.
+
 Merge a PR into `dev` only after diff review, relevant validation, preserved local
 constraints and no blocking conflict. Otherwise report BLOCKED, its reason and the
 minimum next action. A merge is not scientific evidence.
