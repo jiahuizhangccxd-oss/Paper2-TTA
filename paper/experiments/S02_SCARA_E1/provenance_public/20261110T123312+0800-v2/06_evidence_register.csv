@@ -1,0 +1,14 @@
+evidence_id,claim_id,claim_description,evidence_type,verification_method,result,limitation,status
+E01,S02.SCARA.COVERAGE,原始来源覆盖已核验,TDMS_INVENTORY,比对内部源清单、记录清单和完整文件校验,原文件与容器身份可追溯,逐记录来源与覆盖明细仅存内部,RAW_VERIFIED
+E02,S02.SCARA.SCREW_MAP,采集说明支持物理对象分组,ACQUISITION_DOCUMENT,复读状态与物理对象的说明映射,正常与缺滚珠状态可按同一物理对象分组,实际设备、状态和程序编号的映射待授权,DOC_VERIFIED
+E03,S02.SCARA.CHANNELS_AND_QUALITY,固定单模态输入通道可核验,TDMS_CHANNEL_MANIFEST,解析 TDMS 元数据和读取波形,E1 组通道、标称频率及参考点数见公开通道字典,逐容器通道与采集覆盖明细保存在内部,RAW_VERIFIED
+E04,S02.SCARA.NPY_RECONSTRUCTION,既有 NPY 可逐值重构,RECONSTRUCTION_RUN,按原通道顺序与数组索引比较,原核验最大绝对差为 0,来源文件和具体行区间仅存内部,REPRODUCED
+E05,S02.SCARA.NPY_VIB_REPEAT,旧 NPY 存在振动循环复用,RECONSTRUCTION_RUN,用取模索引复核原始 XYZ,"30,541 点重放至 51,200 点，末尾复用 20,659 点",正式 E1 候选使用原始序列的完整窗,REPRODUCED
+E06,S02.SCARA.SYNC_METADATA,逐窗电振同步未核实,TDMS_METADATA,检查文件、组及通道元数据,sample_level_sync=UNVERIFIED,容器级条件关联无法证明共时,RAW_VERIFIED
+E07,S02.SCARA.DUPLICATION_AND_SPLIT,候选划分身份隔离已复核,SPLIT_AND_DUPLICATE_AUDIT,按源文件、记录和物理对象核对交集及完整重复,候选集合的物理对象无交叉，已查范围内未发现完整精确重复,部分重合、非精确重复和独立采集会话未核,REPRODUCED
+E08,S02.SCARA.BALL_SEVERITY,缺滚珠严重度存在来源冲突,DOCUMENT_CODE_CONFLICT,比对采集说明与电气预处理代码注释,故障类别语义保留，严重度未知,具体故障程度的公开范围和定义待确认,CONFLICT
+E09,S02.SCARA.TDMS_INDEX,索引文件未增加共时证据,TDMS_INDEX_METADATA,比对索引与对应数据的段头和元数据,索引未提供额外触发或共同起点,逐文件索引身份待授权,RAW_VERIFIED
+E10,S02.SCARA.ELECTRICAL_CODE,补充代码只覆盖六路电气反馈切窗,AUTHOR_CODE_TEXT,静态检查所读组、通道和合并维度,方法为六路电信号的非重叠切片,联合 NPY 的来源通过独立数值核验确认,CODE_VERIFIED
+E11,S02.SCARA.UNITS,物理单位及标定未知,TDMS_AND_DOCUMENT,检查通道属性、说明和代码,单位保留 UNKNOWN,采样频率为说明与组名支持的标称值,UNKNOWN
+E12,S02.SCARA.NPY_CHANNEL_COUNT_CONFLICT,说明与现有 NPY 的通道数不同,DOCUMENT_ARRAY_CONFLICT,对照说明和现有 NPY 的逐列重建,既有九列为六电及 XYZ，额外单轴保留在原 TDMS,逐容器及文件对应仅存内部,CONFLICT
+E13,S02.SCARA.ACQUISITION_ID_UNKNOWN,原始采集 ID 与 Session 未核实,ACQUISITION_DOCUMENT_AND_TDMS,检查采集说明及 TDMS 元数据,容器可用于条件内汇总，物理对象用于分组,窗口、容器和批次均不能直接计为独立采集次数,UNKNOWN

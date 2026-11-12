@@ -1,0 +1,22 @@
+field_name,data_type,required,validation_rule,value_disclosure
+window_id,string,YES,窗口实例标识保存在内部,INTERNAL_VALUES
+record_id,string,YES,引用02中的随机记录标识，公开清单仅含标识,PUBLIC_OPAQUE_ID
+source_file_sha256,hex64,YES,匹配内部记录对应的原始TDMS校验值,INTERNAL_VALUES
+modality,enum,YES,vib或elec,PUBLIC_METHOD
+channel_names,JSON array,YES,按通道字典的模型输入次序,PUBLIC_METHOD
+start_sample,int,YES,从0开始的采样点索引,INTERNAL_VALUES
+end_sample_exclusive,int,YES,右开区间端点,INTERNAL_VALUES
+sampling_rate,number,YES,Hz，说明标称频率或已核验时基,PUBLIC_METHOD
+window_length,int,YES,等于结束索引减起始索引,PUBLIC_METHOD
+stride,int,YES,取已批准的方法参数,PUBLIC_METHOD
+preprocessing_version,string,YES,标识已公开的预处理规则,PUBLIC_METHOD
+normalization_fit_source,string,YES,公开源训练拟合原则，实际来源记录仅存内部,INTERNAL_VALUES
+label,int,YES,公开编码词典，单个记录的标签仅存内部,INTERNAL_VALUES
+screw_id,string,YES,物理对象分组字段,INTERNAL_VALUES
+batch_id,int,YES,批次字段,INTERNAL_VALUES
+load_kg,number,YES,公开全局工况候选值，逐记录关联仅存内部,INTERNAL_VALUES
+speed_rpm,int,YES,公开全局固定转速，逐记录关联仅存内部,INTERNAL_VALUES
+split_id,string,YES,发布划分原则，记录归属仅存内部,INTERNAL_VALUES
+pairing_id,string,CONDITIONAL,共同时间证据缺失时留空,INTERNAL_VALUES
+generation_code_commit,string,YES,已公开的数据生成代码提交,PUBLIC_METHOD
+config_sha256,hex64,YES,仅随已公开且不含限制字段的配置披露,PUBLIC_IF_CONFIG_PUBLIC
