@@ -177,6 +177,14 @@ def train_single_modality(*, modality, config_path, data_root, split_manifest,
     source, development, lineage = inputs.load_training_inputs(
         modality, config, config_hash, data_root, Path(split_manifest), Path(normalization_stats),
     )
+    return _train_loaded(modality, seed, device, config, config_hash, source, development,
+                         lineage, output, _code_identity())
+
+
+def _train_loaded(modality, seed, device, config, config_hash, source, development,
+                  lineage, output, code_identity):
+    """Run the common loop on data already validated and isolated by the caller."""
+    rule = config["cnn"]["training"]
     device = torch.device(device)
     if device.type not in {"cpu", "cuda"}:
         raise ValueError("Device must be CPU or CUDA")
@@ -196,7 +204,7 @@ def train_single_modality(*, modality, config_path, data_root, split_manifest,
                                  betas=tuple(settings["betas"]), eps=settings["eps"])
     selection = EarlyStopping(rule["early_stopping_patience_epochs"])
     provenance = {
-        **lineage, **_code_identity(), "environment": _environment(device),
+        **lineage, **code_identity, "environment": _environment(device),
         "config_sha256": config_hash, "config_version": config["config_version"],
         "modality": modality, "seed": seed, "variant": "main",
         "model_architecture": {"input_channels": CHANNELS[modality], "input_samples": 1024,
