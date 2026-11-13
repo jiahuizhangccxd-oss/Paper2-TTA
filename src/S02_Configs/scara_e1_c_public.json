@@ -1,0 +1,152 @@
+{
+  "config_version": "SCARA-E1-C-main-v1",
+  "decision_id": "D-SCARA-E1-002",
+  "cnn": {
+    "input_layout": [
+      "batch",
+      "channel",
+      "sample"
+    ],
+    "samples": 1024,
+    "input_channels": {
+      "vib": 3,
+      "elec": 6
+    },
+    "class_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "layers": [
+      {
+        "type": "Conv1d",
+        "in_channels": "modality_channels",
+        "out_channels": 8,
+        "kernel_size": 9,
+        "stride": 1,
+        "padding": 4,
+        "bias": true
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "type": "AvgPool1d",
+        "kernel_size": 4,
+        "stride": 4
+      },
+      {
+        "type": "Conv1d",
+        "in_channels": 8,
+        "out_channels": 16,
+        "kernel_size": 5,
+        "stride": 1,
+        "padding": 2,
+        "bias": true
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "type": "AvgPool1d",
+        "kernel_size": 4,
+        "stride": 4
+      },
+      {
+        "type": "Conv1d",
+        "in_channels": 16,
+        "out_channels": 16,
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1,
+        "bias": true
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "type": "AdaptiveAvgPool1d",
+        "output_size": 1
+      },
+      {
+        "type": "Flatten",
+        "start_dim": 1
+      },
+      {
+        "type": "Linear",
+        "in_features": 16,
+        "out_features": 4,
+        "bias": true
+      }
+    ],
+    "parameter_counts": {
+      "vib": 1732,
+      "elec": 1948
+    },
+    "training": {
+      "train_batch_size": 16,
+      "development_batch_size": 16,
+      "drop_last": false,
+      "max_epochs": 50,
+      "early_stopping_patience_epochs": 10,
+      "validation_every_epochs": 1,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      },
+      "loss": {
+        "name": "CrossEntropyLoss",
+        "class_weights": null,
+        "label_smoothing": 0
+      },
+      "model_selection": {
+        "metric": "development_macro_recall",
+        "comparison": "strictly_greater",
+        "ties": "earliest_epoch"
+      }
+    }
+  },
+  "role_policy": "paper/experiments/S02_SCARA_E1/E1_protocol_v0.3.md",
+  "normalization": {
+    "scope": "source_only",
+    "axis": [
+      "window",
+      "sample"
+    ],
+    "per_modality": true,
+    "per_channel": true,
+    "dtype": "float64",
+    "ddof": 0,
+    "minimum_std": 1e-12,
+    "frozen_for_development_and_evaluation": true
+  },
+  "development_admission": {
+    "macro_recall_strictly_greater_than": 0.25,
+    "class_recall_strictly_greater_than": 0.0,
+    "required_passing_seeds_per_cell": 4,
+    "seeds_per_cell": 5,
+    "required_passing_cells": 4,
+    "matrix_class_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "checkpoint": "best.pt",
+    "target_evaluation_requires_separate_authorization": true
+  }
+}
