@@ -1,6 +1,7 @@
 """Synthetic-only HUST protocol regressions; temporary artifacts are cleaned up."""
 
 import copy
+from contextlib import contextmanager
 import csv
 import hashlib
 import inspect
@@ -8,7 +9,10 @@ import io
 import json
 import os
 from pathlib import Path
+import re
+import stat
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 import uuid
@@ -34,6 +38,117 @@ def synthetic_rows(frequency=5):
          "raw_file_sha256": hashlib.sha256(f"raw-{frequency}-{c}".encode()).hexdigest(),
          "array_file_sha256": hashlib.sha256(f"array-{frequency}".encode()).hexdigest()}
         for c in range(6)])
+
+
+def expected_request(frequency=5, fold=1, model_type="VIB", seed=0):
+    return {"expected_source_frequency": frequency, "expected_fold": fold,
+            "expected_training_id": inference.training_id(frequency, fold, model_type, seed),
+            "expected_model_type": model_type, "expected_seed": seed}
+
+
+def transaction_preflight(bundle_path, normalization_path, **kwargs):
+    """Transaction-only fixtures have no real inputs; isolation is tested separately."""
+    return {"bundle_sha256": data.sha256(bundle_path),
+            "normalization_sha256": data.sha256(normalization_path)}
+
+
+def synthetic_metadata_bundle(root, frequency=5, fold=1):
+    """Structurally valid metadata with small sentinel files, never training input."""
+    root.mkdir(parents=True, exist_ok=True)
+    roles = data.split_windows(synthetic_rows(frequency), frequency, fold)
+    stats = {"schema": data.NORMALIZATION_SCHEMA, "source_frequency_hz": frequency,
+             "fold": fold, "channel_order": list(data.CHANNEL_ORDER), "fit_role": "train",
+             "fit_window_count": 288, "points_per_channel": 589824, "dtype": "float64",
+             "ddof": 0, "mean": [0.] * 4, "std": [1.] * 4,
+             "fit_values_sha256": "a" * 64,
+             "fit_membership_sha256": data.membership_sha256(roles["train"]),
+             "source_array_sha256": sorted({r["array_file_sha256"] for r in roles["train"]}),
+             "source_raw_sha256": sorted({r["raw_file_sha256"] for r in roles["train"]})}
+    norm = root / "normalization.json"
+    data.write_json(norm, stats)
+    entries = {}
+    for role, filename in (("train", "source_train.npy"), ("development", "source_development.npy")):
+        path = root / filename
+        np.save(path, np.zeros((1, 2048, 4), dtype=np.float64), allow_pickle=False)
+        entries[role] = {"filename": filename, "sha256": data.sha256(path), "windows": roles[role]}
+    # These sentinels expose accidental access to forbidden roles or label arrays.
+    np.save(root / "source_holdout.npy", np.zeros((1, 2048, 4), dtype=np.float64), allow_pickle=False)
+    np.save(root / "source_label.npy", np.zeros(1, dtype=np.float64), allow_pickle=False)
+    bundle = root / "training_bundle.json"
+    data.write_json(bundle, {"schema": data.TRAINING_SCHEMA, "source_frequency_hz": frequency,
+                            "fold": fold, "normalization_sha256": data.sha256(norm), "roles": entries})
+    return {"bundle_path": bundle, "normalization_path": norm}
+
+
+@contextmanager
+def monitor_array_access():
+    """Observe both Python open APIs and production array readers, without bypassing them."""
+    counts = {"signal_opens": 0, "label_opens": 0, "signal_payload_reads": 0,
+              "label_payload_reads": 0, "signal_payload_bytes": 0, "label_payload_bytes": 0,
+              "low_level_array_calls": 0, "numpy_load_calls": 0, "dataset_calls": 0}
+    import builtins
+    original_builtin, original_io, original_path = builtins.open, io.open, Path.open
+    original_array, original_numpy, original_dataset = data._load_array, np.load, data.HUSTTrainingDataset
+
+    class ObservedStream:
+        def __init__(self, stream, role):
+            self.stream, self.role = stream, role
+
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return self.stream.__exit__(*args)
+
+        def _count(self, start, size):
+            payload = max(0, start + size - max(start, 128))
+            if payload:
+                counts[self.role + "_payload_reads"] += 1
+                counts[self.role + "_payload_bytes"] += payload
+
+        def read(self, size=-1):
+            start = self.stream.tell()
+            value = self.stream.read(size)
+            self._count(start, len(value))
+            return value
+
+        def readinto(self, buffer):
+            start = self.stream.tell()
+            size = self.stream.readinto(buffer)
+            self._count(start, size or 0)
+            return size
+
+    def opened(original, file, *args, **kwargs):
+        stream = original(file, *args, **kwargs)
+        if (isinstance(file, (str, bytes, os.PathLike)) and os.fsdecode(file).lower().endswith(".npy")
+                and not isinstance(stream, ObservedStream)):
+            role = "label" if "label" in Path(os.fsdecode(file)).name.lower() else "signal"
+            counts[role + "_opens"] += 1
+            return ObservedStream(stream, role)
+        return stream
+
+    def load_array(*args, **kwargs):
+        counts["low_level_array_calls"] += 1
+        return original_array(*args, **kwargs)
+
+    def numpy_load(*args, **kwargs):
+        counts["numpy_load_calls"] += 1
+        return original_numpy(*args, **kwargs)
+
+    def dataset(*args, **kwargs):
+        counts["dataset_calls"] += 1
+        return original_dataset(*args, **kwargs)
+
+    with patch.object(builtins, "open", side_effect=lambda *a, **k: opened(original_builtin, *a, **k)), \
+         patch.object(io, "open", side_effect=lambda *a, **k: opened(original_io, *a, **k)), \
+         patch.object(Path, "open", lambda path, *a, **k: opened(original_path, path, *a, **k)), \
+         patch.object(data, "_load_array", side_effect=load_array), \
+         patch.object(np, "load", side_effect=numpy_load), \
+         patch.object(data, "HUSTTrainingDataset", side_effect=dataset):
+        yield counts
 
 
 class TinyModel(nn.Module):
@@ -121,7 +236,8 @@ class SyntheticInputs(unittest.TestCase):
 
     def test_bundle_reload_channel_order_and_access_allowlist(self):
         files = self.bundle()
-        source, dev, lineage = data.load_training_bundle(files["bundle_path"], files["normalization_path"])
+        source, dev, lineage = data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                       **expected_request())
         self.assertEqual((len(source), len(dev)), (288, 96))
         item = source[0]
         expected = data.apply_normalization(self.values[self.indices[:1]], self.stats)[0]
@@ -142,14 +258,14 @@ class SyntheticInputs(unittest.TestCase):
             data.write_json(path, bundle)
             with patch.object(data.np, "load", side_effect=AssertionError("signal bytes must not open")) as opened:
                 with self.assertRaises(ValueError):
-                    data.load_training_bundle(path, files["normalization_path"])
+                    data.load_training_bundle(path, files["normalization_path"], **expected_request())
                 opened.assert_not_called()
 
     def test_bundle_and_normalization_sha_changes_are_rejected(self):
         files = self.bundle()
         with Path(files["normalization_path"]).open("ab") as stream: stream.write(b" ")
         with self.assertRaisesRegex(ValueError, "SHA256"):
-            data.load_training_bundle(files["bundle_path"], files["normalization_path"])
+            data.load_training_bundle(files["bundle_path"], files["normalization_path"], **expected_request())
 
     def test_anonymous_loader_has_no_labels_or_class_order(self):
         files = self.bundle()
@@ -184,18 +300,593 @@ class SyntheticInputs(unittest.TestCase):
         with patch.object(Path,"open",opened), patch.object(data.np,"load",side_effect=AssertionError("No full-array loading")):
             files=data.prepare_from_source_npy(self.root/"bounded",path,rows,5,1)
         access=files["source_access"]; offset=access["header"]["data_offset"]
-        actual=[(start,count) for start,count in reads if start>=offset]
+        actual=[(max(start,offset),start+count-max(start,offset))
+                for start,count in reads if start+count>offset]
         expected=[(r["byte_offset"],r["byte_count"]) for r in access["read_intervals"]]
         self.assertEqual(actual,expected)
         self.assertEqual(len(actual),384)
         self.assertTrue(all((i%80)//16!=0 for i in access["authorized_row_indices"]))
-        source,dev,lineage=data.load_training_bundle(files["bundle_path"],files["normalization_path"])
+        source,dev,lineage=data.load_training_bundle(files["bundle_path"],files["normalization_path"],
+                                                   **expected_request())
         self.assertEqual((len(source),len(dev)),(288,96))
         self.assertEqual(lineage["input_provenance"]["source_access"],access)
 
     def test_raw_float32_cannot_silently_replace_float64_source_values(self):
         with self.assertRaises(ValueError):
             data.fit_normalization(self.values[self.indices].astype(np.float32),self.train_rows,5,1)
+
+
+class IdentityPreflightTests(unittest.TestCase):
+    """Identity errors must be rejected before even opening an NPY file."""
+
+    T6_CASE_IDS = (
+        "missing_source_frequency", "missing_fold", "missing_roles", "missing_normalization_sha256",
+        "missing_development_role", "missing_window_members", "incomplete_window_members",
+        "non_object_bundle", "incomplete_bundle", "invalid_bundle_schema", "malformed_bundle_json",
+        "missing_normalization_identity", "wrong_request_training_id", "wrong_request_model_type",
+        "wrong_request_seed", "invalid_request_source_frequency", "invalid_request_fold",
+        "wrong_bundle_sha256", "wrong_normalization_sha256")
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="hust_e1_identity_")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+
+    @contextmanager
+    def valid_baseline(self, name, frequency=5, fold=1):
+        """Prove each disposable fixture loads before injecting its one semantic fault."""
+        with tempfile.TemporaryDirectory(prefix=name + "_", dir=self.root) as temporary:
+            rows = [row for row in synthetic_rows(frequency)
+                    if row["block_id"] not in data.FOLDS[fold]["source_holdout"]]
+            values = np.random.default_rng(710).normal(size=(384, 2048, 4)).astype(np.float64)
+            files = data.prepare_training_bundle(temporary, values, rows, frequency, fold)
+            request = expected_request(frequency, fold)
+            pins = {"expected_bundle_sha256": data.sha256(files["bundle_path"]),
+                    "expected_normalization_sha256": data.sha256(files["normalization_path"])}
+            checked = data.preflight_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                     **request, **pins)
+            self.assertEqual((checked["bundle"]["source_frequency_hz"], checked["bundle"]["fold"]),
+                             (frequency, fold))
+            self.assertEqual((checked["stats"]["source_frequency_hz"], checked["stats"]["fold"]),
+                             (frequency, fold))
+            source, development, lineage = data.load_training_bundle(
+                files["bundle_path"], files["normalization_path"], **request, **pins)
+            self.assertEqual((len(source), len(development)), (288, 96))
+            self.assertEqual((lineage["bundle_sha256"], lineage["normalization_sha256"]),
+                             (pins["expected_bundle_sha256"], pins["expected_normalization_sha256"]))
+            del values, source, development, checked
+            yield files
+        self.assertFalse(Path(temporary).exists())
+
+    def reject_without_arrays(self, action, message, exception_type=ValueError):
+        with monitor_array_access() as counts:
+            with self.assertRaisesRegex(exception_type, r"\A" + re.escape(message) + r"\Z") as raised:
+                action()
+        self.assertIs(type(raised.exception), exception_type)
+        self.assertEqual(counts, {key: 0 for key in counts})
+        return counts
+
+    @staticmethod
+    def rewrite(path, value):
+        Path(path).write_bytes(data.canonical_bytes(value) + b"\n")
+
+    def test_T1_wrong_source_is_rejected_before_arrays_or_model_initialization(self):
+        message = "Training bundle source/fold differs from the requested task"
+        with self.valid_baseline("wrong_source_loader", 10, 1) as files:
+            counts = self.reject_without_arrays(
+                lambda: data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                 **expected_request(5, 1)), message)
+        with self.valid_baseline("wrong_source_train_task", 10, 1) as files:
+            with patch.object(training, "build_model", side_effect=AssertionError("Model initialized before identity check")) as build:
+                self.reject_without_arrays(
+                    lambda: training.train_task(model_type="VIB", source_frequency=5, fold=1, seed=0,
+                        config_path=training.CONFIG_PATH, training_bundle=files["bundle_path"],
+                        normalization_path=files["normalization_path"], run_root=self.root / "run", mbgm_root=MBGM),
+                    message)
+                build.assert_not_called()
+        self.assertFalse((self.root / "run").exists())
+        print("IDENTITY_ZERO_READ T1 " + json.dumps(counts, sort_keys=True))
+
+    def test_T2_wrong_fold_is_rejected_before_source_holdout_can_open(self):
+        with self.valid_baseline("wrong_fold", 5, 2) as files:
+            counts = self.reject_without_arrays(
+                lambda: data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                 **expected_request(5, 1)),
+                "Training bundle source/fold differs from the requested task")
+        print("IDENTITY_ZERO_READ T2 " + json.dumps(counts, sort_keys=True))
+
+    def test_T3_wrong_normalization_identity_or_membership_never_opens_arrays(self):
+        for name in ("frequency", "fold", "membership", "fingerprint"):
+            with self.subTest(case=name), self.valid_baseline("normalization_" + name) as files:
+                stats = data.read_json(files["normalization_path"])
+                bundle = data.read_json(files["bundle_path"])
+                if name == "frequency": stats["source_frequency_hz"] = 10
+                elif name == "fold": stats["fold"] = 2
+                elif name == "membership": stats["fit_membership_sha256"] = "b" * 64
+                self.rewrite(files["normalization_path"], stats)
+                # Keep the checksum binding valid to reach the intended semantic check.
+                bundle["normalization_sha256"] = ("c" * 64 if name == "fingerprint"
+                                                   else data.sha256(files["normalization_path"]))
+                self.rewrite(files["bundle_path"], bundle)
+                message = ("Normalization file SHA256 mismatch" if name == "fingerprint"
+                           else "Normalization belongs to another source training membership")
+                counts = self.reject_without_arrays(
+                    lambda: data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                     **expected_request()), message)
+        print("IDENTITY_ZERO_READ T3 (4 cases) " + json.dumps(counts, sort_keys=True))
+
+    def test_T4_index_key_and_bundle_identity_must_match_before_dataset_construction(self):
+        from src.S03_Scripts import hust_e1 as cli
+        index_path, index = SerialExecutionTests._input_index(self.root)
+        task = {"source_frequency": 5, "fold": 1, "model_type": "VIB", "seed": 0,
+                "training_id": inference.training_id(5, 1, "VIB", 0)}
+        baseline = cli.load_inputs_index(index_path, data.sha256(index_path), self.root)(task)
+        self.assertEqual(baseline["expected_bundle_sha256"], index["groups"][0]["training_bundle"]["sha256"])
+        self.assertEqual(baseline["expected_normalization_sha256"], index["groups"][0]["normalization"]["sha256"])
+        index["groups"][0]["training_bundle"] = copy.deepcopy(index["groups"][1]["training_bundle"])
+        index["groups"][0]["normalization"] = copy.deepcopy(index["groups"][1]["normalization"])
+        self.rewrite(index_path, index)
+        resolver = cli.load_inputs_index(index_path, data.sha256(index_path), self.root)
+        counts = self.reject_without_arrays(lambda: resolver(task),
+                                            "Training bundle source/fold differs from the requested task")
+        print("IDENTITY_ZERO_READ T4 " + json.dumps(counts, sort_keys=True))
+
+    def test_T5_wrong_role_paths_aliases_and_array_as_metadata_never_open_arrays(self):
+        cases = (("train", "source_development.npy"), ("development", "source_holdout.npy"),
+                 ("train", "other_frequency/source_train.npy"),
+                 ("development", "other_fold/source_development.npy"),
+                 ("train", "./source_train.npy"), ("train", "../source_train.npy"),
+                 ("train", None))
+        for number, (role, filename) in enumerate(cases):
+            with self.subTest(role=role, path=filename), self.valid_baseline("role_path_" + str(number)) as files:
+                bundle = data.read_json(files["bundle_path"])
+                bundle["roles"][role]["filename"] = (filename if filename is not None
+                                                      else str((files["bundle_path"].parent / "source_train.npy").resolve()))
+                self.rewrite(files["bundle_path"], bundle)
+                counts = self.reject_without_arrays(
+                    lambda: data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                     **expected_request()),
+                    "Training requires the exact bare role-specific filename")
+        for key in ("bundle_path", "normalization_path"):
+            with self.subTest(metadata=key), self.valid_baseline("array_as_" + key) as files:
+                supplied = dict(files)
+                supplied[key] = files["bundle_path"].parent / "source_train.npy"
+                self.reject_without_arrays(
+                    lambda: data.load_training_bundle(supplied["bundle_path"], supplied["normalization_path"],
+                                                     **expected_request()),
+                    "Bundle and normalization inputs must both be JSON metadata files")
+        # Hard links retain a valid bare filename while aliasing another path.
+        with self.valid_baseline("hard_link") as files:
+            train = files["bundle_path"].parent / "source_train.npy"
+            os.link(train, train.parent / "alias.npy")
+            self.reject_without_arrays(
+                lambda: data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                 **expected_request()),
+                "Input must be a regular file with a unique hard-link identity")
+        print("IDENTITY_ZERO_READ T5 (10 cases) " + json.dumps(counts, sort_keys=True))
+
+    def test_T6_missing_or_corrupt_metadata_and_request_identity_fail_closed(self):
+        # Instance selection lets each case run alone or in a specified order.
+        selected = tuple(getattr(self, "t6_case_ids", self.T6_CASE_IDS))
+        self.assertTrue(selected)
+        self.assertEqual(len(selected), len(set(selected)))
+        self.assertTrue(set(selected).issubset(self.T6_CASE_IDS))
+        missing_fields = {"missing_source_frequency": "source_frequency_hz", "missing_fold": "fold",
+                          "missing_roles": "roles", "missing_normalization_sha256": "normalization_sha256"}
+        wrong_requests = {
+            "wrong_request_training_id": ("expected_training_id", "HUST-E1-S10-F01-VIB-SEED00",
+                                          "Expected training identity is inconsistent"),
+            "wrong_request_model_type": ("expected_model_type", "VA", "Expected training identity is inconsistent"),
+            "wrong_request_seed": ("expected_seed", 1, "Expected training identity is inconsistent"),
+            "invalid_request_source_frequency": ("expected_source_frequency", True, "Invalid expected_source_frequency"),
+            "invalid_request_fold": ("expected_fold", None, "Invalid expected_fold"),
+            "wrong_bundle_sha256": ("expected_bundle_sha256", "d" * 64, "Expected training bundle SHA256 mismatch"),
+            "wrong_normalization_sha256": ("expected_normalization_sha256", "d" * 64,
+                                           "Expected normalization SHA256 mismatch")}
+        for name in selected:
+            with self.subTest(case=name), self.valid_baseline(name) as files:
+                bundle = data.read_json(files["bundle_path"])
+                request, exception_type = expected_request(), ValueError
+                message = "Training bundle schema mismatch"
+                if name in missing_fields:
+                    bundle.pop(missing_fields[name])
+                elif name == "missing_development_role":
+                    bundle["roles"].pop("development")
+                    message = "Training roles schema mismatch"
+                elif name == "missing_window_members":
+                    bundle["roles"]["train"].pop("windows")
+                    message = "train schema mismatch"
+                elif name == "incomplete_window_members":
+                    bundle["roles"]["train"]["windows"].pop()
+                    message = "Incorrect train class/window coverage"
+                elif name == "non_object_bundle":
+                    bundle = []
+                elif name == "incomplete_bundle":
+                    bundle = {"schema": "not-HUST"}
+                elif name == "invalid_bundle_schema":
+                    bundle["schema"] = "not-HUST"
+                    message = "Invalid training schema"
+                elif name == "malformed_bundle_json":
+                    message = "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+                    exception_type = json.JSONDecodeError
+                elif name == "missing_normalization_identity":
+                    stats = data.read_json(files["normalization_path"])
+                    stats.pop("source_frequency_hz")
+                    self.rewrite(files["normalization_path"], stats)
+                    # This is checksum bookkeeping, not a second injected semantic fault.
+                    bundle["normalization_sha256"] = data.sha256(files["normalization_path"])
+                    message = "Normalization schema mismatch"
+                elif name in wrong_requests:
+                    field, value, message = wrong_requests[name]
+                    request[field] = value
+                else:
+                    self.fail("Unimplemented T6 case: " + name)
+                if name == "malformed_bundle_json":
+                    files["bundle_path"].write_bytes(b"{broken")
+                else:
+                    self.rewrite(files["bundle_path"], bundle)
+                counts = self.reject_without_arrays(
+                    lambda: data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                     **request), message, exception_type)
+                print("IDENTITY_ZERO_READ T6 " + name + " " + json.dumps(counts, sort_keys=True))
+
+    def test_correct_20_bounded_synthetic_bundles_preserve_values_members_and_statistics(self):
+        values = np.random.default_rng(710).normal(size=(480, 2048, 4)).astype(np.float64)
+        original_open, original_numpy = Path.open, np.load
+        completed = []
+        for frequency in (5, 10, 20, 30):
+            rows = synthetic_rows(frequency)
+            source_path = self.root / f"HUST_{frequency:02d}Hz_6_data.npy"
+            np.save(source_path, values, allow_pickle=False)
+            for fold in range(1, 6):
+                selected = [i for i, row in enumerate(rows) if row["block_id"] not in data.FOLDS[fold]["source_holdout"]]
+                selected_rows = [rows[i] for i in selected]
+                reads = []
+
+                class Reader:
+                    def __init__(self, stream): self.stream = stream
+                    def __getattr__(self, name): return getattr(self.stream, name)
+                    def __enter__(self): return self
+                    def __exit__(self, *args): return self.stream.__exit__(*args)
+                    def read(self, count=-1):
+                        start = self.stream.tell(); result = self.stream.read(count)
+                        reads.append((start, len(result))); return result
+
+                def opened(path, *args, **kwargs):
+                    stream = original_open(path, *args, **kwargs)
+                    if Path(path) == source_path:
+                        self.assertEqual(kwargs.get("buffering"), 0)
+                        return Reader(stream)
+                    return stream
+
+                def numpy_load(path, *args, **kwargs):
+                    if isinstance(path, io.BytesIO):
+                        self.assertIn(len(path.getvalue()), (18874496, 6291584))
+                    else:
+                        self.assertNotEqual(Path(path), source_path, "Mixed source array must never be np.load'ed")
+                    return original_numpy(path, *args, **kwargs)
+
+                with self.subTest(frequency=frequency, fold=fold), patch.object(Path, "open", opened), \
+                     patch.object(np, "load", side_effect=numpy_load):
+                    files = data.prepare_from_source_npy(self.root / f"S{frequency}-F{fold}", source_path,
+                                                         selected_rows, frequency, fold)
+                    source, dev, lineage = data.load_training_bundle(files["bundle_path"], files["normalization_path"],
+                                                                    **expected_request(frequency, fold))
+                access = files["source_access"]
+                header = access["header"]["data_offset"]
+                self.assertEqual([(max(start, header), start + count - max(start, header))
+                                  for start, count in reads if start + count > header],
+                                 [(header + i * 65536, 65536) for i in selected])
+                self.assertEqual(access["authorized_row_indices"], selected)
+                self.assertEqual(access["signal_bytes_read"], 25165824)
+                splits = data.split_windows(rows, frequency, fold)
+                train_indices = [i for i, row in enumerate(rows) if row["block_id"] in data.FOLDS[fold]["train"]]
+                expected_stats = data.fit_normalization(values[train_indices], splits["train"], frequency, fold)
+                self.assertEqual(data.read_json(files["normalization_path"]), expected_stats)
+                self.assertEqual((source.rows, dev.rows), (splits["train"], splits["development"]))
+                self.assertEqual((len(source), len(dev)), (288, 96))
+                np.testing.assert_array_equal(source.values, data.apply_normalization(values[train_indices], expected_stats))
+                self.assertEqual(lineage["input_provenance"]["source_access"], access)
+                completed.append([frequency, fold])
+        self.assertEqual(len(completed), 20)
+        print("IDENTITY_POSITIVE_20 " + json.dumps(completed))
+
+
+class SnapshotTOCTOUTests(unittest.TestCase):
+    """Synthetic snapshots only; real input artifacts are never mutated here."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="hust_e1_snapshot_")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.path = self.root / "source_train.npy"
+        self.values = np.random.default_rng(910).normal(size=(1, 2048, 4)).astype(np.float64)
+        self.write_array(self.values)
+
+    def write_array(self, values, version=(1, 0)):
+        buffer = io.BytesIO()
+        np.lib.format.write_array(buffer, values, version=version, allow_pickle=True)
+        self.path.write_bytes(buffer.getvalue())
+        return buffer.getvalue()
+
+    @contextmanager
+    def observe(self, path=None, read_hook=None, decode_hook=None):
+        watched = (path or self.path).absolute()
+        original_open, original_hash, original_numpy = Path.open, hashlib.sha256, np.load
+        log = {"opens": 0, "closes": 0, "active_handles": 0, "maximum_active_handles": 0,
+               "handle_numbers": [], "read_requests": [], "hash_payloads": [], "decode_payloads": []}
+
+        class Reader:
+            def __init__(self, stream):
+                self.stream = stream
+                self.accounted_closed = False
+
+            def __getattr__(self, name): return getattr(self.stream, name)
+            def __enter__(self): return self
+
+            def __exit__(self, *args):
+                try: return self.stream.__exit__(*args)
+                finally:
+                    if not self.accounted_closed:
+                        log["closes"] += 1
+                        log["active_handles"] -= 1
+                        self.accounted_closed = True
+
+            def read(self, count=-1):
+                log["read_requests"].append(count)
+                payload = self.stream.read(count)
+                return read_hook(payload) if read_hook is not None else payload
+
+        def opened(path, *args, **kwargs):
+            stream = original_open(path, *args, **kwargs)
+            mode = args[0] if args else kwargs.get("mode", "r")
+            if Path(path).absolute() == watched and mode == "rb":
+                self.assertEqual(kwargs.get("buffering"), 0)
+                log["opens"] += 1
+                log["active_handles"] += 1
+                log["maximum_active_handles"] = max(log["maximum_active_handles"], log["active_handles"])
+                log["handle_numbers"].append(stream.fileno())
+                return Reader(stream)
+            return stream
+
+        def hashed(payload=b"", *args, **kwargs):
+            log["hash_payloads"].append(payload)
+            return original_hash(payload, *args, **kwargs)
+
+        def decoded(argument, *args, **kwargs):
+            self.assertIsInstance(argument, io.BytesIO)
+            self.assertEqual(kwargs, {"allow_pickle": False})
+            self.assertEqual(log["active_handles"], 0, "The original handle must be closed before decoding")
+            log["decode_payloads"].append(argument.getvalue())
+            if decode_hook is not None: decode_hook(argument, log)
+            return original_numpy(argument, *args, **kwargs)
+
+        with patch.object(Path, "open", opened), patch.object(data.hashlib, "sha256", side_effect=hashed), \
+             patch.object(np, "load", side_effect=decoded):
+            yield log
+
+    def assert_one_closed_handle(self, log):
+        self.assertEqual((log["opens"], log["closes"], log["maximum_active_handles"], log["active_handles"]), (1, 1, 1, 0))
+        self.assertEqual(len(log["handle_numbers"]), 1)
+
+    def test_T1_verified_snapshot_decodes_once_and_preserves_bits(self):
+        variants = ((self.values, (1, 0)), (self.values, (2, 0)), (self.values, (3, 0)),
+                    (np.asfortranarray(self.values), (1, 0)), (self.values.astype(">f8"), (1, 0)))
+        for values, version in variants:
+            payload = self.write_array(values, version)
+            digest = hashlib.sha256(payload).hexdigest()
+            with self.subTest(version=version, dtype=values.dtype, order=values.flags.f_contiguous), self.observe() as log:
+                actual = data._load_array(self.path, digest, 1)
+            self.assert_one_closed_handle(log)
+            self.assertEqual(log["read_requests"], [len(payload)])
+            self.assertEqual(log["hash_payloads"], [payload])
+            self.assertEqual(log["decode_payloads"], [payload])
+            np.testing.assert_array_equal(actual.view(np.uint64), self.values.view(np.uint64))
+
+    def test_T2_hash_mismatch_rejects_before_decode_and_dataset(self):
+        rows = [r for r in synthetic_rows() if r["block_id"] != 0]
+        values = np.random.default_rng(911).normal(size=(384, 2048, 4)).astype(np.float64)
+        files = data.prepare_training_bundle(self.root / "inputs", values, rows, 5, 1)
+        bundle = data.read_json(files["bundle_path"])
+        bundle["roles"]["train"]["sha256"] = "0" * 64
+        Path(files["bundle_path"]).write_bytes(data.canonical_bytes(bundle) + b"\n")
+        with self.observe(self.root / "inputs/source_train.npy") as log, \
+             patch.object(data, "HUSTTrainingDataset", side_effect=AssertionError("Dataset created before hash approval")) as dataset:
+            with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
+                data.load_training_bundle(files["bundle_path"], files["normalization_path"], **expected_request())
+        self.assert_one_closed_handle(log)
+        self.assertEqual(log["decode_payloads"], [])
+        dataset.assert_not_called()
+
+    def test_T3_path_replacement_after_hash_cannot_change_decoded_bytes(self):
+        original = self.path.read_bytes()
+        digest = hashlib.sha256(original).hexdigest()
+        replacement = self.root / "replacement.npy"
+        np.save(replacement, self.values + 1000., allow_pickle=False)
+        replacement_bytes = replacement.read_bytes()
+        replaced = []
+
+        def replace_before_decode(argument, log):
+            self.assertEqual(log["hash_payloads"], [original])
+            self.assertEqual(argument.getvalue(), original)
+            self.assertEqual(log["active_handles"], 0)
+            os.replace(replacement, self.path)
+            replaced.append(True)
+
+        with self.observe(decode_hook=replace_before_decode) as log:
+            actual = data._load_array(self.path, digest, 1)
+        self.assertEqual(replaced, [True])
+        self.assertEqual(self.path.read_bytes(), replacement_bytes)
+        self.assert_one_closed_handle(log)
+        self.assertEqual(log["decode_payloads"], [original])
+        np.testing.assert_array_equal(actual.view(np.uint64), self.values.view(np.uint64))
+
+    def test_T4_observable_in_place_modification_during_read_is_rejected(self):
+        before = self.path.stat()
+        digest = data.sha256(self.path)
+        original_open = Path.open
+        written = []
+
+        def change_during_read(payload):
+            with original_open(self.path, "r+b", buffering=0) as writer:
+                writer.seek(-8, os.SEEK_END)
+                writer.write(b"\x00" * 8)
+                writer.flush()
+                os.fsync(writer.fileno())
+            # Deliberate observable timestamp fault injection, not a race stress test.
+            os.utime(self.path, ns=(before.st_atime_ns, before.st_mtime_ns + 1_000_000_000))
+            written.append(True)
+            return payload
+
+        with self.observe(read_hook=change_during_read) as log:
+            with self.assertRaisesRegex(ValueError, "file state changed during snapshot read"):
+                data._load_array(self.path, digest, 1)
+        self.assertEqual(written, [True])
+        self.assert_one_closed_handle(log)
+        self.assertEqual(log["hash_payloads"], [])
+        self.assertEqual(log["decode_payloads"], [])
+        self.assertNotEqual(data.sha256(self.path), digest)
+
+    def test_T5_truncation_short_reads_and_allocation_limits_fail_closed(self):
+        payload = self.path.read_bytes()
+        self.path.write_bytes(payload[:-8])
+        digest = data.sha256(self.path)
+        with self.observe() as log, self.assertRaisesRegex(ValueError, "truncated payload"):
+            data._load_array(self.path, digest, 1)
+        self.assert_one_closed_handle(log)
+        self.assertEqual(log["decode_payloads"], [])
+        self.path.write_bytes(payload)
+        digest = hashlib.sha256(payload).hexdigest()
+        with self.observe(read_hook=lambda result: result[:-1]) as log, self.assertRaisesRegex(ValueError, "read is truncated"):
+            data._load_array(self.path, digest, 1)
+        self.assert_one_closed_handle(log)
+        self.assertEqual(log["decode_payloads"], [])
+        with self.path.open("r+b") as stream: stream.truncate(65536 + 10001)
+        for count in (1, 0, 1921):
+            with self.subTest(count=count), self.observe() as log, self.assertRaises(ValueError):
+                data._load_array(self.path, digest, count)
+            self.assertEqual(log["opens"], 0)
+            self.assertEqual(log["decode_payloads"], [])
+
+    def test_T6_malformed_npy_dtype_shape_and_pickle_are_rejected(self):
+        base = self.path.read_bytes()
+        malformed = {"magic": b"BADNPY" + base[6:], "version": base[:6] + b"\x04\x00" + base[8:],
+                     "trailing": base + b"x", "header_bound": base[:8] + (10001).to_bytes(2, "little") + base[10:]}
+        for name, array in (("dtype", self.values.astype(np.float32)),
+                            ("shape", self.values.reshape(1, 1024, 8)),
+                            ("object", np.zeros((1, 2048, 4), dtype=object))):
+            buffer = io.BytesIO(); np.save(buffer, array, allow_pickle=True)
+            value = buffer.getvalue()
+            malformed[name] = value + b"\x00" * max(0, len(base) - len(value))
+        for name, value in malformed.items():
+            self.path.write_bytes(value)
+            digest = hashlib.sha256(value).hexdigest()
+            with self.subTest(case=name), self.observe() as log, self.assertRaises(ValueError):
+                data._load_array(self.path, digest, 1)
+            self.assertEqual(log["decode_payloads"], [])
+            self.assertEqual(log["active_handles"], 0)
+        for bad in (float("nan"), float("inf"), -float("inf")):
+            values = self.values.copy(); values[0, 0, 0] = bad
+            value = self.write_array(values)
+            digest = hashlib.sha256(value).hexdigest()
+            with self.subTest(nonfinite=bad), self.observe() as log, self.assertRaisesRegex(ValueError, "non-finite"):
+                data._load_array(self.path, digest, 1)
+            self.assertEqual(len(log["decode_payloads"]), 1)
+
+    def test_T7_alias_reparse_and_unavailable_identity_are_rejected(self):
+        digest = data.sha256(self.path)
+        alias = self.root / "hardlink.npy"
+        os.link(self.path, alias)
+        with self.observe() as log, self.assertRaisesRegex(ValueError, "hard-link"):
+            data._load_array(self.path, digest, 1)
+        self.assertEqual(log["opens"], 0)
+        alias.unlink()
+        traversed = self.root / ".." / self.root.name / self.path.name
+        with self.observe() as log, self.assertRaisesRegex(ValueError, "canonical"):
+            data._load_array(traversed, digest, 1)
+        self.assertEqual(log["opens"], 0)
+        original_lstat = Path.lstat
+
+        def reparse(path, *args, **kwargs):
+            actual = original_lstat(path, *args, **kwargs)
+            if Path(path).absolute() == self.path.absolute():
+                return types.SimpleNamespace(st_mode=actual.st_mode, st_nlink=actual.st_nlink,
+                                             st_file_attributes=0x400)
+            return actual
+
+        with patch.object(Path, "lstat", reparse), self.observe() as log, self.assertRaisesRegex(ValueError, "reparse"):
+            data._load_array(self.path, digest, 1)
+        self.assertEqual(log["opens"], 0)
+
+        def symbolic_mode(path, *args, **kwargs):
+            actual = original_lstat(path, *args, **kwargs)
+            if Path(path).absolute() == self.path.absolute():
+                return types.SimpleNamespace(st_mode=stat.S_IFLNK, st_nlink=1, st_file_attributes=0)
+            return actual
+
+        with patch.object(Path, "lstat", symbolic_mode), self.observe() as log, self.assertRaisesRegex(ValueError, "regular file"):
+            data._load_array(self.path, digest, 1)
+        self.assertEqual(log["opens"], 0)
+        original_fstat = os.fstat
+
+        def unavailable(fd):
+            actual = original_fstat(fd)
+            return types.SimpleNamespace(st_mode=actual.st_mode, st_nlink=actual.st_nlink,
+                st_dev=actual.st_dev, st_ino=0, st_size=actual.st_size,
+                st_mtime_ns=actual.st_mtime_ns, st_ctime_ns=actual.st_ctime_ns)
+
+        with patch.object(data.os, "fstat", side_effect=unavailable), self.observe() as log, \
+             self.assertRaisesRegex(ValueError, "identity is unavailable"):
+            data._load_array(self.path, digest, 1)
+        self.assert_one_closed_handle(log)
+
+    def test_T8_json_hash_and_parse_keep_the_same_captured_bytes(self):
+        original_read, original_hash, original_loads = Path.read_bytes, hashlib.sha256, json.loads
+        for selected in ("bundle_path", "normalization_path"):
+            files = synthetic_metadata_bundle(self.root / selected)
+            paths = [Path(files["bundle_path"]), Path(files["normalization_path"])]
+            payloads = [original_read(path) for path in paths]
+            pins = {"expected_bundle_sha256": original_hash(payloads[0]).hexdigest(),
+                    "expected_normalization_sha256": original_hash(payloads[1]).hexdigest()}
+            reads, hashed, parsed = [], [], []
+
+            def read_once(path):
+                value = original_read(path); reads.append(path)
+                if path == Path(files[selected]): path.write_bytes(b"{}")
+                return value
+
+            def hash_bytes(value=b"", *args, **kwargs):
+                hashed.append(value); return original_hash(value, *args, **kwargs)
+
+            def parse_bytes(value, *args, **kwargs):
+                parsed.append(value); return original_loads(value, *args, **kwargs)
+
+            with patch.object(Path, "read_bytes", read_once), patch.object(data.hashlib, "sha256", side_effect=hash_bytes), \
+                 patch.object(data.json, "loads", side_effect=parse_bytes), monitor_array_access() as access:
+                checked = data.preflight_training_bundle(*paths, **expected_request(), **pins)
+            self.assertEqual(reads, paths)
+            self.assertEqual(hashed[:2], payloads)
+            self.assertEqual(parsed, payloads)
+            self.assertEqual(checked["bundle_sha256"], pins["expected_bundle_sha256"])
+            self.assertEqual(checked["normalization_sha256"], pins["expected_normalization_sha256"])
+            self.assertEqual(access, {key: 0 for key in access})
+        from src.S03_Scripts import hust_e1 as cli
+        index_path, _ = SerialExecutionTests._input_index(self.root / "index")
+        payload = original_read(index_path); digest = original_hash(payload).hexdigest()
+        reads, parsed = [], []
+
+        def replaced_index(path):
+            value = original_read(path); reads.append(path)
+            path.write_bytes(b"{}"); return value
+
+        def parsed_index(value, *args, **kwargs):
+            parsed.append(value); return original_loads(value, *args, **kwargs)
+
+        with patch.object(Path, "read_bytes", replaced_index), patch.object(cli.json, "loads", side_effect=parsed_index):
+            resolver = cli.load_inputs_index(index_path, digest, self.root / "index")
+        self.assertEqual(reads, [index_path])
+        self.assertEqual(parsed, [payload])
+        self.assertEqual(resolver.index_sha256, digest)
 
 
 class ModelAndTrainingTests(unittest.TestCase):
@@ -302,6 +993,7 @@ class ModelAndTrainingTests(unittest.TestCase):
             bundle=root/"run/inputs/training_bundle.json";bundle.write_text("{}")
             lineage["bundle_sha256"]=data.sha256(bundle)
             with patch.object(data,"load_training_bundle",return_value=(fake_dataset,dev_dataset,lineage)), \
+                 patch.object(data,"preflight_training_bundle",side_effect=transaction_preflight), \
                  patch.object(training,"build_model",side_effect=lambda *a:TinyModel()), \
                  patch.object(training,"run_epoch",side_effect=result):
                 summary=training.train_task(model_type="VIB",source_frequency=5,fold=1,seed=0,
@@ -333,6 +1025,7 @@ class ModelAndTrainingTests(unittest.TestCase):
             bundle=root/"run/inputs/training_bundle.json";bundle.write_text("{}")
             lineage={"source_frequency_hz":5,"fold":1,"input_access":[],"normalization_sha256":data.sha256(norm),"bundle_sha256":data.sha256(bundle)}
             with patch.object(data,"load_training_bundle",return_value=([None]*288,[None]*96,lineage)), \
+                 patch.object(data,"preflight_training_bundle",side_effect=transaction_preflight), \
                  patch.object(training,"build_model",side_effect=lambda *a:TinyModel()), \
                  patch.object(training,"run_epoch",side_effect=result):
                 summary=training.train_task(model_type="VIB",source_frequency=5,fold=1,seed=0,
@@ -1036,7 +1729,9 @@ class SerialExecutionTests(unittest.TestCase):
             def resolver(identity):
                 resolved.append(identity["training_id"])
                 return {"training_bundle": root / "prepared/training_bundle.json",
-                        "normalization_path": root / "prepared/normalization.json"}
+                        "normalization_path": root / "prepared/normalization.json",
+                        "expected_bundle_sha256": "a" * 64,
+                        "expected_normalization_sha256": "b" * 64}
 
             def fake_train(**kwargs):
                 calls.append(kwargs)
@@ -1059,6 +1754,8 @@ class SerialExecutionTests(unittest.TestCase):
                                  (expected["source_frequency"], expected["fold"], expected["seed"], expected["model_type"]))
                 self.assertEqual(call["training_bundle"], root / "prepared/training_bundle.json")
                 self.assertEqual(call["normalization_path"], root / "prepared/normalization.json")
+                self.assertEqual(call["expected_bundle_sha256"], "a" * 64)
+                self.assertEqual(call["expected_normalization_sha256"], "b" * 64)
                 self.assertEqual(call["device"], "cpu")
         self.assertFalse(Path(temporary).exists())
 
@@ -1107,10 +1804,10 @@ class SerialExecutionTests(unittest.TestCase):
         for frequency in (5, 10, 20, 30):
             for fold in range(1, 6):
                 group = {"source_frequency": frequency, "fold": fold}
+                directory = root / "inputs" / f"S{frequency:02d}" / f"F{fold:02d}"
+                synthetic_metadata_bundle(directory, frequency, fold)
                 for role, name in (("training_bundle", "training_bundle.json"), ("normalization", "normalization.json")):
-                    path = root / "inputs" / f"S{frequency:02d}" / f"F{fold:02d}" / name
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(b"{}")
+                    path = directory / name
                     group[role] = {"path": path.relative_to(root).as_posix(), "sha256": data.sha256(path)}
                 groups.append(group)
         index = {"schema": "HUST-E1-input-index-v1", "groups": groups}
@@ -1196,6 +1893,7 @@ class TaskRecoveryTests(unittest.TestCase):
         from contextlib import ExitStack
         stack=ExitStack()
         stack.enter_context(patch.object(training,"build_model",side_effect=lambda *args:TinyModel()))
+        stack.enter_context(patch.object(data,"preflight_training_bundle",side_effect=transaction_preflight))
         stack.enter_context(patch.object(data,"load_training_bundle",return_value=([None]*288,[None]*96,self.lineage)))
         return stack
 
@@ -1234,6 +1932,7 @@ class TaskRecoveryTests(unittest.TestCase):
         with (self.run/"epoch_metrics.csv").open(newline="") as stream: rows=list(csv.DictReader(stream))
         self.assertEqual([int(row["epoch"]) for row in rows],list(range(1,22)))
         with patch.object(training,"build_model",side_effect=lambda *a:TinyModel()), \
+             patch.object(data,"preflight_training_bundle",side_effect=transaction_preflight), \
              patch.object(data,"load_training_bundle",side_effect=AssertionError("Completed task must not read arrays")), \
              patch.object(training,"run_epoch",side_effect=AssertionError("Completed task must not train")):
             skipped=training.train_task(**self.kwargs,resume=True)
@@ -1260,7 +1959,9 @@ class TaskRecoveryTests(unittest.TestCase):
             training.restore_checkpoint(self.output/"best.pt",model,training.make_optimizer(model,config),
                 data.sha256(self.output/"best.pt"),require_last=True)
         self.bundle.write_text("{ }")
-        with patch.object(training,"build_model",side_effect=lambda *a:TinyModel()),self.assertRaisesRegex(ValueError,"manifest"):
+        with patch.object(training,"build_model",side_effect=lambda *a:TinyModel()), \
+             patch.object(data,"preflight_training_bundle",side_effect=transaction_preflight), \
+             self.assertRaisesRegex(ValueError,"manifest"):
             training.train_task(**self.kwargs,resume=True)
 
     def test_last_commit_repairs_missing_best_and_missing_epoch_log(self):
@@ -1287,7 +1988,8 @@ class TaskRecoveryTests(unittest.TestCase):
         checkpoint=torch.load(path,map_location="cpu",weights_only=True)
         checkpoint["model_state_dict"]["head.weight"].add_(1)
         training.save_checkpoint(path,checkpoint)
-        with self.assertRaisesRegex(ValueError,"Completed checkpoint SHA256 differs"):
+        with patch.object(data,"preflight_training_bundle",side_effect=transaction_preflight), \
+             self.assertRaisesRegex(ValueError,"Completed checkpoint SHA256 differs"):
             training.train_task(**self.kwargs,resume=True)
 
 

@@ -15,8 +15,9 @@ def load_inputs_index(index_path, expected_sha256, run_output):
     """Return a source/fold resolver from one explicitly fingerprinted private index.
 
     Loading the index checks paths and coverage, without reading any group file.
-    Only the selected task's prepared bundle and normalization are hashed when
-    the executor calls the resolver. This helper never opens signal arrays.
+    Only the selected task's prepared bundle and normalization are hashed and
+    checked against that task when the executor calls the resolver. This helper
+    never opens signal arrays.
     """
     def require(condition, message):
         if not condition:
@@ -37,8 +38,9 @@ def load_inputs_index(index_path, expected_sha256, run_output):
 
     require(valid_digest(expected_sha256), "An exact input-index SHA256 is required")
     index_path = Path(index_path).absolute()
-    require(index_path.is_file() and not index_path.is_symlink()
-            and index_path.resolve(strict=True) == index_path, "Input index is missing or redirected")
+    require(index_path.suffix.lower() == ".json" and index_path.is_file() and not index_path.is_symlink()
+            and index_path.resolve(strict=True) == index_path and index_path.stat().st_nlink == 1,
+            "Input index must be a canonical, unaliased JSON file")
     payload = index_path.read_bytes()
     require(hashlib.sha256(payload).hexdigest() == expected_sha256, "Input-index SHA256 mismatch")
     index = json.loads(payload, object_pairs_hook=unique_object, parse_constant=invalid_constant)
@@ -85,14 +87,26 @@ def load_inputs_index(index_path, expected_sha256, run_output):
                 and type(identity.get("fold")) is int, "Invalid task source/fold identity")
         key = identity["source_frequency"], identity["fold"]
         require(key in groups, "Task does not belong to the input index")
+        task_fields = ("training_id", "model_type", "seed")
+        expected_task = {}
+        if any(field in identity for field in task_fields):
+            require(all(field in identity and identity[field] is not None for field in task_fields),
+                    "Complete training_id/model_type/seed identity is required")
+            expected_task = {"expected_" + field: identity[field] for field in task_fields}
         selected = {}
         for role, (path, digest) in groups[key].items():
-            # Revalidate redirects before every task; hash only its two metadata files.
+            # Revalidate redirects before opening only the selected metadata pair.
             require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path,
                     "Prepared task metadata became redirected")
-            require(hashlib.sha256(path.read_bytes()).hexdigest() == digest,
-                    "Prepared task metadata SHA256 mismatch")
             selected["training_bundle" if role == "training_bundle" else "normalization_path"] = path
+        from src.S01_Package import hust_e1_data as data
+        data.preflight_training_bundle(
+            selected["training_bundle"], selected["normalization_path"],
+            expected_source_frequency=key[0], expected_fold=key[1], **expected_task,
+            expected_bundle_sha256=groups[key]["training_bundle"][1],
+            expected_normalization_sha256=groups[key]["normalization"][1])
+        selected["expected_bundle_sha256"] = groups[key]["training_bundle"][1]
+        selected["expected_normalization_sha256"] = groups[key]["normalization"][1]
         return selected
 
     resolve.index_sha256 = expected_sha256

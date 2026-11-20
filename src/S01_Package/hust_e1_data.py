@@ -7,9 +7,12 @@ across models, folds and seeds so its opaque identities remain paired.
 """
 
 import hashlib
+import io
 import json
+import os
 import re
 import secrets
+import stat
 import uuid
 from collections import Counter
 from pathlib import Path, PureWindowsPath
@@ -273,9 +276,77 @@ def _relative_file(root, filename):
     return path
 
 
+def _array_file_signature(information):
+    _require(stat.S_ISREG(information.st_mode) and information.st_nlink == 1,
+             "Array snapshot requires a regular file with a unique hard-link identity")
+    reparse_point = (getattr(information, "st_file_attributes", 0)
+                     & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+    _require(not reparse_point and information.st_dev >= 0 and information.st_ino > 0,
+             "Array snapshot file identity is unavailable or redirected")
+    return (information.st_dev, information.st_ino, information.st_size,
+            information.st_mtime_ns, information.st_ctime_ns)
+
+
+def _read_array_snapshot(path, count):
+    """Read one bounded, immutable snapshot; ordinary open is not an exclusive lock."""
+    _integer(count, range(1, len(FREQUENCIES) * 6 * WINDOWS_PER_RECORD + 1), "array window count")
+    path = _canonical_regular_file(path)
+    before = _array_file_signature(path.lstat())
+    payload_bytes = count * WINDOW_LENGTH * 4 * 8
+    _require(payload_bytes + 10 <= before[2] <= payload_bytes + 10000,
+             "Array snapshot file size is outside the expected payload/header bounds")
+    with path.open("rb", buffering=0) as stream:
+        opened = _array_file_signature(os.fstat(stream.fileno()))
+        _require(opened == before, "Array identity changed before snapshot read")
+        snapshot = stream.read(before[2])
+        _require(isinstance(snapshot, bytes) and len(snapshot) == before[2],
+                 "Array snapshot read is truncated")
+        after = _array_file_signature(os.fstat(stream.fileno()))
+        current_path = _canonical_regular_file(path)
+        current = _array_file_signature(current_path.lstat())
+        _require(after == before and current == before,
+                 "Array identity or file state changed during snapshot read")
+    return snapshot
+
+
+def _validate_array_snapshot(snapshot, count):
+    """Validate a bounded NPY header and exact payload before NumPy decoding."""
+    with io.BytesIO(snapshot) as stream:
+        try:
+            version = np.lib.format.read_magic(stream)
+        except (ValueError, EOFError) as error:
+            raise ValueError("Invalid NPY magic in array snapshot") from error
+        _require(version in ((1, 0), (2, 0), (3, 0)), "Unsupported array snapshot NPY version")
+        length_size = 2 if version == (1, 0) else 4
+        length_field = stream.read(length_size)
+        _require(len(length_field) == length_size, "Truncated NPY header length")
+        header_length = int.from_bytes(length_field, "little")
+        _require(0 < header_length and 8 + length_size + header_length <= 10000,
+                 "Array snapshot NPY header exceeds the 10000-byte bound")
+        stream.seek(8)
+        try:
+            if version == (1, 0):
+                shape, fortran_order, dtype = np.lib.format.read_array_header_1_0(stream, max_header_size=10000)
+            elif version == (2, 0):
+                shape, fortran_order, dtype = np.lib.format.read_array_header_2_0(stream, max_header_size=10000)
+            else:
+                shape, fortran_order, dtype = np.lib.format._read_array_header(stream, version, max_header_size=10000)
+        except (ValueError, EOFError, UnicodeError, TypeError) as error:
+            raise ValueError("Invalid or truncated NPY header in array snapshot") from error
+        _require(shape == (count, WINDOW_LENGTH, 4) and all(type(value) is int for value in shape),
+                 "Array snapshot shape differs from the authorized window count")
+        _require(dtype.kind == "f" and dtype.itemsize == 8 and not dtype.hasobject,
+                 "Prepared signals must retain float64 values")
+        _require(type(fortran_order) is bool, "Invalid NPY array order")
+        _require(stream.tell() + count * WINDOW_LENGTH * 4 * 8 == len(snapshot),
+                 "Array snapshot has a truncated payload or trailing bytes")
+
+
 def _load_array(path, digest, count):
-    _require(sha256(path) == digest, "Role-specific array SHA256 mismatch")
-    values = np.load(path, allow_pickle=False)
+    snapshot = _read_array_snapshot(path, count)
+    _require(hashlib.sha256(snapshot).hexdigest() == digest, "Role-specific array SHA256 mismatch")
+    _validate_array_snapshot(snapshot, count)
+    values = np.load(io.BytesIO(snapshot), allow_pickle=False)
     _require(values.dtype.kind == "f" and values.dtype.itemsize == 8,
              "Prepared signals must retain float64 values")
     return _values(values, count)
@@ -336,10 +407,59 @@ def _validate_input_provenance(provenance, source_frequency_hz, fold, rows):
                                   "byte_count": row_bytes}, "Invalid bounded-source read interval")
 
 
-def load_training_bundle(bundle_path, normalization_path):
-    """Validate every declaration before opening only train/development arrays."""
+def _canonical_regular_file(path, *, expected_name=None):
+    """Reject redirected paths and files whose hard-link identity is ambiguous."""
+    candidate = Path(path).absolute()
+    if expected_name is not None:
+        _require(candidate.name == expected_name, "Unexpected prepared role filename")
+    try:
+        _require(candidate.resolve(strict=True) == candidate, "Input path is not canonical or is redirected")
+        information = candidate.lstat()
+        _require(stat.S_ISREG(information.st_mode) and information.st_nlink == 1,
+                 "Input must be a regular file with a unique hard-link identity")
+        for component in (candidate, *candidate.parents):
+            information = component.lstat()
+            reparse_point = (getattr(information, "st_file_attributes", 0)
+                             & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+            _require(not stat.S_ISLNK(information.st_mode)
+                     and not reparse_point,
+                     "Symlink, junction or reparse-point input paths are prohibited")
+    except (OSError, RuntimeError) as error:
+        raise ValueError("Cannot establish canonical, unredirected input identity") from error
+    return candidate
+
+
+def preflight_training_bundle(bundle_path, normalization_path, *, expected_source_frequency, expected_fold,
+                              expected_training_id=None, expected_model_type=None, expected_seed=None,
+                              expected_bundle_sha256=None, expected_normalization_sha256=None):
+    """Bind task identity using JSON and filesystem metadata before any NPY open.
+
+    The schema has no independent dataset ID or data-release version. Provenance
+    is established by the existing schema, source artifact hashes, source/fold
+    membership and the actual bundle digest. Array content hashes and fit-value
+    hashes are checked later, during authorized role-array loading.
+    """
+    _integer(expected_source_frequency, FREQUENCIES, "expected_source_frequency")
+    _integer(expected_fold, FOLDS, "expected_fold")
+    task_fields = (expected_training_id, expected_model_type, expected_seed)
+    if any(value is not None for value in task_fields):
+        _require(all(value is not None for value in task_fields), "All three expected task identity fields are required")
+        from .hust_e1_inference import training_id
+        _require(training_id(expected_source_frequency, expected_fold, expected_model_type, expected_seed)
+                 == expected_training_id, "Expected training identity is inconsistent")
+    for digest in (expected_bundle_sha256, expected_normalization_sha256):
+        if digest is not None:
+            _digest(digest)
     bundle_path, normalization_path = Path(bundle_path), Path(normalization_path)
-    bundle = read_json(bundle_path)
+    _require(bundle_path.suffix.lower() == ".json" and normalization_path.suffix.lower() == ".json",
+             "Bundle and normalization inputs must both be JSON metadata files")
+    bundle_path = _canonical_regular_file(bundle_path)
+    normalization_path = _canonical_regular_file(normalization_path)
+    payload = bundle_path.read_bytes()
+    bundle_hash = hashlib.sha256(payload).hexdigest()
+    if expected_bundle_sha256 is not None:
+        _require(bundle_hash == expected_bundle_sha256, "Expected training bundle SHA256 mismatch")
+    bundle = json.loads(payload, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
     fields = {"schema", "source_frequency_hz", "fold", "normalization_sha256", "roles"}
     _require(isinstance(bundle, dict) and (set(bundle) == fields or set(bundle) == fields | {"input_provenance"}),
              "Training bundle schema mismatch")
@@ -347,6 +467,8 @@ def load_training_bundle(bundle_path, normalization_path):
     source, fold = bundle["source_frequency_hz"], bundle["fold"]
     _integer(source, FREQUENCIES, "source_frequency_hz")
     _integer(fold, FOLDS, "fold")
+    _require(source == expected_source_frequency and fold == expected_fold,
+             "Training bundle source/fold differs from the requested task")
     _digest(bundle["normalization_sha256"])
     _keys(bundle["roles"], {"train", "development"}, "Training roles")
     paths = {}
@@ -356,9 +478,9 @@ def load_training_bundle(bundle_path, normalization_path):
         _keys(entry, {"filename", "sha256", "windows"}, role)
         _digest(entry["sha256"])
         _role_rows(entry["windows"], source, fold, role)
-        paths[role] = _relative_file(bundle_path.parent, entry["filename"])
         expected_name = "source_train.npy" if role == "train" else "source_development.npy"
-        _require(paths[role].name == expected_name, "Training requires a role-specific prepared array")
+        _require(entry["filename"] == expected_name, "Training requires the exact bare role-specific filename")
+        paths[role] = _canonical_regular_file(bundle_path.parent / expected_name, expected_name=expected_name)
         all_rows.extend(entry["windows"])
     _require(paths["train"] != paths["development"], "Roles must use separate prepared arrays")
     validate_window_metadata(all_rows, source)
@@ -367,8 +489,12 @@ def load_training_bundle(bundle_path, normalization_path):
                  "Train/development acquisition mismatch")
     if "input_provenance" in bundle:
         _validate_input_provenance(bundle["input_provenance"], source, fold, all_rows)
-    _require(sha256(normalization_path) == bundle["normalization_sha256"], "Normalization file SHA256 mismatch")
-    stats = read_json(normalization_path)
+    payload = normalization_path.read_bytes()
+    normalization_hash = hashlib.sha256(payload).hexdigest()
+    _require(normalization_hash == bundle["normalization_sha256"], "Normalization file SHA256 mismatch")
+    if expected_normalization_sha256 is not None:
+        _require(normalization_hash == expected_normalization_sha256, "Expected normalization SHA256 mismatch")
+    stats = json.loads(payload, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
     _validate_normalization(stats)
     train_rows = bundle["roles"]["train"]["windows"]
     _require(stats["source_frequency_hz"] == source and stats["fold"] == fold
@@ -376,18 +502,39 @@ def load_training_bundle(bundle_path, normalization_path):
              and stats["source_array_sha256"] == sorted({row["array_file_sha256"] for row in train_rows})
              and stats["source_raw_sha256"] == sorted({row["raw_file_sha256"] for row in train_rows}),
              "Normalization belongs to another source training membership")
+    return {"bundle": bundle, "stats": stats, "paths": paths, "bundle_sha256": bundle_hash,
+            "normalization_sha256": normalization_hash, "bundle_path": bundle_path,
+            "normalization_path": normalization_path,
+            "identity_verification": {"basis": "schema+artifact_sha256+source_membership",
+                                      "declared_dataset_id": None, "declared_data_version": None}}
+
+
+def load_training_bundle(bundle_path, normalization_path, *, expected_source_frequency, expected_fold,
+                         expected_training_id, expected_model_type, expected_seed,
+                         expected_bundle_sha256=None, expected_normalization_sha256=None):
+    """Preflight the requested task before opening its two authorized role arrays."""
+    _require(all(value is not None for value in (expected_training_id, expected_model_type, expected_seed)),
+             "Complete expected training identity is required")
+    checked = preflight_training_bundle(bundle_path, normalization_path,
+        expected_source_frequency=expected_source_frequency, expected_fold=expected_fold,
+        expected_training_id=expected_training_id, expected_model_type=expected_model_type, expected_seed=expected_seed,
+        expected_bundle_sha256=expected_bundle_sha256, expected_normalization_sha256=expected_normalization_sha256)
+    bundle, stats, paths = checked["bundle"], checked["stats"], checked["paths"]
+    source, fold = bundle["source_frequency_hz"], bundle["fold"]
+    bundle_path, normalization_path = checked["bundle_path"], checked["normalization_path"]
     arrays = {}
     for role, count in (("train", 288), ("development", 96)):
+        _canonical_regular_file(paths[role])
         arrays[role] = _load_array(paths[role], bundle["roles"][role]["sha256"], count)
     _require(values_sha256(arrays["train"]) == stats["fit_values_sha256"],
              "Normalization fit values do not match source train")
     datasets = [HUSTTrainingDataset(apply_normalization(arrays[role], stats), bundle["roles"][role]["windows"])
                 for role in ("train", "development")]
-    lineage = {"source_frequency_hz": source, "fold": fold, "bundle_sha256": sha256(bundle_path),
-               "normalization_sha256": bundle["normalization_sha256"],
+    lineage = {"source_frequency_hz": source, "fold": fold, "bundle_sha256": checked["bundle_sha256"],
+               "normalization_sha256": checked["normalization_sha256"],
                "training_membership_sha256": stats["fit_membership_sha256"],
-               "input_access": [{"role": "training_bundle", "path": str(bundle_path.resolve()), "sha256": sha256(bundle_path)},
-                                {"role": "normalization", "path": str(normalization_path.resolve()), "sha256": bundle["normalization_sha256"]}]
+               "input_access": [{"role": "training_bundle", "path": str(bundle_path), "sha256": checked["bundle_sha256"]},
+                                {"role": "normalization", "path": str(normalization_path), "sha256": checked["normalization_sha256"]}]
                + [{"role": role, "path": str(paths[role]), "sha256": bundle["roles"][role]["sha256"]}
                   for role in ("train", "development")]}
     if "input_provenance" in bundle:

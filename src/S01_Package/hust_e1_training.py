@@ -88,8 +88,12 @@ def restore_rng_state(state):
 
 
 def load_config(path):
+    path = Path(path).absolute()
+    if (path.suffix.lower() != '.json' or not path.is_file() or path.is_symlink()
+            or path.resolve(strict=True) != path or path.stat().st_nlink != 1):
+        raise ValueError('Configuration must be a canonical, unaliased JSON file')
     configure_numerics()
-    payload = Path(path).read_bytes()
+    payload = path.read_bytes()
     config = json.loads(payload)
     if config != json.loads(CONFIG_PATH.read_bytes()):
         raise ValueError("Configuration differs from the locked HUST-E1 v0.1 settings")
@@ -473,11 +477,22 @@ def _validate_completed_hashes(root, output, task_id):
 
 
 def train_task(*, model_type, source_frequency, fold, seed, config_path,
-               training_bundle, normalization_path, run_root, mbgm_root, device='cpu', resume=False):
+               training_bundle, normalization_path, run_root, mbgm_root, device='cpu', resume=False,
+               expected_bundle_sha256=None, expected_normalization_sha256=None):
     """One source task; resume is last.pt only, at a committed complete epoch."""
     from .hust_e1_inference import training_id
-    config, config_hash = load_config(config_path)
     task_id = training_id(source_frequency, fold, model_type, seed)
+    request_identity = {'expected_source_frequency': source_frequency, 'expected_fold': fold,
+                        'expected_training_id': task_id, 'expected_model_type': model_type,
+                        'expected_seed': seed}
+    # Bind the requested task before touching run state, RNG, model, or signal bytes.
+    preflight = data.preflight_training_bundle(
+        training_bundle, normalization_path, **request_identity,
+        expected_bundle_sha256=expected_bundle_sha256,
+        expected_normalization_sha256=expected_normalization_sha256)
+    norm_hash = preflight['normalization_sha256']
+    bundle_hash = preflight['bundle_sha256']
+    config, config_hash = load_config(config_path)
     root = _check_root(run_root)
     if root not in Path(normalization_path).resolve().parents:
         raise ValueError('Frozen normalization must be inside the shared run directory')
@@ -498,8 +513,6 @@ def train_task(*, model_type, source_frequency, fold, seed, config_path,
         seed_everything(seed)
         model = build_model(model_type, mbgm_root).to(device)
         optimizer = make_optimizer(model, config)
-        norm_hash = data.sha256(normalization_path)
-        bundle_hash = data.sha256(training_bundle)
         identity = _code_identity()
         lineage = None
         # Completed task checks do not load the signal arrays again.
@@ -524,7 +537,9 @@ def train_task(*, model_type, source_frequency, fold, seed, config_path,
             if _is_complete(checkpoint, rule):
                 return _summary(root, output, checkpoint, rule, skipped=True)
             start, cumulative, best = checkpoint['epoch'] + 1, checkpoint['optimizer_updates'], checkpoint['best_development']
-        source, development, loaded_lineage = data.load_training_bundle(training_bundle, normalization_path)
+        source, development, loaded_lineage = data.load_training_bundle(
+            training_bundle, normalization_path, **request_identity,
+            expected_bundle_sha256=bundle_hash, expected_normalization_sha256=norm_hash)
         if (loaded_lineage['source_frequency_hz'] != source_frequency or loaded_lineage['fold'] != fold
                 or loaded_lineage['bundle_sha256'] != bundle_hash or loaded_lineage['normalization_sha256'] != norm_hash
                 or len(source) != 288 or len(development) != 96):
@@ -585,7 +600,9 @@ def run_serial_tasks(*, config_path, run_root, mbgm_root, bundle_resolver, devic
             result = train_task(model_type=identity['model_type'], source_frequency=identity['source_frequency'],
                 fold=identity['fold'], seed=identity['seed'], config_path=config_path,
                 training_bundle=inputs['training_bundle'], normalization_path=inputs['normalization_path'],
-                run_root=root, mbgm_root=mbgm_root, device=device, resume=output.exists())
+                run_root=root, mbgm_root=mbgm_root, device=device, resume=output.exists(),
+                expected_bundle_sha256=inputs.get('expected_bundle_sha256'),
+                expected_normalization_sha256=inputs.get('expected_normalization_sha256'))
             results.append(result)
             import gc
             gc.collect()
