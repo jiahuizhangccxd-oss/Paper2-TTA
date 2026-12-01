@@ -1,4 +1,4 @@
-# Paper2-TTA：二级大纲与段落意群蓝图（V1.3.5）
+# Paper2-TTA：二级大纲与段落意群蓝图（V1.3.6）
 
 * **Candidate Title:** Fault-Type-Specific Modality Heterogeneity and Adaptation Harm in Multimodal Test-Time Adaptation for Industrial Fault Diagnosis
 * **中文对应题目：** 面向工业故障诊断的多模态测试时适应：故障类型相关的模态异质性与适应损害分析及应对
@@ -17,13 +17,13 @@ $$
 
 论文首先研究不同故障类别的相对模态诊断表现如何随工况变化，再比较多模态诊断器适应前后的整体与类别收益，最后分解故障损害的漏报和类型混淆后果。模态间表现差异提供适应问题的背景，类别级错误后果提供评价适应决策的依据。
 
-当前HUST证据呈现协议相关的适应响应：记录级单类别协议下，已测Tent-BN1d整体故障Recall下降；固定工况随机混合流下，整体Recall提高，但方向和任务内部的类别损害、全局漏报增加仍然存在。候选方法据此研究如何将无标签类别条件多模态证据转化为适应动作。
+HUSTmotor 与 SCARA 的现有证据均呈现协议相关的适应响应：记录级单类别协议下，已测 Tent-BN1d 整体 Recall 下降；固定工况随机混合流下，整体 Recall 提高，但仍存在方向或任务内部的类别损害。HUST E4 的全局漏报增加与 SCARA E2 的漏报减少、类型混淆及误报增加属于不同数据集与协议的结果，分别解释。后续候选方法以 **E4 混合类别目标流为主要评价场景，E2 为单记录对照**，研究如何将无标签类别条件多模态证据转化为适应动作。
 
 ### 0.2 Abstract Blueprint（四句式）
 
 1. **背景：** 工况迁移可能改变工业多模态观测的类别条件诊断表现，使统一的无标签适应面临模态间表现分化与类别风险不一致的问题。
 2. **问题与思路：** 本文以模态异质性、适应收益与损害、故障错误后果三个RQ组织分析，并研究类别条件多模态判别证据到适应决策的候选框架。
-3. **实证发现：** HUSTmotor中，冻结模态排序随类别和工况方向变化；记录级Tent-BN1d整体故障Recall下降，随机混合流则提高34.4900 pp，但仍伴随条件性类别损害和全局漏报增加。分支及融合BN诊断提供辅助的统计路径敏感性证据。
+3. **实证发现：** HUSTmotor 中，记录级 Tent-BN1d 故障 Macro Recall 下降，E4 随机混合流则提高 34.4900 pp，同时伴随条件性类别损害和全局漏报增加；SCARA 融合四类 Macro Recall 在 Frozen、E2、E4 下分别为 52.77%、24.12%、84.61%。E1 支持 RQ1，E2/E4 支持 RQ2，逐窗配对错误后果支持 RQ3 的描述性分析；分支及融合 BN 诊断仍为辅助证据。
 4. **价值与验证：** 后续通过最近邻公平比较、机制消融及独立采集验证，检验类别条件适应决策能否兼顾多模态诊断收益与故障类别风险。
 
 ### 0.3 Two Candidate Contributions
@@ -236,6 +236,8 @@ $$
 
 ## 4. Methodology（候选多模态方法框架）
 
+后续方法的主要评价场景为 E4 混合类别目标流，E2 保留为单记录适应对照。E1 的冻结模态比较提供 RQ1 的动机，E2/E4 的适应响应及逐窗错误分解分别衔接 RQ2、RQ3；这一评价安排不预先确认 C1/C2 的有效性或独立创新性。
+
 ### 4.1 Class-Conditional Evidence for Multimodal Adaptation
 
 **[P17] 类别条件证据到多模态适应动作**
@@ -271,30 +273,41 @@ $$
 **[P21] 源训练划分、配置与归一化**
 
 - **Topic Sentence：** 独立单模态与融合配置各有固定源训练身份，为配对适应比较提供初始化。
-- **意群推演：** 五Fold轮换训练288窗、开发96窗、留出96窗，每类48/16/16窗。VIB、ACOUSTIC、VA三配置×四源×五Fold×五Seed形成300个源模型，每配置100个，训练Seed为0–4。源训练子集拟合逐通道均值与总体标准差（ddof=0），目标不重新拟合；源开发集用于模型选择。独立单模态隐藏宽128、VA隐藏宽89，各编码输出512维；VA拼接为1024维并输出六类。容量和训练差异在配置比较中保留（Fig. 2）。
+- **意群推演：** HUST 的五 Fold 轮换训练 288 窗、开发 96 窗、留出 96 窗，每类 48/16/16 窗。VIB、ACOUSTIC、VA 三配置×四源×五 Fold×五 Seed 形成 300 个源模型，每配置 100 个，训练 Seed 为 0–4。源训练子集拟合逐通道均值与总体标准差（ddof=0），目标不重新拟合；源开发集用于模型选择。HUST 独立单模态隐藏宽 128、VA 隐藏宽 89，各编码输出 512 维；VA 拼接为 1024 维并输出六类。SCARA 三配置均沿用 hidden128，Fusion 拼接后输出四类，不能视为与 HUST VA 同容量配平（Fig. 2）。
 
 **SCARA 跨负载设置。** 固定第 1 批、4000r，在 0、3、6、9 kg 间建立 12 个有向迁移任务。四类分别为花键螺母卡滞、螺旋螺母卡滞、正常丝杠和缺滚珠。每条记录 50 窗，每窗 1,024 点。比较六路电信号、三轴振动及双路融合。每类划为五个连续块，每折 30 窗训练、10 窗选模、10 窗留出。标准化仅拟合当折训练窗。四源×三模型×五折×五个训练 Seed（0～4）共 300 个源模型。每个 Seed 内先汇总五折，再等权平均方向，最后报告五个 Seed 的均值与样本标准差。Seed 42 仅用于回归核对。
+
+HUST 与 SCARA 的源训练均使用 SGD（lr=0.001、momentum=0.9、weight_decay=0.0001）、Cross Entropy、batch size=16；按源域开发集 Macro Recall 严格改善选模，同分保留最早轮，max/min epochs=100/20、patience=20。SCARA 每折四类合计 120/40/40 窗，编号互斥；这不消除历史振动循环补齐导致的采样值复用，也不确认电振采样点的物理同步。
 
 ### 5.2 Target-Stream Protocols
 
 **[P22] Protocol A: Record-wise Single-class TTA（E2/E3-4）**
 
 - **Topic Sentence：** 记录级协议以单一真实状态类的记录为计算Episode，在记录内延续状态、记录间恢复源初始化。
-- **意群推演：** 每记录80窗分为五批、每批16窗，前四批以更新前状态预测后更新，第五批只预测；适应器接收匿名身份而非真实类别。每模型—目标任务包含六记录、480窗、30批、24更新及六次初始化。每配置100模型×三目标×六记录共1800次Episode评价（Fig. 4）。
+- **意群推演：** HUST 每记录 80 窗分为五批、每批 16 窗；SCARA 每记录 50 窗分为五批、每批 10 窗。两者均先保存同次前向的更新前预测，前四批各更新一次，第五批只预测；适应器接收匿名身份而非真实类别。每条记录独立恢复源模型及源归一化并清空适应和优化器状态。HUST 每模型—目标含六记录，SCARA 含四记录；具体预算并列于下表（Fig. 4）。
 
 **[P23] Protocol B: Mixed-class Streaming TTA（E4）**
 
-- **Topic Sentence：** 随机混合流协议在同一固定目标工况内交错六条匿名记录，并保持整个流的适应状态连续。
-- **意群推演：** 各队列80窗，A–F各重复80次的列表以stream_seed=20261128作一次Python Random/MT19937 shuffle，再逐队列读取下一个窗口，保留队内顺序。同目标所有模型共享冻结流；每任务一次初始化，480窗、30批×16，B5/10/15/20/25/30只预测，其余24批更新。预算区块不重置，任务结束恢复源状态。E4使用100个VA模型，各评价三个目标，共300任务（Fig. 9）。
+- **Topic Sentence：** 随机混合流协议在同一固定目标工况内交错匿名记录，并保持整个流的适应状态连续，是后续方法的主要评价场景。
+- **意群推演：** HUST 的 A–F 六队列各 80 窗，SCARA 的 A–D 四队列各 50 窗；各自队列标识的等量列表以 stream Seed 20261128 作一次 Python Random/MT19937 shuffle，再逐队列读取下一个窗口，保留队内顺序。同目标所有模型共享冻结流，每条完整流仅初始化一次。两数据集均每第 5 批只预测，其余批次各更新一次，预算区块之间不重置模型或 Adam。每数据集的主矩阵使用 100 个融合源模型×三个目标，共 300 任务（Fig. 9）。
 
-两协议使用相同物理窗口和更新预算，同时改变Batch组成、窗口排列及记录间重置。E4的整体六类等量是受控数据组成，局部比例随机；该固定目标工况流不代表工业自然类别到达分布或跨记录时间连续性。
+| 数据集与协议 | 每记录窗数 | 每模型—目标的记录/窗口 | 批次 | 参数更新 | 源状态初始化 |
+|---|---:|---:|---|---:|---:|
+| HUST E2/E3-4 | 80 | 6 / 480 | 每记录 5×16；共 30 批 | 每记录 4；共 24 | 每记录一次，共 6 次 |
+| HUST E4 | 80 | 6 / 480 | 整流 30×16 | 24 | 整流一次 |
+| SCARA E2/E3-4 | 50 | 4 / 200 | 每记录 5×10；共 20 批 | 每记录 4；共 16 | 每记录一次，共 4 次 |
+| SCARA E4 | 50 | 4 / 200 | 整流 20×10 | 16 | 整流一次 |
+
+训练 Seed 0–4 与流顺序 Seed 分别索引源模型和目标排列，不混作统计重复。主随机流 Seed 为 20261128，五顺序敏感性另含 20261129、20261130、20261201、20261202；对应范围为 HUST 5→10 Hz、SCARA 0→3 kg 的 25 个融合模型。P1 同质连续和 P2-Balanced 仅为各自首方向、Fold 1、训练 Seed 0 的单模型试点，不扩成全方向证据。
+
+在同一数据集内，E2/E4 使用相同窗口和总更新预算，同时改变 Batch 组成、窗口排列及记录间重置。HUST 的六类等量及 SCARA 的四类等量均为受控流组成，局部比例随机，不代表工业自然类别到达分布或跨记录时间连续性。现有对照支持完整协议差异，不分离这些因素的独立因果作用。
 
 ### 5.3 Baselines and Comparison Fairness
 
 **[P24] Frozen、Tent-BN1d与统计路径辅助对照**
 
 - **Topic Sentence：** 每个适应结果与同配置自身Frozen配对，Tent-BN1d采用固定更新对象与优化参数。
-- **意群推演：** Tent使用当前批BN统计且不累计running statistics，保留原eps；仅更新有效BN affine。VA为36个有效BN、72个affine张量、6656标量，独立单模态各18个BN、36张量、4352标量。卷积、分类头和未用路径冻结；Adam lr=0.001、betas=(0.9,0.999)、weight_decay=0，CPU float32、全局eval且Dropout关闭。BN-stat-only只作已有统计路径辅助对照，E4未增跑该条件；Tent−BN比较相同统计路径下额外affine更新轨迹（Table 4、Table 8）。
+- **意群推演：** Frozen 使用源检查点的 BN running statistics；Tent 使用当前批 BN 统计且不累计 running statistics，保留原 eps，仅更新实际执行的 BN affine。HUST VA 为 36 个有效 BN、72 个 affine 张量、6656 标量；SCARA Fusion 为 36/72/8704。两数据集的独立单模态各为 18/36/4352。卷积、分类头和未用频率路径冻结；Adam lr=0.001、betas=(0.9,0.999)、weight_decay=0、eps=1e-8，BN eps=1e-5；适应时全局 eval、Dropout 关闭。HUST 记录为 CPU float32，SCARA 正式矩阵为 GPU float32。BN-stat-only 仅为已有 HUST 统计路径辅助对照，E4 和 SCARA 未增跑该条件；Frozen→Tent 同时改变 BN 统计与 affine 更新，不能称为纯参数 TTA（Table 4、Table 8）。
 
 **[P25] 最近邻的可比性合同**
 
@@ -306,12 +319,12 @@ $$
 **[P26] 指标实例化与逐窗口配对**
 
 - **Topic Sentence：** 多模态配置的评价同时保留整体性能、故障类别收益及漏报/混淆后果。
-- **意群推演：** HUST采用五故障Macro Recall、六类Macro Recall、FMR、FAR及逐类Recall变化。五故障等量且只有一个正常类，使FMR为五类FN均值、FAR为$1-\Pi(H,H)$。正确性转移以相同Checkpoint、record_id、window_id配对，报告CC/CW/WC/WW和NetCorrect=WC−CW；WW内部的错类改变和漏报↔混淆转换分别统计（Table 2）。
+- **意群推演：** HUST 采用五故障 Macro Recall 和六类 Macro Recall，正常类 H 的 class_id=3；SCARA 对应三故障 Macro Recall 和四类 Macro Recall，正常类的 class_id=2，故障类为 0、1、3。均报告 FMR、FAR 及逐类 Recall；FMR 分母为真实故障评价数，FAR 分母为真实正常评价数。正确性转移以相同源模型、记录及窗口配对，报告 CC/CW/WC/WW 和 NetCorrect=WC−CW；WW 内部的错类改变和漏报↔混淆转换分别统计。SCARA 正文 52.77/24.12/84.61% 均为四类 Macro Recall-All，不能与 HUST 故障 Macro Recall 混列（Table 2）。
 
 **[P27] 分层聚合与物理解释单位**
 
 - **Topic Sentence：** Fold、训练Seed和目标流重排描述模型与协议敏感性，统计解释仍受原始多模态采集范围约束。
-- **意群推演：** E1源端五Fold Holdout汇成OOF，目标先算各Fold Recall后平均。适应结果先按每完整80窗类记录计数，再在方向/训练Seed内平均五Fold，每Seed等权平均12方向，最后汇总五Seed均值及样本SD（ddof=1）；配对差遵循同样层次。每配置每方法144000次模型—窗口评价仍来自24记录/1920唯一窗口；每方向每类80窗被25模型重复评价。全局类均值、方向类均值及任务内异号收益分别报告。E3-2/E3-3的20模型子集单独解释（Table 2）。
+- **意群推演：** E1 源端五 Fold Holdout 汇成 OOF，每个 Seed 的每个源窗口仅计一次；目标先算各 Fold Recall 后平均。HUST 每完整类记录 80 窗，SCARA 为 50 窗，再在方向/训练 Seed 内平均五 Fold，每 Seed 等权平均 12 方向，最后汇总五 Seed 均值及样本 SD（ddof=1）；配对差遵循同样层次。HUST 每配置每方法 144000 次模型—窗口评价来自 24 记录/1920 唯一窗口，每类 24000 次；SCARA 对应 60000 次，来自 16 记录/800 窗口，每类 15000 次，故障分母 45000、正常分母 15000。HUST E3-2/E3-3 的 20 模型子集及单模型 pilot 单独解释，不并入完整矩阵（Table 2）。
 
 ---
 
@@ -338,7 +351,7 @@ $$
 - **Topic Sentence：** 同一记录级协议下，独立模态与融合模型表现出不同的故障类别适应响应。
 - **意群推演：** VIB、ACOUSTIC和VA整体故障Macro Recall分别下降11.364167、8.334167和11.449167 pp。BF/BROKEN受到较大损害，MISAL在配置间出现改善与损害方向冲突，UNBAL三配置均下降但幅度不同，BOW三配置均提高，H作为正常参照。具体类别差值见附录A.3；VA复用E2结果（Table 8）。
 
-**SCARA（RQ2、RQ3）。** E2 每条目标记录由五批各 10 窗构成，恢复源检查点后先预测再更新，末批仅预测。融合 Macro Recall-All 从 52.77% 降至 24.12%。12 个方向整体均下降，其中 11 个仍有至少一类受益。E3-4 的融合逐窗配对显示，故障漏报净减 6,091 次，故障类型混淆净增 16,525 次，正常误报净增 6,755 次。单模态的后果亦有差异，振动模型的漏报从 3,395 次升至 6,101 次。
+**SCARA（RQ2、RQ3；E2 记录级对照）。** 每条目标记录由五批各 10 窗构成，恢复源检查点后先预测再更新，末批仅预测。融合 Macro Recall-All 从 52.77% 降至 24.12%。12 个方向整体均下降，其中 11 个仍有至少一类受益。E3-4 的 Fusion 项复用 E2；这里的故障漏报净减 6,091 次、类型混淆净增 16,525 次、正常误报净增 6,755 次均为 **E2−Frozen** 的逐窗配对计数，不是 E4 后果。单模态 E3-4 的后果亦有差异，振动模型漏报从 3,395 次升至 6,101 次。公开聚合计数及复核方式见附录 A.4。
 
 ### 6.3 Auxiliary Branch and Fusion Diagnostics (E3-2 & E3-3)
 
@@ -369,14 +382,14 @@ $$
 - **Topic Sentence：** VA融合预测的类别收益与损害对应不同错误后果：全局故障间混淆减少，同时漏报风险升高。
 - **意群推演：** 将上述类别Recall进一步按错误去向分解，全局五故障FN均增加、FC均减少；漏报615→2008，类型混淆83126→40345。FMR由0.5125%升至1.6733%，FAR由87.7750%降至16.0958%。局部Recall下降主要体现为FC增加，整体收益中的FN恶化则是另一风险维度，说明同一融合配置的类别识别收益与故障检出风险需要联合评价。漏报新增与修复、类型混淆新增与修复及WW错误种类转换分开统计（Table 9C）。
 
-**SCARA 混合流（RQ2）。** 将同一目标负载下四条记录交错成 200 窗的混合流，每条记录内部顺序保留。20 批各 10 窗，第 5、10、15、20 批仅预测，其余 16 批预测后更新，流内保留模型与优化器状态。固定主流 Seed 20261128，融合 Macro Recall-All 达 84.61±1.12%，相对 Frozen 提高 31.84±5.28 pp。12 个方向均整体改善，其中 11 个仍有至少一类 Recall 下降。0→3 kg 额外检查五种流顺序，Macro Recall-All 为 79.02%～83.26%。E2 与 E4 更新总数相同，批次组成、窗口顺序及重置边界同时改变，差异只能归于完整协议。
+**SCARA 混合流（RQ2；后续主要评价场景）。** 将同一目标负载下四条记录交错成 200 窗的混合流，每条记录内部顺序保留。20 批各 10 窗，第 5、10、15、20 批仅预测，其余 16 批预测后更新，流内保留模型与优化器状态。固定主流 Seed 20261128，融合 Macro Recall-All 达 84.61±1.12%，相对 Frozen 提高 31.84±5.28 pp。12 个方向均整体改善，其中 11 个仍有至少一类 Recall 下降。0→3 kg 敏感性共检查五种流顺序（含主顺序），Macro Recall-All 为 79.02%～83.26%。这些 E4 结果与前述 E2 错误计数分开；两协议同时改变批次组成、窗口顺序及重置边界，不能将差异单独归因于混合类别、BN 统计或参数更新。
 
 ### 6.5 Planned Fair Comparisons and Candidate-Method Evaluation
 
 **[P36] 最近邻比较、候选方法与必要性消融**
 
 - **Topic Sentence：** 候选方法的有效性仍需统一权限与预算下的多模态最近邻比较、机制消融和独立验证。
-- **意群推演：** Table 10A登记已知机制与访问权限，Table 10B性能结果尚未执行；候选机制确定后，Table 11再检验类别条件证据及实际采用的辅助机制。评价同时覆盖整体/类别诊断、FN/FC及开销。HUSTmotor 与 SCARA 已有结果用于回答三个研究问题。候选方法的有效性仍待独立实验验证。
+- **意群推演：** Table 10A 登记已知机制与访问权限，Table 10B 性能结果尚未执行；候选机制确定后，Table 11 再检验类别条件证据及实际采用的辅助机制。后续以 E4 混合类别目标流为主要场景，以 E2 单记录协议为对照，评价同时覆盖整体/类别诊断、FN/FC、误报及开销。HUSTmotor 与 SCARA 已有结果用于回答三个研究问题，不能替代候选方法的独立有效性验证。
 
 ---
 
@@ -393,15 +406,15 @@ $$
 
 **[P38] 物理覆盖与无标签多模态证据的失效边界**
 
-- **Topic Sentence：** 当前结论受HUST物理采集覆盖和无标签证据有效性约束，通用形式化并不扩大已验证范围。
-- **意群推演：** 每类每频率只有一条记录，Fold/Seed和流重排不增加独立采集；同故障跨频率电机、各故障电机及未知健康/完整设备映射的具体边界见附录A.3。多模态共同失准、伪类别污染和短Episode是待检验失效解释。拒更、阈值及回退须由合法无标签信息决定，其必要性与效果随候选方法一并验证。
+- **Topic Sentence：** 当前结论受 HUST 与 SCARA 的物理采集覆盖和无标签证据有效性约束，通用形式化并不扩大已验证范围。
+- **意群推演：** HUST 每类每频率只有一条记录，同故障跨频率电机、各故障电机及未知健康/完整设备映射的边界见附录 A.3；SCARA 使用第 1 批历史 50 窗数组，振动存在循环补齐，采样点物理同步尚未核实，详见 A.6。Fold、Seed 和流重排均不增加独立采集。多模态共同失准、伪类别污染和短 Episode 是待检验解释；拒更、阈值及回退须由合法无标签信息决定，其必要性与效果随候选方法验证。
 
 ### 7.3 Conclusion
 
 **[P39] 结论与贡献确认条件**
 
-- **Topic Sentence：** 现有HUST证据支持多模态诊断中的类别异质性、协议相关适应收益/损害及故障错误后果分化。
-- **意群推演：** 三个RQ分别建立可区分的评价对象。后续围绕C1/C2开展非等价机制、最近邻公平比较与独立有效性检验；本文目前的事实边界是受控HUST记录中的描述性与基线适应证据。
+- **Topic Sentence：** 现有 HUST 与 SCARA 证据支持相对模态诊断表现的类别异质性、协议相关适应收益/损害及故障错误后果分化。
+- **意群推演：** E1 对应 RQ1，E2/E4 对应 RQ2，逐窗配对错误分析对应 RQ3。后续围绕 C1/C2，在 E4 主要场景和 E2 对照下检验非等价机制、最近邻增量及独立有效性。当前证据是指定工业记录、模型及协议下的描述性和基线适应结果，不等于新方法已成立或唯一致因已确认。
 
 ---
 
@@ -479,7 +492,7 @@ $$
 
 官方说明同一故障类别跨四档频率使用同一电机，各故障电机独立；健康电机及完整设备序列号映射未知，不能断言六状态共用一机或必为六机。每记录五个内部Block不是五次采集，块序不认证绝对时钟连续性，Run/Session独立性未知。
 
-**Table 3数值合同（E1）。** 900/900目标配对Macro Recall低于Source Holdout，分母为3配置×4源×3目标×5Fold×5Seed。Source Holdout每项96窗（每类16），Target480窗（每类80）；同一Source Holdout用于三个目标配对。72个六类×12方向单元中，11个在五Seed均值层面排序反转，VA有42个零Recall单元。
+**Table 3数值合同（HUST E1）。** 900/900目标配对Macro Recall低于Source Holdout，分母为3配置×4源×3目标×5Fold×5Seed。Source Holdout每项96窗（每类16），Target480窗（每类80）；同一Source Holdout用于三个目标配对。72个六类×12方向单元中，11个在五Seed均值层面排序反转，VA有42个零Recall单元。
 
 | 类别 | 目标端V−A等方向均值pp |
 |---|---:|
@@ -492,7 +505,7 @@ $$
 
 这些是$\delta_{c,V,A}(\mathbf d_t)$汇总，不是Gamma。30→10 Hz的$\Gamma_{c,V,A}$示例为BROKEN −103.25 pp、UNBAL +98.50 pp；11/72不是显著性检验。
 
-**Table 4数值合同（E2）。** 率单位%，差值单位pp。
+**Table 4数值合同（HUST E2）。** 率单位%，差值单位pp。
 
 | 方法 | Macro Recall–Faults | 相对 Frozen 配对差值 |
 |---|---:|---:|
@@ -502,7 +515,7 @@ $$
 
 另注：`Tent-BN1d − BN-stat-only = +0.054167 pp`。
 
-**Table 5数值合同（E3-1）。** Panel A：`Tent − Frozen` 在144000次重复模型—窗口评价中，`CW = 30690`、`WC = 17449`、`NetCorrect = −13241`（`CC = 8503`、`WW = 87358`）。Panel B：`Tent − BN` 五批增量（每批分母28800次评价，五批净增量合计+60次正确预测，含正常H）：
+**Table 5数值合同（HUST E3-1）。** Panel A：`Tent − Frozen` 在144000次重复模型—窗口评价中，`CW = 30690`、`WC = 17449`、`NetCorrect = −13241`（`CC = 8503`、`WW = 87358`）。Panel B：`Tent − BN` 五批增量（每批分母28800次评价，五批净增量合计+60次正确预测，含正常H）：
 
 | Batch | CW | WC | NetCorrect |
 |---|---:|---:|---:|
@@ -514,7 +527,7 @@ $$
 
 Panel B五批净增+60次包含正常H，与仅故障子集的+65次或+0.054167 pp使用不同分母，分别保留。
 
-**Table 6数值合同（E3-2）。** Panel A为Frozen输入路径18有效层等权的分支统计；Panel B为两个末端Fusion BN的各1800批×512通道（其中 $z_\mu=(\mu_B-\mu_S)/\sqrt{v_S+\epsilon}$，$r^{\mathrm{var}}=(v_B+\epsilon)/(v_S+\epsilon)$）。Panel C：Frozen→Full-BN输出熵 `0.226879 → 1.026947 nats`，Argmax翻转 `21873/28800 = 75.947917%`。
+**Table 6数值合同（HUST E3-2）。** Panel A为Frozen输入路径18有效层等权的分支统计；Panel B为两个末端Fusion BN的各1800批×512通道（其中 $z_\mu=(\mu_B-\mu_S)/\sqrt{v_S+\epsilon}$，$r^{\mathrm{var}}=(v_B+\epsilon)/(v_S+\epsilon)$）。Panel C：Frozen→Full-BN输出熵 `0.226879 → 1.026947 nats`，Argmax翻转 `21873/28800 = 75.947917%`。
 
 | 统计层级 / 分支 | Mean $\lvert z_\mu\rvert$ | Pooled RMS$(z_\mu)$ | Mean $\lvert\ln r^{\mathrm{var}}\rvert$ |
 |---|---:|---:|---:|
@@ -525,7 +538,7 @@ Panel B五批净增+60次包含正常H，与仅故障子集的+65次或+0.054167
 
 批方差采用correction=0，沿用各BN原eps；对数方差比与Recall区分。分支统计先每层通道等权，再1800批等权，最后18有效层等权；末端Fusion是另一聚合口径。Pooled RMS按A.5所列定义计算；无标签输出熵及Argmax变化不等于新增错误。
 
-**Table 7条件合同（E3-3）。** 论文编号 `I1–I7` 对应冻结档案条件 `C1–C7`（与候选贡献 `C1/C2` 不同命名空间），在相同20模型、360基础Episode上比较（新增2520条件Episode）：
+**Table 7条件合同（HUST E3-3）。** 论文编号 `I1–I7` 对应冻结档案条件 `C1–C7`（与候选贡献 `C1/C2` 不同命名空间），在相同20模型、360基础Episode上比较（新增2520条件Episode）：
 
 | 论文编号 | 冻结条件编号 | 使用当前批BN统计的模块 | 整体 Fault Macro Recall 相对 Frozen 变化 |
 |---|---|---|---:|
@@ -541,7 +554,7 @@ Panel B五批净增+60次包含正常H，与仅故障子集的+65次或+0.054167
 
 本表Frozen与Full-BN属于20模型子集，其基准不与Table 4的100模型总体混用。七条件为统计路径干预：全局eval、Dropout关闭、全部affine冻结，无反向传播或优化器更新；仅选中BN使用当前批统计，其余使用源running statistics。early-only只切换首先执行的一个BN模块，不是整个早期阶段；模型和记录复用保持探索性解释。
 
-**Table 8数值合同（E3-4）。** 按各配置自身Frozen配对（`VA` 复用 E2）：
+**Table 8数值合同（HUST E3-4）。** 按各配置自身Frozen配对（`VA` 复用 E2）：
 
 | 配置 / 类别 | `VIB` ($\Delta$ pp) | `ACOUSTIC` ($\Delta$ pp) | `VA` ($\Delta$ pp) |
 |---|---:|---:|---:|
@@ -555,7 +568,7 @@ Panel B五批净增+60次包含正常H，与仅故障子集的+65次或+0.054167
 
 三种模型配置对应两种物理模态；BROKEN的独立VIB/ACOUSTIC冻结Recall接近，适应损害在配置间仍不同。表中变化均相对各配置自身Frozen，VA复用E2，逐类FN/FC状态见A.6。
 
-**Table 9数值合同（E4，Protocol B）。**
+**Table 9数值合同（HUST E4，Protocol B）。**
 
 * **Panel A — 整体指标：** Fault Macro Recall `30.2158% → 64.7058%`（`+34.4900 pp`，五训练Seed样本SD `0.7563 pp`；12方向均值全提高，任务级 `290提高 / 10下降`）；Six-class Macro Recall `27.2174% → 67.9056%`（`+40.6882 pp`，`299提高 / 1下降`）；`FMR` `0.5125% → 1.6733%`（`+1.1608 pp`）；`FAR` `87.7750% → 16.0958%`（`−71.6792 pp`）。
 * **Panel B & C — 各类别召回率与错误后果（12方向等权全局均值，每类分母24000次评价）：**
@@ -587,23 +600,34 @@ Panel B五批净增+60次包含正常H，与仅故障子集的+65次或+0.054167
 | 融合逐记录 Tent |22.95|22.16|20.69|30.69|24.12|
 | 融合混合流 Tent |85.15|56.16|97.13|100.00|84.61|
 
-仅对三个故障类计算 Macro-Faults，逐记录适应前后依次为电信号 33.23→25.41%、振动 75.27→27.94%、融合 48.46→25.27%。每模型共 60,000 次配对预测，其中故障 45,000 次、正常 15,000 次。Fold、Seed 及方向间重复评价不增加物理采集数。SCARA 融合 hidden128，HUST 融合 hidden89，跨数据集比较需保留容量差异。
+仅对三个故障类计算 Macro-Faults，逐记录适应前后依次为电信号 33.23→25.41%、振动 75.27→27.94%、融合 48.46→25.27%。每种模型配置×协议共 60,000 次配对预测，其中故障 45,000 次、正常 15,000 次。Fold、Seed 及方向间重复评价不增加物理采集数。SCARA 融合 hidden128，HUST 融合 hidden89，跨数据集比较需保留容量差异。
 
-### A.4 本地证据与引用入口
+### A.4 仓库证据、公开复核与本地入口
 
-**成稿替换说明。** 以下为证据文件、文献及实现的本地锚点；成稿时将本地入口替换为对应的正式文献引用或补充材料索引。
+**交付范围。** 实验已完成、大纲已收录结果、Git 已交付运行入口是三件不同的事。以下区分 clone 后可打开的材料和仍依赖本机资产的复核入口；成稿时再替换为正式文献引用或补充材料索引。历史审查档案及其 SHA 清单保持原样。
 
-- [E1冻结结果](../experiments/S02_HUST_E1/E1_v0.1_frozen_results.md)：72单元、11反转、42零Recall、900配对、OOF与目标聚合。
-- [E2冻结结果](../experiments/S02_HUST_E2/E2_frozen_results.md)：三方法、BN/affine与信息权限；六位精度以其登记正式CSV为准。
-- [E3辅助诊断冻结结果](../experiments/S02_HUST_E3/E3_v0.1_diagnostic_results.md)：错误流、20模型、分支/Fusion统计、七条件及类别代价。
-- [E3-4冻结结果](../experiments/S02_HUST_E3/E3-4_frozen_results.md)：三配置、配对合同、VA复用和总体/逐类结果。
-- [E4正式全方向报告](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/audit_report.md)、[全局正式指标](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/global_metric_summary.csv)：固定工况协议、12方向和四项总体指标。
-- [E4全局类Recall](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/table_B_global_class_recall_and_change_counts.csv)、[方向类Recall](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/table_B_direction_class_recall.csv)、[模型—目标类配对](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/table_B_model_target_class_pairs.csv)：全局、方向和任务内类别收益/损害三个层级。
-- [E4既有独立评分](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/scoring/metrics.csv)、[既有混淆矩阵](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/scoring/confusion_matrices.csv)、[类错误后果](../../../../Research/zjh-TTA-Learning/outputs/S02_HUST_E1_v0_1/E4_MixedClass_Pilot/P2_Random_AllDirections/table_D_global_class_error_consequences.csv)：290/300故障宏Recall改善、FN/FC及CW/WC/WW后果。
-- [模型实现](../../src/S01_Package/hust_e1_models.py)、[指标实现](../../src/S01_Package/hust_e1_evaluation.py)、[适应实现](../../src/S01_Package/hust_e2_adaptation.py)：模型维度、指标定义与适应协议的实现依据。
-- [AdaPGC-plus固定原文v1](https://arxiv.org/html/2611.03232v1)、[TTSA正式题录](https://proceedings.mlr.press/v267/chen25ch.html)、[DiagConTA DOI](https://doi.org/10.1109/TII.2026.3691586)、[PHMT固定代码](https://github.com/Bojian-Chen/PHMT/tree/48541657ba8a68e1d8c7dc22c3278cdfd92d3128)：对应的方法原文、正式题录及固定版本代码。
+**仓库内可访问。**
 
-**SCARA 本地复核入口。** `paper/experiments/S02_SCARA_E1/Fusion50_B1_0to3_Seed42_FiveFold_Test_20261201/` 下的 `run_suite.py` 和 `scara_full_results.sqlite3` 保存全套计算入口与正式结果。目录沿用先导实验名称，正式统计使用训练 Seed 0～4。
+- [HUST E1 配置](../../src/S02_Configs/hust_e1_v0_1.json)、[模型实现](../../src/S01_Package/hust_e1_models.py)、[指标实现](../../src/S01_Package/hust_e1_evaluation.py)：本 PR 已跟踪的配置与实现；本机另有未提交的实现增量，不能据此声称完整正式运行栈已交付。
+- [SCARA 历史协议 v0.2](../experiments/S02_SCARA_E1/E1_protocol_v0.2.md)、[v0.3](../experiments/S02_SCARA_E1/E1_protocol_v0.3.md)：历史 A/C 路线，不等同于本轮 B1 Fusion50 的全套执行代码。
+- [SCARA 公开聚合计数](../experiments/S02_SCARA_E1/Fusion50_B1_0to3_Seed42_FiveFold_Test_20261201/public_summary.json)、[独立汇总校验入口](../experiments/S02_SCARA_E1/Fusion50_B1_0to3_Seed42_FiveFold_Test_20261201/verify_summary.py)：按方向×训练 Seed 提供三模态正确数、源域 OOF、E2 配对转移及 E4 流敏感性计数。仅依赖 Python 标准库，可复核 52.77%、24.12%、84.61%、12/11 方向计数及 E2 错误后果，不包含原数组、逐窗预测、标准化参数或检查点。
+
+从仓库根目录运行：
+
+```bash
+python -B paper/experiments/S02_SCARA_E1/Fusion50_B1_0to3_Seed42_FiveFold_Test_20261201/verify_summary.py
+```
+
+此入口验证公开聚合计数及其算术一致性，不代替从原始信号重跑实验或独立核验标签。正式统计仅使用训练 Seed 0～4；目录沿用先导名称，Seed 42 的五个模型不进入正式结果。
+
+**本地复核入口（未随本 PR 交付）。** 以下代码路径用于定位已有本机材料，不是 clone 后可打开的链接。
+
+- HUST 冻结结果：`paper/experiments/S02_HUST_E1/E1_v0.1_frozen_results.md`、`paper/experiments/S02_HUST_E2/E2_frozen_results.md`、`paper/experiments/S02_HUST_E3/E3_v0.1_diagnostic_results.md`、`paper/experiments/S02_HUST_E3/E3-4_frozen_results.md`。分别登记 E1 的 900 配对、E2 协议、E3 辅助诊断及 E3-4 对照；精确值以各文件登记的正式 CSV 为准。
+- HUST E4 外部结果根目录记为 `<HUST_RUN_ROOT>/E4_MixedClass_Pilot/P2_Random_AllDirections/`，其中 `audit_report.md`、`global_metric_summary.csv`、`table_B_global_class_recall_and_change_counts.csv`、`table_B_direction_class_recall.csv`、`table_B_model_target_class_pairs.csv`、`scoring/metrics.csv`、`scoring/confusion_matrices.csv`、`table_D_global_class_error_consequences.csv` 是本地复核入口。它们包含 290/300 故障宏 Recall 改善及类别后果；`<HUST_RUN_ROOT>` 是本机外部结果位置的占位符，不是仓库路径。
+- HUST E2–E4 运行代码（包括 `src/S01_Package/hust_e2_adaptation.py`）与上述结果未纳入本 PR，不能据大纲中的数字推断其已发布。
+- SCARA 同目录中的 `run_suite.py`、`run_test.py`、`run_e2.py`、`scara_full_results.sqlite3` 和五个先导 `best.pt` 仅在本机。现有 `run_suite.py:summarize` 可从本地结果复算；CLI 还依赖本地数组检查、模型代码及 NumPy/PyTorch 环境，不是本次公开校验入口。此次只读复算使用 SQLite `mode=ro` 和既有评分标签，未训练或推理。完整重跑仍需这些运行依赖、合法数据及源检查点。
+
+**外部文献。** [AdaPGC-plus固定原文v1](https://arxiv.org/html/2611.03232v1)、[TTSA正式题录](https://proceedings.mlr.press/v267/chen25ch.html)、[DiagConTA DOI](https://doi.org/10.1109/TII.2026.3691586)、[PHMT固定代码](https://github.com/Bojian-Chen/PHMT/tree/48541657ba8a68e1d8c7dc22c3278cdfd92d3128)：对应的方法原文、正式题录及固定版本代码。
 
 ### A.5 稿件写作与引用规范
 
@@ -627,14 +651,14 @@ Panel B五批净增+60次包含正常H，与仅故障子集的+65次或+0.054167
 1. **方法核心定义（`C1`，待验证）：** 确定类别条件证据的维度与估计器、适应动作映射 $\mathscr U_\psi$、优化目标、更新参数集合、触发条件及计算复杂度；明确相对 AdaPGC 等方法的非等价增量（对应 `Fig. 10`、`Table 11`）。
 2. **评价独立价值（`C2`，待验证）：** 明确超出常规逐类指标的评价目标、决策价值与独立有效性验证方案。
 3. **公平近邻与候选方法实验：** AdaPGC、AdaPGC-plus、DASP 等在统一骨干、权限与预算下的公平移植与运行尚待完成（`Table 10B`）；候选新方法主对比、必要性消融及独立采集/跨设备验证均待执行。
-4. **既有实验细节补全：** E3-4 逐类正式 `FN/FC` 及配对变化表、正文源训练超参数汇总和引用槽位的原文段落定位仍待补齐。冻结源 BN 统计下的纯参数 TTA 尚未执行。
+4. **既有实验细节补全：** HUST E3-4 逐类正式 `FN/FC` 及配对变化表、引用槽位的原文段落定位仍待补齐；SCARA E2 的配对错误聚合来源见 A.4。冻结源 BN 统计下的纯参数 TTA 尚未执行。
 5. **数据与验证范围：** HUSTmotor 有 24 条记录、1,920 个唯一窗口。SCARA 本轮使用第 1 批 50 窗融合数组，16 条类别×负载记录共 800 个窗口。历史 A/C 准入记录与本轮协议分别保留。振动序列存在循环补齐，源域 OOF 仅反映记录内留出表现。电振按数组索引配对，采样点物理同步尚未核实。
-6. **未锁定机制与待检验解释：** Gaussian、Gate、Prototype、动态融合、保守更新及阈值/回退均为候选。工况信息允许但不强制使用；HUST 的 `set_frequency_hz` 已知，不要求实时估计转速。共同模态失准、伪类别污染及 80 窗短 Episode 的致因仍待独立检验。
+6. **未锁定机制与待检验解释：** Gaussian、Gate、Prototype、动态融合、保守更新及阈值/回退均为候选。工况信息允许但不强制使用；HUST 的 `set_frequency_hz` 已知，不要求实时估计转速。共同模态失准、伪类别污染及短 Episode（HUST 80 窗、SCARA 50 窗）的致因仍待独立检验。
 
 #### A.6.2 实验复用、执行契约与统计说明
 
-1. **已冻结资产复用：** E3-2 与 E3-3 共用 20 个对角 Fold/Seed `VA` 模型（每源 $f=s+1$ 的五组合）及 360 个基础 Episode；E3-4 的 `VA` 项复用 E2 结果。E4 正式矩阵包含 275 个新增完整任务及 25 个 `5→10 Hz` 主流复用任务。
-2. **预测与更新顺序：** 正式预测遵循 `Predict → 原子 Save → 读回 Verify → Adapt`；保存或读回核验失败时不得更新，末批仅预测。
-3. **状态恢复范围：** Protocol A 在记录 Episode 结束时恢复；Protocol B 在完整 480 窗任务结束时恢复，预算区块之间不重置。恢复覆盖模型参数、BN 属性、优化器、随机及其他方法状态，任务间独立初始化。
-4. **历史中断尝试：** E4 四个旧中断尝试不计入正式评分，其恢复证明仍未知；获批全新重启并完整完成的任务才纳入正式矩阵。
+1. **已冻结资产复用：** HUST E3-2 与 E3-3 共用 20 个对角 Fold/Seed `VA` 模型（每源 $f=s+1$ 的五组合）及 360 个基础 Episode；E3-4 的 `VA` 项复用 E2 结果。HUST E4 正式矩阵包含 275 个新增完整任务及 25 个 `5→10 Hz` 主流复用任务。SCARA E3-4 的 Fusion 项也复用对应 E2，不作为独立重复实验。
+2. **预测与更新顺序：** 两数据集均在当前批更新前固定该批预测，末批仅预测。HUST 执行契约为 `Predict → 原子 Save → 读回 Verify → Adapt`，保存或核验失败时不更新；SCARA 在内存固定预测后更新，再以唯一任务键写入紧凑 SQLite，不能声称采用同一逐批落盘过程。
+3. **状态恢复范围：** Protocol A 每条记录独立恢复；Protocol B 在完整目标流边界恢复（HUST 480 窗、SCARA 200 窗），预算区块之间不重置。恢复覆盖模型参数、BN 属性、优化器、随机及其他方法状态，任务间独立初始化。
+4. **历史中断尝试：** HUST E4 四个旧中断尝试不计入正式评分，其恢复证明仍未知；获批全新重启并完整完成的任务才纳入正式矩阵。
 5. **统计解释：** 未进行窗口 bootstrap 或事后显著性推断。当前观察不分离 Batch 组成、窗口顺序、记录间状态重置及模态可靠性的单一因果作用。
