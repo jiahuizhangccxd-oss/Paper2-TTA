@@ -1,4 +1,4 @@
-# Paper2-TTA：二级大纲与段落意群蓝图（V1.3.6）
+# Paper2-TTA：二级大纲与段落意群蓝图（V1.3.7）
 
 * **Candidate Title:** Fault-Type-Specific Modality Heterogeneity and Adaptation Harm in Multimodal Test-Time Adaptation for Industrial Fault Diagnosis
 * **中文对应题目：** 面向工业故障诊断的多模态测试时适应：故障类型相关的模态异质性与适应损害分析及应对
