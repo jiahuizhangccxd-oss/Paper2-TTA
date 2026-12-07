@@ -1,4 +1,4 @@
-# Paper2-TTA：二级大纲与段落意群蓝图（V1.3.7）
+# Paper2-TTA：二级大纲与段落意群蓝图（V1.3.8）
 
 * **Candidate Title:** Fault-Type-Specific Modality Heterogeneity and Adaptation Harm in Multimodal Test-Time Adaptation for Industrial Fault Diagnosis
 * **中文对应题目：** 面向工业故障诊断的多模态测试时适应：故障类型相关的模态异质性与适应损害分析及应对
@@ -326,6 +326,44 @@ HUST 与 SCARA 的源训练均使用 SGD（lr=0.001、momentum=0.9、weight_deca
 
 - **Topic Sentence：** 每个适应结果与同配置自身Frozen配对，Tent-BN1d采用固定更新对象与优化参数。
 - **意群推演：** Frozen 使用源检查点的 BN running statistics；Tent 使用当前批 BN 统计且不累计 running statistics，保留原 eps，仅更新实际执行的 BN affine。HUST VA 为 36 个有效 BN、72 个 affine 张量、6656 标量；SCARA Fusion 为 36/72/8704。两数据集的独立单模态各为 18/36/4352。卷积、分类头和未用频率路径冻结；Adam lr=0.001、betas=(0.9,0.999)、weight_decay=0、eps=1e-8，BN eps=1e-5；适应时全局 eval、Dropout 关闭。HUST 记录为 CPU float32，SCARA 正式矩阵为 GPU float32。BN-stat-only 仅为已有 HUST 统计路径辅助对照，E4 和 SCARA 未增跑该条件；Frozen→Tent 同时改变 BN 统计与 affine 更新，不能称为纯参数 TTA（Table 4、Table 8）。
+
+**算法 1　Frozen：冻结源模型的目标流预测**
+
+两种算法使用同一个源检查点和当折源训练集拟合的逐通道标准化参数。输入为按 §5.2 排列的无标签目标批次，输出为带原始窗口索引的类别预测。标签仅在流结束后用于评分。
+
+```text
+输入：源检查点 C，源均值与标准差，按协议划分的目标流
+对每条流：
+    从 C 恢复模型，设为 eval，关闭 Dropout
+    所有 BN 使用 C 中保存的均值和方差，冻结全部参数
+    对流中每一批 (窗口索引 I, 输入 X)：
+        X ← 使用源均值与标准差进行标准化(X)
+        z ← 模型前向(X)                         # 关闭梯度
+        按 I 保存每个窗口的 argmax(z)
+输出：全部窗口的预测
+```
+
+**算法 2　Tent-BN1d：先预测，再用同一次前向的熵更新**
+
+```text
+输入：与 Frozen 相同的检查点、标准化参数和目标流
+对每条流：
+    从 C 恢复模型，设为 eval，关闭 Dropout
+    有效 BN1d 改用当前批的均值和方差，不累计运行统计
+    仅允许实际执行的 BN1d 缩放 γ 和偏置 β 求梯度
+    为 γ、β 新建 Adam 优化器（超参数见 P24）
+    对流中每一批 (窗口索引 I, 输入 X)，批号 b 从 1 开始：
+        X ← 使用源均值与标准差进行标准化(X)
+        z ← 模型前向(X)                         # 使用进入本批时的 γ、β
+        按 I 保存每个窗口的 argmax(z)            # 本批最终预测
+        若 b 是 5 的倍数：继续下一批
+        p ← 对 z 按类别做 softmax
+        L ← 批内各窗预测熵的均值，即 mean_i[-sum_c p[i,c] log p[i,c]]
+        清空梯度，用 L 反向传播，执行一次 Adam 更新
+输出：全部窗口的预测
+```
+
+E2 的一条流对应一条匿名记录，每条记录评价 5 批，前 4 批更新。E4 的一条流覆盖同一目标工况的全部混合窗口，仅在流开始时恢复源状态。HUSTmotor 的 30 批更新 24 次，SCARA 的 20 批更新 16 次。第 5、10 等只预测批次保留已有状态。Tent 的参数更新从下一批起生效；首批即使尚未更新参数，也可能因 BN 使用当前批统计而与 Frozen 给出不同预测。
 
 **[P25] 最近邻的可比性合同**
 
