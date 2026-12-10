@@ -5,6 +5,14 @@
 
 只记录真正进入研究判断或论文论证的文献。检索结果、摘要宣传语和仅用于浏览的论文不必全部登记。
 
+[历史100条快照](../refs/literature_20261029/RECENT_100.csv) 保留95份PDF、5条待获取的阶段状态。
+[当前100条视图](../refs/directed_reading_20261029/RECENT_100_current_view.csv) 为96份PDF、4条待获取；
+具体缺失条目见[当前缺失子集](../refs/directed_reading_20261029/RECENT_100_current_missing.csv)。
+旧主库 manifest.csv、missing.csv 保存119条主库记录：111份PDF、8条缺失，位置见[08](08_EXECUTION.md)。
+近期100条与主库119条统计范围不同且存在交集：当前96份PDF是主库111份PDF的精确路径子集，不能相加。
+新存储根的123个PDF是五个正式归档目录的文件数，不代表123篇独立作品，也不代表深读数量。
+取得PDF不自动升级全文核验、阅读或verified状态；历史快照及版本差异保持原样。
+
 | Ref ID | Bib key | Verified source | Research question | Method/data | Main evidence | Limitation | Supports/refutes claim | Relation to our work | Full text checked | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 
@@ -26,6 +34,6 @@ Limitation 写原文或可核验方法边界，区分原作者限制与本综述
 Relation to our work 写确切重合、剩余差异与竞争解释，不能因原文未提某个词就判断未研究该机制。
 Supports/refutes claim 可为空；未形成正式 claim 不需要虚构 ID。Full text checked 只能按真实阅读填写。
 
-全文与书目保持原格式和既有位置：本模板书目为 `paper/refs/references.bib`；PDF 目录由实际项目在 05 明确，
+全文与书目保持原格式：本模板书目为 `paper/refs/references.bib`；本项目 PDF 存储与历史字段解析见 [08](08_EXECUTION.md)，
 不得把尚未创建的路径写成已完成归档。统计独立工作、取得全文、深读核验分别报告。
 短记录直接写表格；必要长笔记在本页按 Ref ID 附加，不创建重复 reading matrix。

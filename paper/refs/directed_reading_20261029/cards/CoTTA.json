@@ -1,0 +1,114 @@
+{
+  "paper_id": "CoTTA",
+  "title": "Continual Test-Time Domain Adaptation",
+  "group": "经典TTA/连续流基线（不属于近两年新增）",
+  "counts_as_confirmed": true,
+  "related_questions": [
+    "Q001：测试数据权限、预测/更新时序、状态与预算"
+  ],
+  "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\P0_must_read\\P02_2022_CVPR_CoTTA_Wang_et_al.pdf",
+  "pdf_sha256": "051e84bee98af97136dca92095a9894d639f82d5b29d92758f318412de928d9a",
+  "reading_status": "partial",
+  "reading_scope": "本轮为协议定向阅读，未据生成证据卡升级为全文精读。",
+  "selection_reason": "直接还原EMA教师、源模型锚点、增强平均与随机恢复的先后关系，并核算额外前向。",
+  "prior_reading_scope": "已有guide记录§3/§4.1–4.4局部核查，旧docs03队列标待精读；本轮扩为协议定向阅读，不冒充11页连同补充材料全读。",
+  "pages_read": "PDF pp.1,3–8：§3.1–3.2、Algorithm1、§4.1–4.5、Tables2–6。",
+  "appendix_scope": "本地11页为正式主文+参考文献；论文提及supplement未在该文件中，本轮未取得/核查额外supplement和分割实现。",
+  "task": {
+    "task": "图像分类；另有Cityscapes→ACDC语义分割。",
+    "raw_data": "clean RGB训练图像；目标污染图像，或恶劣天气道路RGB图像。",
+    "modalities": "单视觉模态，增强视图不是额外传感器模态。",
+    "sample_unit": "分类一张图像；分割一帧道路场景像素图。",
+    "input_type": "CIFAR .npy uint8图像 → float32/255 → NCHW；分割原1920×1080缩到960×540输入。",
+    "input_shape": "CIFAR B×3×32×32（代码load_corruptions_cifar布局+数据集尺寸，推断并非实测）；cifar10 YAML B=200。分割输入B=1、RGB 540×960，B×3×540×960为论文尺寸与常规NCHW推断；未核分割代码。",
+    "output_type": "分类代码返回教师logits，损失内softmax；预测argmax。分割最终像素标签图，放大原分辨率评价。",
+    "output_shape": "分类B×10/100/1000为论文类数与分类接口推断；只核CIFAR分类评分代码，ImageNet的模型forward本轮未核。分割类别通道数和内部logit分辨率本轮未说明，评价标签图1080×1920（推断）。",
+    "domains": "源clean训练分布；目标15污染type/severity，或ACDC Fog/Night/Rain/Snow；类别保持同任务，不是类增量。",
+    "permissions": "部署无源样本或目标标签；持有源权重anchor和恢复快照、student、teacher、optimizer。标签仅评分。当前batch可多次增强访问，无历史目标数据buffer。[C1,C2,C4]"
+  },
+  "flow": {
+    "chain": "CIFAR污染.npy/labels.npy → severity切片 → transpose NCHW/float32归一化 → 按200切片 → student/anchor/teacher前向与32增强teacher前向 → 用教师反馈更新student → EMA teacher → 随机恢复student → 返回更新前teacher输出评分。[C3,C4]",
+    "batch": "官方cifar10 YAML B=200，一批图像同污染条件；并非实际连续物理采集。",
+    "ordering": "代码load_cifar10c显式shuffle=False，保持数组顺序；域顺序由config。论文渐进与ImageNet另取10种域序列，不应混为10 random seeds。",
+    "domain_switch": "CIFAR依次15污染severity5；渐进severity1→5→1。ACDC每域400帧、四天气序列重复10次。标准CIFAR实现每severity的首域reset，后续域保留。[C2,C4]",
+    "repetition": "同一到达batch被32增强多次前向；分类每severity每type一轮；ACDC明确回访相同天气组10轮，不等价真实无限新流。",
+    "access": "算法不需要域标签；runner知道枚举条件。无显式样本回放，源权重保留不等于源数据回放。",
+    "predict_update_evaluate": "teacher反馈在当前step更新前生成并作为本batch评价；student更新→EMA→restore后仅影响未来调用。steps=1为主要配置。[C1,C3]",
+    "future_access": "适应函数不取未来batch；runner把整域张量预载到GPU，本身不证明用未来统计/标签优化；同时其物理内存不能仅按当前batch估计。",
+    "example": "示意：gaussian批A到达，源anchor低置信，取教师32增强平均反馈q_A；student向q_A更新，teacher EMA、student随机恢复后，A仍以预先得到的q_A评分；后续shot批B继承这组状态。A/B为示意。"
+  },
+  "update": {
+    "source_training": "可复用既有source模型；CIFAR10 WRN28、CIFAR100 ResNeXt29、ImageNet ResNet50、分割SegFormerB5（论文§4.1）。",
+    "initialization": "student/EMA teacher/source anchor均由源模型拷贝；optimizer snapshot保存。",
+    "trainable": "分类实现开启所有模型参数，collect_params收集requires_grad的weight/bias。",
+    "frozen": "anchor无optimizer更新；EMA teacher不走梯度更新。并非源数据可用。",
+    "normalization": "CIFAR BN running统计置空、强制当前batch统计；其他层参数可梯度更新。[C3]",
+    "loss_feedback": "student相对teacher软目标的交叉熵；teacher来自原始/增强输出；anchor平均置信阈值；随机恢复概率0.01，EMA 0.999、AP0.92为cifar YAML。",
+    "forward_backward_steps": "实际固定CIFAR代码每step=student1+anchor1+teacher原始1+teacher增强32=35前向、1反向、1opt；32增强在阈值判断前无条件计算！论文描述低置信才需增强（理论3或35前向）；不将理论条件节省当实测代码节省。[C3]",
+    "state": "student、teacher EMA、optimizer跨batch/域；源anchor与快照保留；每step恢复student参数元素但不回滚optimizer矩。teacher EMA在restore之前更新。",
+    "reset": "CoTTA.reset重载student/optimizer并重建teacher/anchor；episodic可每batch重置但默认False。runner只在每severity第一corruption reset，其余不reset。",
+    "skip_trigger": "阈值选择教师输出，不跳过student更新；随机元素恢复每step发生，无额外塌缩检测。",
+    "pseudocode": "initialize student, teacher, anchor, source_snapshot, optimizer\nfor x in stream:  # actual static CIFAR implementation; steps=1\n  z_s = student(x); conf = mean(max_softmax(anchor(x)))\n  z_t = teacher(x)\n  aug_logits = [teacher(augment(x)).detach() for k in range(32)]  # always computed\n  z_feedback = mean(aug_logits) if conf < AP else z_t\n  backward(CE(softmax(z_feedback), softmax(z_s))); optimizer.step(); zero_grad()\n  teacher = EMA(teacher, student)\n  randomly_restore_student_elements(source_snapshot, probability=RST)\n  evaluate(argmax(z_feedback), evaluation_labels)  # cached before update"
+  },
+  "evaluation": {
+    "split_leakage": "CIFAR clean训练集对corrupted test，污染复用底图；ACDC真实帧但四域400帧被重复10轮。没有读分割loader，连续帧取样/视频隔离细节未核实。",
+    "model_selection": "论文把pth选择移至supplement，当前本地无supplement；不能声称完全无目标标签调参。正文给优化器/恢复默认，code给AP但不证明选择来源。",
+    "metrics_seeds_repeats": "classification error%；CIFAR10 Table2括号SD over5 seeds；gradual Table3/Imagenet Table6为10种域顺序，后者另括号0.1含义需supplement；segmentation mIoU over40 domains。",
+    "budget": "三个模型实例、源状态快照、Adam状态、35F/1B当前实现、32增强缓存；分割7scale×flip另算，不拿CIFAR35F覆盖它。未测延迟/能耗。",
+    "boundary": "证明特定合成污染/天气任务持续适配；不覆盖真实工业多传感器、类别扩张、极低延迟或任意concept drift。"
+  },
+  "evidence": [
+    {
+      "id": "C1",
+      "level": "论文明确说明",
+      "claim": "当前步在线预测和EMA/增强/恢复顺序",
+      "location": "PDF pp.3–6（印刷7203–7206），§3.1/§3.2，Eq1–8，Algorithm1"
+    },
+    {
+      "id": "C2",
+      "level": "论文明确说明",
+      "claim": "污染序列、40天气域回访和统计口径",
+      "location": "PDF pp.6–8（7206–7208），§4.1–4.5，Tables2–6"
+    },
+    {
+      "id": "C3",
+      "level": "代码已证实",
+      "claim": "35次前向、批平均anchor置信、logits平均、EMA后恢复、返回旧teacher输出",
+      "location": "code/CoTTA/cifar/cotta.py:forward_and_adapt L95–126, softmax_entropy L129–132, configure_model L171–187, reset L84–91"
+    },
+    {
+      "id": "C4",
+      "level": "代码已证实",
+      "claim": "域reset/数组转换/评分及配置",
+      "location": "code/CoTTA/cifar/cifar10c.py:evaluate L38–57；cifar/robustbench/data.py:load_corruptions_cifar L181–236；robustbench/utils.py:clean_accuracy L210–229；code/CoTTA/cifar/cfgs/cifar10/cotta.yaml L1–34"
+    }
+  ],
+  "code_checks": {
+    "status": "官方CIFAR核心、loader、evaluation和config已静态核查；ImageNet/segmentation未核。",
+    "repositories": [
+      "https://github.com/qinenergy/cotta"
+    ],
+    "commit": "c212a204b32be4005092e4323105a24a29ad2952",
+    "files": [
+      "cifar/cotta.py",
+      "cifar/cifar10c.py",
+      "cifar/cifar10c_gradual.py（仅取回未逐函数分析）",
+      "cifar/conf.py",
+      "cifar/cfgs/cifar10/cotta.yaml",
+      "cifar/robustbench/data.py",
+      "cifar/robustbench/utils.py",
+      "README.md",
+      "LICENSE"
+    ],
+    "discrepancies": [
+      "论文Eq3在概率预测上平均；静态CIFAR代码先平均logits再softmax，非一般等价。",
+      "论文按输入置信叙述选择增强，代码以batch平均confidence比较阈值。",
+      "代码无条件先算32增强，故即使返回standard_ema仍支付35次前向；论文条件增强节省不可直接用于该快照预算。"
+    ]
+  },
+  "open_questions": [
+    "补充材料的AP选择/超参数监督来源未核；不能自动称无标签选模。",
+    "分割前处理、内部logit shape及多尺度flip次数需实际代码；本轮未核。",
+    "源权重anchor与snapshot占用要计入资源，即使没有source samples。"
+  ]
+}

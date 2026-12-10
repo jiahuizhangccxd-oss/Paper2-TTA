@@ -1,0 +1,189 @@
+{
+  "date": "2026-10-30",
+  "scope": "S05 recurrence/reset nearest-neighbor targeted follow-up; existing PDFs only; no library mutation, no new download, no code execution",
+  "papers": [
+    {
+      "paper_id": "EP28",
+      "rid": "R59",
+      "title": "Persistent Test-time Adaptation in Recurring Testing Scenarios",
+      "authors": "Trung-Hieu Hoang; Duc Minh Vo; Minh N. Do",
+      "year": "2024",
+      "version": "publisher",
+      "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\topic_survey_batch01_20261019\\library\\P01_dynamic_multimodal_balance\\R59_2024_Persistent_Test_time_Adaptation_in_Recurring_Testing_Scenarios.pdf",
+      "pdf_sha256": "ce920e1eff746c7bf17691abdeb37b1c0108913bfded0d6fc7bbe877d580d9e0",
+      "pages_read": [
+        3,
+        5,
+        6,
+        7,
+        20,
+        22,
+        23,
+        24
+      ],
+      "reading_status": "partial",
+      "reading_scope": "定向读PDF3、5–7、20；p23–24仅E.3–E.4；p22仅Algorithm1输入/初始化。其他理论证明/完整结果/源码未核。",
+      "previous_manifest_reading_scope": "已阅读摘要与PDF页 1,7 的方法/实验局部；未阅读全文或精读附录。",
+      "claims": [
+        {
+          "id": "RC01",
+          "level": "论文明确说明",
+          "claim": "Recurring TTA重复访问D个分布K次；主实验K=20。CIFAR/ImageNet腐蚀分类、DomainNet固定类别；用Dirichlet构造类别相关batch，不是工业新采集记录序列",
+          "location": "p3 §3.1；p7 §5.2"
+        },
+        {
+          "id": "RC02",
+          "level": "论文明确说明",
+          "claim": "附录说固定腐蚀顺序便于复现，也做每次回访随机域顺序；构造目的包括长期塌缩诊断",
+          "location": "p20 D.1–D.3"
+        },
+        {
+          "id": "RC03",
+          "level": "论文明确说明",
+          "claim": "需每类源分布特征均值/对角协方差。可以预先随模型提供；论文实际遵循另一方式：取无标签源分布样本，用源模型伪标签估计，默认用100%源validation/test集合",
+          "location": "p6 §4 Eq6；p23–24 E.4"
+        },
+        {
+          "id": "RC04",
+          "level": "论文明确说明",
+          "claim": "采用mean-teacher、running feature统计、源模型锚点及类别平衡memory。memory是64张历史目标图像；论文讨论未来可换为特征，说明当前不是仅参数/统计缓存",
+          "location": "p6 §4；p23 E.3；p22 Algorithm1输入"
+        },
+        {
+          "id": "RC05",
+          "level": "推断/仍待核",
+          "claim": "主实验是同一视觉benchmark环境循环，未给独立新工业run回访证据。不能把K=20视为20次独立采集；每轮图像是否同index重放/重排，以及loader内采样变化需源码，此处未核",
+          "location": "p7 §5.2+p20 D.3；未读源码"
+        }
+      ],
+      "source_permission": "源类别特征均值/对角协方差需预先估计；默认100%源分布validation/test样本+源模型伪标签，非纯权重权限。",
+      "raw_replay": "64张历史目标图像memory；源原训练集可无，但源分布校准/统计权限存在。",
+      "recurrence_independent_records": "20轮分布循环、Dirichlet类相关batch；未见独立工业新run设计，精确图像index重复/采样源码未核。",
+      "persistent_state": "teacher/student、源锚点、running feature stats及类别平衡raw memory跨步保留。",
+      "code_status": "not read this follow-up; no execution",
+      "metadata_sources_in_existing_library": "[\"https://proceedings.neurips.cc/paper_files/paper/2024/hash/df29d63af05cb91d705cf06ba5945b9d-Abstract-Conference.html\"]"
+    },
+    {
+      "paper_id": "EP35",
+      "rid": "R66",
+      "title": "ReservoirTTA: Prolonged Test-time Adaptation for Evolving and Recurring Domains",
+      "authors": "Guillaume Vray; Devavrat Tomar; Xufeng Gao; Jean-Philippe Thiran; Evan Shelhamer; Behzad Bozorgtabar",
+      "year": "2025",
+      "version": "publisher",
+      "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\topic_survey_batch01_20261019\\library\\P01_dynamic_multimodal_balance\\R66_2025_ReservoirTTA_Prolonged_Test_time_Adaptation_for_Evolving_and_Recurring_Domains.pdf",
+      "pdf_sha256": "f1e47a0eac6f03fe63300139bb972c645c0b09436dd5e3b6a7edd179dd72af56",
+      "pages_read": [
+        3,
+        5,
+        6,
+        7,
+        29,
+        35,
+        36
+      ],
+      "reading_status": "partial",
+      "reading_scope": "定向读PDF3、5–7；p29仅source样本/阈值文字；p35–36仅Table10/H参数、2000source样本与容量说明。未核源码/全部附录。",
+      "previous_manifest_reading_scope": "已阅读摘要与PDF页 1,6,7 的方法/实验局部；未阅读全文或精读附录。",
+      "claims": [
+        {
+          "id": "RC06",
+          "level": "论文明确说明",
+          "claim": "区分Recurring CSC（结构顺序回访）、CDC（动态变化回访）、CCC（渐变）。目标域数训练时未知；分类20轮，ACDC分割四天气重复10轮",
+          "location": "p3 §3.1；p7 §5"
+        },
+        {
+          "id": "RC07",
+          "level": "论文明确说明",
+          "claim": "用冻结ImageNet预训练VGG19的batch style特征做在线域聚类；源域style均值初始化质心，源style距离分位定阈值。实际Table10/H用2000 source examples，不是只给权重即可原样初始化",
+          "location": "p5 §4.1；p29相关文字；p35 Table10、p36 H开头"
+        },
+        {
+          "id": "RC08",
+          "level": "论文明确说明",
+          "claim": "保留style向量reservoir、动态质心及域专属可训练参数池；只更新选中模型，再按软assignment形成预测参数。只存可训练参数而非完整模型，仍有多模型状态容量，Kmax=16/M=1024",
+          "location": "p5–6 §4.1–4.2；p35 Table10"
+        },
+        {
+          "id": "RC09",
+          "level": "论文明确说明＋待核",
+          "claim": "主适应反馈无标签，paper background称源数据不可访问，但实现前准备实际取源样本；主方法历史style向量不是raw图像回放。基底TTA方法可另有Fisher/memory权限，不能统一称纯weights-only",
+          "location": "p3背景；p5–7；p35–36；各基底实现未核"
+        },
+        {
+          "id": "RC10",
+          "level": "推断/仍待核",
+          "claim": "20轮视觉benchmark及10轮ACDC重复不是独立工业新run回访的证据；未从这些页确认每visit原图index、采样/重排及分割帧是否相同。没有代码核查，不填成已证实“严格同图重播”或“每轮新样本”",
+          "location": "p7 §5及未核代码边界"
+        }
+      ],
+      "source_permission": "预训练VGG19+源域style统计/阈值；默认2000source examples定阈值。",
+      "raw_replay": "主方法style向量reservoir非raw图像；基底TTA另有Fisher/memory权限需单列。",
+      "recurrence_independent_records": "CSC/CDC/CCC，分类20轮、ACDC四天气10轮；未确认独立新record回访，image-index重复/重采样待核。",
+      "persistent_state": "style reservoir M1024/centroids、Kmax16域可训练参数池、选择性adapt和预测参数ensemble。optimizer详细状态未核。",
+      "code_status": "not read this follow-up; no execution",
+      "metadata_sources_in_existing_library": "[\"https://proceedings.neurips.cc/paper_files/paper/2025/hash/5bbad04316ed2f2be0f1304d50fe8283-Abstract-Conference.html\"]"
+    },
+    {
+      "paper_id": "EP10",
+      "rid": "R41",
+      "title": "When and Where to Reset Matters for Long-Term Test-Time Adaptation",
+      "authors": "Taejun Lim; Joong-Won Hwang; Kibok Lee",
+      "year": "2026",
+      "version": "publisher",
+      "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\topic_survey_batch01_20261019\\library\\P01_dynamic_multimodal_balance\\R41_2026_When_and_Where_to_Reset_Matters_for_Long_Term_Test_Time_Adaptation.pdf",
+      "pdf_sha256": "92987b0cbdc55764c04e725b2a789cb4e3873b27d2d993d097b4f4ac67efd3c3",
+      "pages_read": [
+        3,
+        4,
+        5,
+        6,
+        18,
+        19
+      ],
+      "reading_status": "partial",
+      "reading_scope": "定向读PDF3–6；p18仅Algorithm1/Table14；p19仅AppendixB数据构造。未核其余完整实验/源码。",
+      "previous_manifest_reading_scope": "已阅读摘要与PDF页 1,5 的方法/实验局部；未阅读全文或精读附录。",
+      "claims": [
+        {
+          "id": "RC11",
+          "level": "论文明确说明",
+          "claim": "任务定义为source模型、无源样本、目标样本按序到达且处理后不可访问；先以当前模型生成/评价预测，再无标签适应。不是历史raw replay",
+          "location": "p3 §3.1；p18 Algorithm1（paper顺序，未代码核验）"
+        },
+        {
+          "id": "RC12",
+          "level": "论文明确说明",
+          "claim": "用预测集中度及累积EMA触发/选择性重置，保存source权重、参数与Fisher的CMA/EMA积累，重置时保留/恢复历史知识；不是每域从零开始",
+          "location": "p3–5 §3.3–3.5；p18 Algorithm1"
+        },
+        {
+          "id": "RC13",
+          "level": "论文明确说明",
+          "claim": "IN-C取4种最高级污染、每种5K图，整个固定序列20次、合计400K；IN-D109也循环4域20次。这是固定benchmark循环，不是20次独立原始采集；CCC/CIN-C另为不同长流",
+          "location": "p5 §4.1；p19 AppendixB"
+        },
+        {
+          "id": "RC14",
+          "level": "论文明确说明＋待核",
+          "claim": "超参数用CCC-Hard某holdout的5%选择后跨数据集用；困难污染/域根据source accuracy筛选。这里的标签/验证权限属于benchmark/选模条件，不能静默视为工业全无标签部署选模。是否用标签做holdout调参的完整过程本轮未读源码确认",
+          "location": "p5–6 §4.1；p19 B"
+        },
+        {
+          "id": "RC15",
+          "level": "待核实",
+          "claim": "ASR保留source参考与Fisher参数状态，不存原始目标样本；基底如EATA可能另需源Fisher样本，底层optimizer moments在选择性reset时具体清理规则未从所读页完全复原",
+          "location": "p3–5/p18；未核对应代码"
+        }
+      ],
+      "source_permission": "问题定义无源raw，保留source模型参考；基底如EATA源Fisher准备及具体调参权限须另核。",
+      "raw_replay": "问题定义目标处理后不可再访问，无历史raw replay；允许Fisher/参数/集中度等状态。",
+      "recurrence_independent_records": "IN-C四污染各5K，固定序列20轮=400K，为有限集合循环；非独立新run采集；CCC/CIN-C另设。",
+      "persistent_state": "集中度EMA及CMA/EMA的参数/Fisher积累、source参考、按风险选择性reset；optimizer reset具体行为未核。",
+      "code_status": "not read this follow-up; no execution",
+      "metadata_sources_in_existing_library": "[\"https://proceedings.iclr.cc/paper_files/paper/2026/hash/79bdd6fe3f012befcc459ad13de65d13-Abstract-Conference.html\"]"
+    }
+  ],
+  "global_boundary": "Domain recurrence/unknown boundaries/no raw replay already have direct neighbors. Independent industrial new-run physical multi-sensor evaluation is a potentially different evidence condition, not a proven innovation.",
+  "mechanical_text_extraction_warning": "All PDF pages mechanically extracted to sources/recurrence_pages for search. Only pages/segments explicitly listed above were actually read.",
+  "details_md": "sources/RECURRENCE_NEAREST_FOLLOWUP.md"
+}

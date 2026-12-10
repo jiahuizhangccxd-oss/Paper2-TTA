@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-30",
+  "evidence": [
+    {
+      "id": "X03",
+      "dataset": "HUST",
+      "level": "代码静态核查＋实际运行待核",
+      "claim": "load_data默认norm=False返回原信号；norm=True对整条record按通道fit StandardScaler后才切窗。主程序默认False，当前NPY是否确由该参数生成没有运行命令/原始比对证据。",
+      "location": "D:/Research/zjh-数据预处理/generate_HUST_datasets.py:load_data L12–46；main L77–90、99–103",
+      "boundary": "若采用norm=True的全record预处理，目标流会预用同record后续统计；这里只是条件性权限风险，不断言现NPY已经泄漏。需核生成参数，或只使用源固定/当前窗可观测的预处理。"
+    }
+  ],
+  "source_fingerprints": [
+    {
+      "path": "D:\\Research\\zjh-数据预处理\\generate_HUST_datasets.py",
+      "sha256": "ef363ad974efd04c0418649cc79f4d837d5184c28231dff26e0c32145dcc90bb"
+    }
+  ],
+  "read_scope": "静态读L1–114，未导入/执行，无信号统计或预处理"
+}

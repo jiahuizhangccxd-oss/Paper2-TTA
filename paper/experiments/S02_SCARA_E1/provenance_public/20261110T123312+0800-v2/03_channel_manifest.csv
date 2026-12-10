@@ -1,0 +1,11 @@
+modality,group_name,channel_name,input_index,physical_meaning,nominal_sampling_rate_hz,reference_samples,unit,used_in_e1
+elec,1600Hz_elc,SF_channel_data,0,J3 速度反馈,1600,51200,UNKNOWN,YES
+elec,1600Hz_elc,CF_channel_data,1,J3 电流反馈,1600,51200,UNKNOWN,YES
+elec,1600Hz_elc,UF_channel_data,2,J3 U 相电流,1600,51200,UNKNOWN,YES
+elec,1600Hz_elc,VF_channel_data,3,J3 V 相电流,1600,51200,UNKNOWN,YES
+elec,1600Hz_elc,WF_channel_data,4,J3 W 相电流,1600,51200,UNKNOWN,YES
+elec,1600Hz_elc,dCF_channel_data,5,J3 d 轴电流,1600,51200,UNKNOWN,YES
+vib,1600Hz_vib,x_axis,0,X 轴振动,1600,30541,UNKNOWN,YES
+vib,1600Hz_vib,y_axis,1,Y 轴振动,1600,30541,UNKNOWN,YES
+vib,1600Hz_vib,z_axis,2,Z 轴振动,1600,30541,UNKNOWN,YES
+vib,1600Hz_vib,single_axis,,额外单轴振动，安装位置和方向未知,1600,30541,UNKNOWN,NO

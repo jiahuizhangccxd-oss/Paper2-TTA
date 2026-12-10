@@ -22,6 +22,40 @@
 只有用户确认选择后才填具体入口。运行时配置与人读协议矛盾时定位差异，不自动重写任一方；
 已授权工程错误可以修复，科学语义变化需作者决定。
 
+## 本地文献 PDF 存储与路径解析
+
+新 PDF 存储根：`D:\Research\Literature\TTA-CTTA`。
+新主库 PDF 根：`D:\Research\Literature\TTA-CTTA\papers\topic_survey_batch01_20261019\library`。
+五个正式分库如下，路径均相对新 PDF 存储根：
+
+- `papers\topic_survey_batch01_20261019\library`
+- `papers\P0_must_read`
+- `papers\curator_trial_20261019\library`
+- `papers\curator_real_incremental_20261019\library_a`
+- `papers\curator_real_incremental_20261019\library_b`
+
+旧工作区根：`D:\Research\zjh-TTA-Learning`。
+旧主库根：`D:\Research\zjh-TTA-Learning\papers\topic_survey_batch01_20261019\library`。
+主库 `manifest.csv`、`missing.csv` 仍在旧主库根；新存储根仅保存 PDF 副本，
+不继承旧库的元数据、事务状态或受管写入资格。
+
+历史字段保留原值及原始解析基准：
+
+- [历史 RECENT_100.csv](../refs/literature_20261029/RECENT_100.csv)：
+  `local_pdf_relative` 相对旧工作区根；读取新副本时使用“新 PDF 存储根 + 原字段”。
+- [当前 RECENT_100_current_view.csv](../refs/directed_reading_20261029/RECENT_100_current_view.csv)：
+  `local_pdf_relative` 相对旧主库根；读取新副本时使用“新主库 PDF 根 + 原字段”。
+- 旧主库 `manifest.csv`：
+  `pdf_path` 相对旧主库根；读取新副本时使用“新主库 PDF 根 + 原字段”。
+
+以上字段均不以 CSV 所在目录或 TTA-CTTA 仓库根为解析基准。
+映射仅限已复制的 123 个正式 PDF 的精确相对路径，并须存在同名同版本目标。
+CoTTA、NOTE 卡中的旧 P0_must_read PDF 按 papers 下相同相对路径定位新副本。
+未迁 PDF（如 TARD staging v1）保留旧位置；目标缺失时报告，不替换版本。
+映射不作用于 source_file、第三方源码路径及固定提交、事务日志或历史来源，
+不整体替换旧根，不回写 CSV/JSON、证据卡、版本字段或阅读状态。
+本节是读取约定，不实现自动重定向；历史 Markdown 直链仍保留原值。
+
 ## PyTorch/时序项目的按需核对
 
 只检查受本次变更影响的 tensor 维度语义、dtype/device、标签/loss、梯度、train/eval 与 checkpoint。

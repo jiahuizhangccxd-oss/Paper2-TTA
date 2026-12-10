@@ -1,0 +1,4218 @@
+{
+  "schema": "SCARA-public-aggregate-v1",
+  "scope": {
+    "batch": 1,
+    "speed_rpm": 4000,
+    "loads_kg": [
+      0,
+      3,
+      6,
+      9
+    ],
+    "class_names": [
+      "花键螺母卡滞",
+      "螺旋螺母卡滞",
+      "正常丝杠",
+      "缺滚珠"
+    ],
+    "normal_class_id": 2,
+    "channels": {
+      "Electrical": 6,
+      "VIB": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "Fusion": 9
+    },
+    "window_length": 1024,
+    "formal_training_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "excluded_pilot_seeds": [
+      42
+    ],
+    "folds_per_seed": 5,
+    "windows_per_record": 50,
+    "main_stream_seed": 20261128,
+    "sensitivity_stream_seeds": [
+      20261128,
+      20261129,
+      20261130,
+      20261201,
+      20261202
+    ],
+    "vibration_cyclic_padding": true,
+    "sample_point_sync": "UNVERIFIED",
+    "aggregation": "Five Fold class recalls are averaged within each training Seed; twelve directions are equally averaged within each Seed; reported SD uses the five Seed values with ddof=1.",
+    "units": "Counts are repeated model-window evaluations, not independent physical acquisitions.",
+    "score_contract": "Target record rows retain four contiguous class records in the declared class order; original execution validated this order against labels before independent scoring."
+  },
+  "conditions": [
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          201,
+          0,
+          250,
+          250
+        ],
+        "VIB/Frozen": [
+          3,
+          242,
+          4,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          113,
+          39,
+          89,
+          29
+        ],
+        "VIB/E2-Tent": [
+          78,
+          32,
+          29,
+          92
+        ],
+        "Fusion/E2-Tent": [
+          80,
+          23,
+          53,
+          69
+        ],
+        "Fusion/E4-Random": [
+          250,
+          102,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          177,
+          0,
+          250,
+          192
+        ],
+        "VIB/Frozen": [
+          0,
+          242,
+          36,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          79,
+          37,
+          82,
+          71
+        ],
+        "VIB/E2-Tent": [
+          75,
+          36,
+          38,
+          87
+        ],
+        "Fusion/E2-Tent": [
+          79,
+          30,
+          50,
+          80
+        ],
+        "Fusion/E4-Random": [
+          245,
+          36,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          249,
+          0,
+          250,
+          250
+        ],
+        "VIB/Frozen": [
+          111,
+          117,
+          102,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          248
+        ],
+        "Electrical/E2-Tent": [
+          48,
+          69,
+          80,
+          56
+        ],
+        "VIB/E2-Tent": [
+          67,
+          38,
+          29,
+          83
+        ],
+        "Fusion/E2-Tent": [
+          74,
+          34,
+          53,
+          62
+        ],
+        "Fusion/E4-Random": [
+          250,
+          69,
+          250,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          69,
+          0,
+          250,
+          97
+        ],
+        "VIB/Frozen": [
+          0,
+          215,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          14,
+          0,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          67,
+          64,
+          88,
+          63
+        ],
+        "VIB/E2-Tent": [
+          71,
+          48,
+          30,
+          104
+        ],
+        "Fusion/E2-Tent": [
+          84,
+          45,
+          54,
+          85
+        ],
+        "Fusion/E4-Random": [
+          250,
+          53,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          132,
+          0,
+          250,
+          250
+        ],
+        "VIB/Frozen": [
+          18,
+          241,
+          25,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          96,
+          33,
+          80,
+          78
+        ],
+        "VIB/E2-Tent": [
+          82,
+          39,
+          35,
+          93
+        ],
+        "Fusion/E2-Tent": [
+          80,
+          36,
+          63,
+          69
+        ],
+        "Fusion/E4-Random": [
+          250,
+          102,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 6,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          25,
+          220,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          63,
+          32,
+          104,
+          22
+        ],
+        "VIB/E2-Tent": [
+          66,
+          40,
+          34,
+          107
+        ],
+        "Fusion/E2-Tent": [
+          53,
+          28,
+          66,
+          62
+        ],
+        "Fusion/E4-Random": [
+          70,
+          0,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 6,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          0,
+          220,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          59
+        ],
+        "Electrical/E2-Tent": [
+          39,
+          47,
+          82,
+          86
+        ],
+        "VIB/E2-Tent": [
+          59,
+          32,
+          29,
+          110
+        ],
+        "Fusion/E2-Tent": [
+          63,
+          32,
+          41,
+          78
+        ],
+        "Fusion/E4-Random": [
+          30,
+          6,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 6,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          1,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          186,
+          95,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          6
+        ],
+        "Electrical/E2-Tent": [
+          33,
+          58,
+          87,
+          29
+        ],
+        "VIB/E2-Tent": [
+          55,
+          38,
+          30,
+          99
+        ],
+        "Fusion/E2-Tent": [
+          56,
+          42,
+          49,
+          69
+        ],
+        "Fusion/E4-Random": [
+          35,
+          9,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 6,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          2,
+          210,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          216
+        ],
+        "Electrical/E2-Tent": [
+          31,
+          51,
+          90,
+          58
+        ],
+        "VIB/E2-Tent": [
+          64,
+          40,
+          34,
+          106
+        ],
+        "Fusion/E2-Tent": [
+          72,
+          42,
+          44,
+          80
+        ],
+        "Fusion/E4-Random": [
+          12,
+          1,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 6,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          115,
+          208,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          100
+        ],
+        "Electrical/E2-Tent": [
+          35,
+          58,
+          80,
+          87
+        ],
+        "VIB/E2-Tent": [
+          57,
+          37,
+          54,
+          94
+        ],
+        "Fusion/E2-Tent": [
+          75,
+          33,
+          49,
+          63
+        ],
+        "Fusion/E4-Random": [
+          29,
+          7,
+          247,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 9,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          16,
+          238,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          67,
+          59,
+          89,
+          15
+        ],
+        "VIB/E2-Tent": [
+          101,
+          30,
+          42,
+          101
+        ],
+        "Fusion/E2-Tent": [
+          70,
+          20,
+          70,
+          73
+        ],
+        "Fusion/E4-Random": [
+          230,
+          6,
+          226,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 9,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          0,
+          236,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          46,
+          59,
+          85,
+          64
+        ],
+        "VIB/E2-Tent": [
+          102,
+          17,
+          55,
+          104
+        ],
+        "Fusion/E2-Tent": [
+          75,
+          19,
+          55,
+          83
+        ],
+        "Fusion/E4-Random": [
+          194,
+          6,
+          229,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 9,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          202,
+          122,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          34,
+          84,
+          90,
+          47
+        ],
+        "VIB/E2-Tent": [
+          84,
+          37,
+          56,
+          100
+        ],
+        "Fusion/E2-Tent": [
+          71,
+          24,
+          66,
+          86
+        ],
+        "Fusion/E4-Random": [
+          144,
+          5,
+          228,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 9,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          0,
+          220,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          50
+        ],
+        "Electrical/E2-Tent": [
+          62,
+          41,
+          98,
+          61
+        ],
+        "VIB/E2-Tent": [
+          77,
+          40,
+          73,
+          97
+        ],
+        "Fusion/E2-Tent": [
+          58,
+          34,
+          51,
+          87
+        ],
+        "Fusion/E4-Random": [
+          158,
+          4,
+          228,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 9,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          131,
+          212,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          56,
+          41,
+          79,
+          67
+        ],
+        "VIB/E2-Tent": [
+          93,
+          43,
+          51,
+          103
+        ],
+        "Fusion/E2-Tent": [
+          81,
+          28,
+          72,
+          82
+        ],
+        "Fusion/E4-Random": [
+          157,
+          17,
+          235,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 0,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          174,
+          56
+        ],
+        "Fusion/Frozen": [
+          219,
+          231,
+          1,
+          132
+        ],
+        "Electrical/E2-Tent": [
+          55,
+          81,
+          102,
+          45
+        ],
+        "VIB/E2-Tent": [
+          70,
+          48,
+          49,
+          80
+        ],
+        "Fusion/E2-Tent": [
+          61,
+          69,
+          58,
+          79
+        ],
+        "Fusion/E4-Random": [
+          250,
+          142,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 0,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          16
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          185,
+          73
+        ],
+        "Fusion/Frozen": [
+          155,
+          248,
+          0,
+          211
+        ],
+        "Electrical/E2-Tent": [
+          50,
+          97,
+          67,
+          65
+        ],
+        "VIB/E2-Tent": [
+          81,
+          62,
+          33,
+          79
+        ],
+        "Fusion/E2-Tent": [
+          65,
+          66,
+          34,
+          86
+        ],
+        "Fusion/E4-Random": [
+          250,
+          86,
+          247,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 0,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          235,
+          63
+        ],
+        "Fusion/Frozen": [
+          2,
+          250,
+          0,
+          118
+        ],
+        "Electrical/E2-Tent": [
+          59,
+          108,
+          77,
+          33
+        ],
+        "VIB/E2-Tent": [
+          63,
+          32,
+          45,
+          71
+        ],
+        "Fusion/E2-Tent": [
+          65,
+          62,
+          61,
+          75
+        ],
+        "Fusion/E4-Random": [
+          250,
+          113,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 0,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          76
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          182,
+          73
+        ],
+        "Fusion/Frozen": [
+          192,
+          236,
+          1,
+          218
+        ],
+        "Electrical/E2-Tent": [
+          30,
+          84,
+          83,
+          60
+        ],
+        "VIB/E2-Tent": [
+          66,
+          59,
+          47,
+          77
+        ],
+        "Fusion/E2-Tent": [
+          46,
+          61,
+          22,
+          86
+        ],
+        "Fusion/E4-Random": [
+          250,
+          90,
+          240,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 0,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          203
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          189,
+          57
+        ],
+        "Fusion/Frozen": [
+          246,
+          201,
+          0,
+          64
+        ],
+        "Electrical/E2-Tent": [
+          54,
+          86,
+          50,
+          56
+        ],
+        "VIB/E2-Tent": [
+          68,
+          39,
+          47,
+          71
+        ],
+        "Fusion/E2-Tent": [
+          60,
+          54,
+          51,
+          80
+        ],
+        "Fusion/E4-Random": [
+          250,
+          107,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 6,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          246
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          17,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          43,
+          250,
+          242
+        ],
+        "Electrical/E2-Tent": [
+          72,
+          106,
+          91,
+          30
+        ],
+        "VIB/E2-Tent": [
+          78,
+          61,
+          51,
+          107
+        ],
+        "Fusion/E2-Tent": [
+          46,
+          75,
+          55,
+          64
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          247,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 6,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          184
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          19,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          46,
+          250,
+          249
+        ],
+        "Electrical/E2-Tent": [
+          38,
+          97,
+          78,
+          79
+        ],
+        "VIB/E2-Tent": [
+          58,
+          70,
+          42,
+          106
+        ],
+        "Fusion/E2-Tent": [
+          54,
+          62,
+          32,
+          82
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 6,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          249,
+          0,
+          250,
+          216
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          3,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          25,
+          250,
+          246
+        ],
+        "Electrical/E2-Tent": [
+          52,
+          113,
+          85,
+          31
+        ],
+        "VIB/E2-Tent": [
+          62,
+          57,
+          40,
+          91
+        ],
+        "Fusion/E2-Tent": [
+          40,
+          71,
+          60,
+          68
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 6,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          239,
+          0,
+          250,
+          13
+        ],
+        "VIB/Frozen": [
+          250,
+          246,
+          8,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          89,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          23,
+          102,
+          83,
+          37
+        ],
+        "VIB/E2-Tent": [
+          41,
+          74,
+          26,
+          90
+        ],
+        "Fusion/E2-Tent": [
+          48,
+          71,
+          28,
+          100
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          248,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 6,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          72
+        ],
+        "VIB/Frozen": [
+          250,
+          203,
+          37,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          21,
+          250,
+          246
+        ],
+        "Electrical/E2-Tent": [
+          54,
+          87,
+          60,
+          84
+        ],
+        "VIB/E2-Tent": [
+          75,
+          56,
+          60,
+          99
+        ],
+        "Fusion/E2-Tent": [
+          48,
+          62,
+          48,
+          59
+        ],
+        "Fusion/E4-Random": [
+          250,
+          249,
+          248,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 9,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          175,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          235,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          150,
+          0,
+          250,
+          31
+        ],
+        "Electrical/E2-Tent": [
+          37,
+          94,
+          92,
+          29
+        ],
+        "VIB/E2-Tent": [
+          62,
+          45,
+          28,
+          95
+        ],
+        "Fusion/E2-Tent": [
+          50,
+          43,
+          54,
+          79
+        ],
+        "Fusion/E4-Random": [
+          250,
+          235,
+          244,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 9,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          236,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          234,
+          0,
+          250,
+          119
+        ],
+        "Electrical/E2-Tent": [
+          41,
+          92,
+          73,
+          74
+        ],
+        "VIB/E2-Tent": [
+          55,
+          21,
+          27,
+          104
+        ],
+        "Fusion/E2-Tent": [
+          63,
+          38,
+          50,
+          84
+        ],
+        "Fusion/E4-Random": [
+          250,
+          238,
+          229,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 9,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          157,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          242,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          133,
+          0,
+          250,
+          32
+        ],
+        "Electrical/E2-Tent": [
+          34,
+          94,
+          89,
+          40
+        ],
+        "VIB/E2-Tent": [
+          69,
+          43,
+          39,
+          100
+        ],
+        "Fusion/E2-Tent": [
+          41,
+          45,
+          69,
+          84
+        ],
+        "Fusion/E4-Random": [
+          250,
+          241,
+          232,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 9,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          16,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          228,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          231,
+          0,
+          250,
+          225
+        ],
+        "Electrical/E2-Tent": [
+          36,
+          74,
+          84,
+          40
+        ],
+        "VIB/E2-Tent": [
+          58,
+          48,
+          19,
+          95
+        ],
+        "Fusion/E2-Tent": [
+          43,
+          39,
+          19,
+          97
+        ],
+        "Fusion/E4-Random": [
+          250,
+          247,
+          228,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "target_load_kg": 9,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          123,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          186,
+          0,
+          250
+        ],
+        "Fusion/Frozen": [
+          36,
+          0,
+          250,
+          58
+        ],
+        "Electrical/E2-Tent": [
+          36,
+          87,
+          50,
+          59
+        ],
+        "VIB/E2-Tent": [
+          73,
+          44,
+          28,
+          95
+        ],
+        "Fusion/E2-Tent": [
+          72,
+          50,
+          51,
+          92
+        ],
+        "Fusion/E4-Random": [
+          250,
+          243,
+          225,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 0,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          81,
+          5
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          0,
+          44
+        ],
+        "Electrical/E2-Tent": [
+          66,
+          81,
+          82,
+          40
+        ],
+        "VIB/E2-Tent": [
+          75,
+          65,
+          47,
+          80
+        ],
+        "Fusion/E2-Tent": [
+          41,
+          81,
+          57,
+          70
+        ],
+        "Fusion/E4-Random": [
+          159,
+          0,
+          250,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 0,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          200,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          56,
+          5
+        ],
+        "Fusion/Frozen": [
+          143,
+          106,
+          0,
+          146
+        ],
+        "Electrical/E2-Tent": [
+          35,
+          92,
+          65,
+          84
+        ],
+        "VIB/E2-Tent": [
+          76,
+          86,
+          27,
+          80
+        ],
+        "Fusion/E2-Tent": [
+          60,
+          77,
+          48,
+          78
+        ],
+        "Fusion/E4-Random": [
+          85,
+          0,
+          249,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 0,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          131,
+          0
+        ],
+        "Fusion/Frozen": [
+          0,
+          250,
+          0,
+          88
+        ],
+        "Electrical/E2-Tent": [
+          55,
+          87,
+          64,
+          61
+        ],
+        "VIB/E2-Tent": [
+          69,
+          55,
+          51,
+          80
+        ],
+        "Fusion/E2-Tent": [
+          39,
+          88,
+          69,
+          60
+        ],
+        "Fusion/E4-Random": [
+          101,
+          0,
+          250,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 0,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          145,
+          0
+        ],
+        "Fusion/Frozen": [
+          156,
+          67,
+          0,
+          218
+        ],
+        "Electrical/E2-Tent": [
+          57,
+          65,
+          87,
+          49
+        ],
+        "VIB/E2-Tent": [
+          84,
+          68,
+          50,
+          70
+        ],
+        "Fusion/E2-Tent": [
+          21,
+          87,
+          42,
+          78
+        ],
+        "Fusion/E4-Random": [
+          128,
+          0,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 0,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          1,
+          61,
+          2
+        ],
+        "Fusion/Frozen": [
+          250,
+          1,
+          0,
+          70
+        ],
+        "Electrical/E2-Tent": [
+          39,
+          84,
+          53,
+          68
+        ],
+        "VIB/E2-Tent": [
+          75,
+          55,
+          45,
+          71
+        ],
+        "Fusion/E2-Tent": [
+          47,
+          63,
+          61,
+          81
+        ],
+        "Fusion/E4-Random": [
+          165,
+          0,
+          240,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 3,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          5
+        ],
+        "VIB/Frozen": [
+          250,
+          186,
+          101,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          246,
+          7,
+          246
+        ],
+        "Electrical/E2-Tent": [
+          47,
+          97,
+          93,
+          45
+        ],
+        "VIB/E2-Tent": [
+          60,
+          57,
+          36,
+          83
+        ],
+        "Fusion/E2-Tent": [
+          36,
+          62,
+          68,
+          71
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          248,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 3,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          50,
+          250,
+          0,
+          121
+        ],
+        "VIB/Frozen": [
+          250,
+          242,
+          52,
+          250
+        ],
+        "Fusion/Frozen": [
+          135,
+          250,
+          6,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          38,
+          99,
+          72,
+          80
+        ],
+        "VIB/E2-Tent": [
+          43,
+          72,
+          28,
+          90
+        ],
+        "Fusion/E2-Tent": [
+          50,
+          77,
+          56,
+          76
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 3,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          102
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          167,
+          248
+        ],
+        "Fusion/Frozen": [
+          0,
+          250,
+          0,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          68,
+          111,
+          84,
+          40
+        ],
+        "VIB/E2-Tent": [
+          42,
+          53,
+          40,
+          85
+        ],
+        "Fusion/E2-Tent": [
+          40,
+          79,
+          73,
+          66
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          250,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 3,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          188
+        ],
+        "VIB/Frozen": [
+          250,
+          241,
+          41,
+          250
+        ],
+        "Fusion/Frozen": [
+          121,
+          250,
+          7,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          62,
+          90,
+          89,
+          44
+        ],
+        "VIB/E2-Tent": [
+          53,
+          65,
+          27,
+          93
+        ],
+        "Fusion/E2-Tent": [
+          32,
+          82,
+          50,
+          79
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 3,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          250,
+          0,
+          104
+        ],
+        "VIB/Frozen": [
+          250,
+          244,
+          43,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          250,
+          0,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          36,
+          107,
+          68,
+          55
+        ],
+        "VIB/E2-Tent": [
+          60,
+          64,
+          16,
+          71
+        ],
+        "Fusion/E2-Tent": [
+          51,
+          71,
+          55,
+          58
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          248,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 9,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          3,
+          250,
+          250
+        ],
+        "VIB/Frozen": [
+          250,
+          245,
+          81,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          194,
+          250,
+          248
+        ],
+        "Electrical/E2-Tent": [
+          69,
+          96,
+          72,
+          42
+        ],
+        "VIB/E2-Tent": [
+          48,
+          43,
+          26,
+          101
+        ],
+        "Fusion/E2-Tent": [
+          52,
+          75,
+          68,
+          61
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 9,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          248
+        ],
+        "VIB/Frozen": [
+          250,
+          249,
+          46,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          215,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          48,
+          99,
+          53,
+          74
+        ],
+        "VIB/E2-Tent": [
+          51,
+          47,
+          26,
+          100
+        ],
+        "Fusion/E2-Tent": [
+          68,
+          58,
+          50,
+          80
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          242,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 9,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          221,
+          0,
+          250,
+          243
+        ],
+        "VIB/Frozen": [
+          250,
+          249,
+          157,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          85,
+          250,
+          247
+        ],
+        "Electrical/E2-Tent": [
+          28,
+          102,
+          82,
+          33
+        ],
+        "VIB/E2-Tent": [
+          54,
+          38,
+          33,
+          96
+        ],
+        "Fusion/E2-Tent": [
+          58,
+          68,
+          57,
+          65
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          250,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 9,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          106,
+          0,
+          250,
+          249
+        ],
+        "VIB/Frozen": [
+          250,
+          249,
+          39,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          245,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          71,
+          95,
+          90,
+          55
+        ],
+        "VIB/E2-Tent": [
+          54,
+          54,
+          26,
+          101
+        ],
+        "Fusion/E2-Tent": [
+          39,
+          62,
+          47,
+          73
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "target_load_kg": 9,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          132,
+          0,
+          250,
+          250
+        ],
+        "VIB/Frozen": [
+          250,
+          242,
+          38,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          182,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          54,
+          100,
+          68,
+          60
+        ],
+        "VIB/E2-Tent": [
+          62,
+          51,
+          14,
+          96
+        ],
+        "Fusion/E2-Tent": [
+          73,
+          68,
+          37,
+          79
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          247,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 0,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          1,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          18,
+          54
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          19,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          58,
+          75,
+          96,
+          34
+        ],
+        "VIB/E2-Tent": [
+          52,
+          78,
+          48,
+          97
+        ],
+        "Fusion/E2-Tent": [
+          45,
+          53,
+          59,
+          93
+        ],
+        "Fusion/E4-Random": [
+          232,
+          12,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 0,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          0,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          0,
+          41,
+          41
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          9,
+          31
+        ],
+        "Electrical/E2-Tent": [
+          66,
+          69,
+          57,
+          97
+        ],
+        "VIB/E2-Tent": [
+          77,
+          77,
+          31,
+          98
+        ],
+        "Fusion/E2-Tent": [
+          66,
+          45,
+          27,
+          95
+        ],
+        "Fusion/E4-Random": [
+          209,
+          2,
+          246,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 0,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          75,
+          68,
+          3
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          124,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          56,
+          78,
+          85,
+          43
+        ],
+        "VIB/E2-Tent": [
+          75,
+          54,
+          41,
+          82
+        ],
+        "Fusion/E2-Tent": [
+          55,
+          47,
+          54,
+          78
+        ],
+        "Fusion/E4-Random": [
+          205,
+          1,
+          240,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 0,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          150,
+          0,
+          100,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          5,
+          92,
+          21
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          126,
+          6
+        ],
+        "Electrical/E2-Tent": [
+          62,
+          84,
+          55,
+          56
+        ],
+        "VIB/E2-Tent": [
+          82,
+          66,
+          35,
+          93
+        ],
+        "Fusion/E2-Tent": [
+          38,
+          61,
+          38,
+          93
+        ],
+        "Fusion/E4-Random": [
+          220,
+          8,
+          229,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 0,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          80,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          15,
+          65,
+          25
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          8,
+          0
+        ],
+        "Electrical/E2-Tent": [
+          59,
+          80,
+          85,
+          75
+        ],
+        "VIB/E2-Tent": [
+          57,
+          59,
+          29,
+          85
+        ],
+        "Fusion/E2-Tent": [
+          73,
+          50,
+          62,
+          78
+        ],
+        "Fusion/E4-Random": [
+          216,
+          6,
+          242,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 3,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          137,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          202,
+          100,
+          234
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          96,
+          1
+        ],
+        "Electrical/E2-Tent": [
+          56,
+          86,
+          97,
+          49
+        ],
+        "VIB/E2-Tent": [
+          51,
+          52,
+          19,
+          88
+        ],
+        "Fusion/E2-Tent": [
+          48,
+          55,
+          60,
+          70
+        ],
+        "Fusion/E4-Random": [
+          250,
+          246,
+          240,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 3,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          36,
+          96
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          90,
+          242
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          172,
+          185
+        ],
+        "Electrical/E2-Tent": [
+          59,
+          62,
+          63,
+          80
+        ],
+        "VIB/E2-Tent": [
+          59,
+          82,
+          18,
+          89
+        ],
+        "Fusion/E2-Tent": [
+          63,
+          49,
+          41,
+          82
+        ],
+        "Fusion/E4-Random": [
+          250,
+          249,
+          236,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 3,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          0,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          225,
+          187
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          226,
+          1
+        ],
+        "Electrical/E2-Tent": [
+          87,
+          103,
+          103,
+          48
+        ],
+        "VIB/E2-Tent": [
+          61,
+          58,
+          20,
+          87
+        ],
+        "Fusion/E2-Tent": [
+          56,
+          50,
+          57,
+          59
+        ],
+        "Fusion/E4-Random": [
+          250,
+          237,
+          241,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 3,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          198,
+          0,
+          100,
+          22
+        ],
+        "VIB/Frozen": [
+          250,
+          237,
+          102,
+          229
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          219,
+          30
+        ],
+        "Electrical/E2-Tent": [
+          67,
+          88,
+          76,
+          60
+        ],
+        "VIB/E2-Tent": [
+          46,
+          49,
+          30,
+          89
+        ],
+        "Fusion/E2-Tent": [
+          52,
+          67,
+          41,
+          74
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          236,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 3,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          237,
+          0,
+          250,
+          0
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          53,
+          239
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          87,
+          22
+        ],
+        "Electrical/E2-Tent": [
+          70,
+          87,
+          71,
+          65
+        ],
+        "VIB/E2-Tent": [
+          64,
+          59,
+          25,
+          79
+        ],
+        "Fusion/E2-Tent": [
+          60,
+          48,
+          40,
+          64
+        ],
+        "Fusion/E4-Random": [
+          249,
+          249,
+          237,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 6,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          140
+        ],
+        "VIB/Frozen": [
+          250,
+          248,
+          249,
+          244
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          250,
+          182
+        ],
+        "Electrical/E2-Tent": [
+          60,
+          87,
+          83,
+          51
+        ],
+        "VIB/E2-Tent": [
+          45,
+          94,
+          49,
+          86
+        ],
+        "Fusion/E2-Tent": [
+          43,
+          76,
+          58,
+          81
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 6,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          230,
+          224
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          246,
+          250
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          250,
+          250
+        ],
+        "Electrical/E2-Tent": [
+          89,
+          79,
+          86,
+          77
+        ],
+        "VIB/E2-Tent": [
+          42,
+          80,
+          35,
+          98
+        ],
+        "Fusion/E2-Tent": [
+          76,
+          69,
+          42,
+          84
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          245,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 6,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          205,
+          0,
+          250,
+          190
+        ],
+        "VIB/Frozen": [
+          250,
+          250,
+          250,
+          204
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          250,
+          115
+        ],
+        "Electrical/E2-Tent": [
+          67,
+          86,
+          100,
+          47
+        ],
+        "VIB/E2-Tent": [
+          52,
+          85,
+          59,
+          70
+        ],
+        "Fusion/E2-Tent": [
+          63,
+          78,
+          71,
+          73
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          250,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 6,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          246,
+          250
+        ],
+        "VIB/Frozen": [
+          250,
+          244,
+          247,
+          239
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          250,
+          168
+        ],
+        "Electrical/E2-Tent": [
+          48,
+          99,
+          77,
+          46
+        ],
+        "VIB/E2-Tent": [
+          54,
+          84,
+          41,
+          86
+        ],
+        "Fusion/E2-Tent": [
+          58,
+          81,
+          46,
+          92
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          244,
+          250
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "target_load_kg": 6,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": {
+        "Electrical/Frozen": [
+          250,
+          0,
+          250,
+          199
+        ],
+        "VIB/Frozen": [
+          250,
+          249,
+          250,
+          231
+        ],
+        "Fusion/Frozen": [
+          250,
+          0,
+          250,
+          239
+        ],
+        "Electrical/E2-Tent": [
+          59,
+          97,
+          86,
+          67
+        ],
+        "VIB/E2-Tent": [
+          59,
+          86,
+          48,
+          74
+        ],
+        "Fusion/E2-Tent": [
+          67,
+          59,
+          41,
+          70
+        ],
+        "Fusion/E4-Random": [
+          250,
+          250,
+          248,
+          250
+        ]
+      }
+    }
+  ],
+  "source_oof": [
+    {
+      "source_load_kg": 0,
+      "training_seed": 0,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "training_seed": 1,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "training_seed": 2,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          50,
+          49
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "training_seed": 3,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 0,
+      "training_seed": 4,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "training_seed": 0,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          48,
+          43,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          44,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "training_seed": 1,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          46,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "training_seed": 2,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "training_seed": 3,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          46,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 3,
+      "training_seed": 4,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          48,
+          48,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          49,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "training_seed": 0,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          45,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          48,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "training_seed": 1,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          45,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          48,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "training_seed": 2,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          50,
+          49
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "training_seed": 3,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          46,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 6,
+      "training_seed": 4,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          49,
+          50
+        ],
+        "VIB": [
+          50,
+          49,
+          47,
+          49
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "training_seed": 0,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          49,
+          49,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "training_seed": 1,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          48,
+          50
+        ],
+        "Fusion": [
+          50,
+          49,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "training_seed": 2,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          49,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "training_seed": 3,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          49,
+          47,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "source_load_kg": 9,
+      "training_seed": 4,
+      "denominator_per_class": 50,
+      "correct": {
+        "Electrical": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "VIB": [
+          50,
+          49,
+          50,
+          50
+        ],
+        "Fusion": [
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    }
+  ],
+  "paired_transitions": {
+    "Electrical": [
+      [
+        [
+          1572,
+          1991,
+          1607,
+          1135
+        ],
+        [
+          741,
+          1195,
+          1106,
+          658
+        ],
+        [
+          963,
+          1438,
+          1761,
+          833
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          337,
+          446,
+          329,
+          375
+        ],
+        [
+          627,
+          1356,
+          999,
+          721
+        ],
+        [
+          1917,
+          3037,
+          3092,
+          1764
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          186,
+          232,
+          174,
+          196
+        ],
+        [
+          596,
+          1343,
+          1136,
+          675
+        ],
+        [
+          2020,
+          3103,
+          3499,
+          1840
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          282,
+          359,
+          233,
+          338
+        ],
+        [
+          472,
+          1058,
+          781,
+          624
+        ],
+        [
+          1089,
+          1635,
+          2017,
+          1166
+        ],
+        [
+          878,
+          1489,
+          1387,
+          1192
+        ]
+      ]
+    ],
+    "VIB": [
+      [
+        [
+          3126,
+          3248,
+          1763,
+          3922
+        ],
+        [
+          738,
+          501,
+          297,
+          1170
+        ],
+        [
+          28,
+          21,
+          52,
+          134
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1131,
+          934,
+          538,
+          1398
+        ],
+        [
+          2882,
+          2266,
+          1459,
+          3680
+        ],
+        [
+          64,
+          1,
+          20,
+          4
+        ],
+        [
+          41,
+          41,
+          61,
+          480
+        ]
+      ],
+      [
+        [
+          1635,
+          1234,
+          315,
+          808
+        ],
+        [
+          410,
+          743,
+          144,
+          228
+        ],
+        [
+          739,
+          851,
+          946,
+          2015
+        ],
+        [
+          1048,
+          911,
+          815,
+          2158
+        ]
+      ],
+      [
+        [
+          29,
+          20,
+          0,
+          6
+        ],
+        [
+          102,
+          196,
+          1,
+          50
+        ],
+        [
+          960,
+          653,
+          702,
+          756
+        ],
+        [
+          2976,
+          2715,
+          1208,
+          4626
+        ]
+      ]
+    ],
+    "Fusion": [
+      [
+        [
+          2082,
+          2809,
+          1740,
+          2786
+        ],
+        [
+          209,
+          468,
+          236,
+          468
+        ],
+        [
+          1152,
+          685,
+          870,
+          1495
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          1216,
+          1212,
+          876,
+          1458
+        ],
+        [
+          719,
+          1204,
+          818,
+          1240
+        ],
+        [
+          1817,
+          908,
+          1557,
+          1975
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          566,
+          600,
+          397,
+          448
+        ],
+        [
+          610,
+          1050,
+          647,
+          818
+        ],
+        [
+          2568,
+          2197,
+          2059,
+          3034
+        ],
+        [
+          0,
+          0,
+          0,
+          6
+        ]
+      ],
+      [
+        [
+          373,
+          386,
+          120,
+          209
+        ],
+        [
+          294,
+          407,
+          70,
+          101
+        ],
+        [
+          1470,
+          978,
+          984,
+          1201
+        ],
+        [
+          1621,
+          1963,
+          1730,
+          3093
+        ]
+      ]
+    ]
+  },
+  "stream_sensitivity": [
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261129,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        105,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261129,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": [
+        244,
+        61,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261129,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        94,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261129,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": [
+        244,
+        55,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261129,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": [
+        247,
+        114,
+        249,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261130,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        91,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261130,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        47,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261130,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        79,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261130,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        52,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261130,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": [
+        250,
+        101,
+        250,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261201,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": [
+        248,
+        86,
+        235,
+        245
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261201,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": [
+        235,
+        33,
+        230,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261201,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": [
+        235,
+        70,
+        242,
+        249
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261201,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": [
+        240,
+        44,
+        235,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261201,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": [
+        249,
+        86,
+        239,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261202,
+      "training_seed": 0,
+      "denominator_per_class": 250,
+      "correct": [
+        245,
+        91,
+        240,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261202,
+      "training_seed": 1,
+      "denominator_per_class": 250,
+      "correct": [
+        245,
+        38,
+        235,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261202,
+      "training_seed": 2,
+      "denominator_per_class": 250,
+      "correct": [
+        245,
+        83,
+        240,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261202,
+      "training_seed": 3,
+      "denominator_per_class": 250,
+      "correct": [
+        245,
+        46,
+        242,
+        250
+      ]
+    },
+    {
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "stream_seed": 20261202,
+      "training_seed": 4,
+      "denominator_per_class": 250,
+      "correct": [
+        245,
+        103,
+        240,
+        250
+      ]
+    }
+  ],
+  "pilot": [
+    {
+      "protocol": "P1",
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 0,
+      "fold": 1,
+      "denominator_per_class": 50,
+      "correct": [
+        16,
+        3,
+        11,
+        13
+      ]
+    },
+    {
+      "protocol": "P2-Balanced",
+      "source_load_kg": 0,
+      "target_load_kg": 3,
+      "training_seed": 0,
+      "fold": 1,
+      "denominator_per_class": 50,
+      "correct": [
+        50,
+        27,
+        50,
+        50
+      ]
+    }
+  ],
+  "execution_counts": {
+    "source_models": 300,
+    "frozen_target_tasks": 900,
+    "episodic_tasks": 900,
+    "episodic_episodes": 3600,
+    "episodic_updates": 14400,
+    "random_main": 300,
+    "random_extra": 100,
+    "pilot_extra": 2,
+    "e4_updates": 6432
+  },
+  "expected_claims": {
+    "fusion_frozen_macro_all_percent": {
+      "mean": 52.77166666666666,
+      "sample_sd": 4.652458280904354
+    },
+    "fusion_e2_macro_all_percent": {
+      "mean": 24.123333333333335,
+      "sample_sd": 0.3388809197605817
+    },
+    "fusion_e4_macro_all_percent": {
+      "mean": 84.60999999999999,
+      "sample_sd": 1.122920918359304
+    },
+    "e4_improved_directions": 12,
+    "e4_improved_with_class_harm": 11,
+    "e2_improved_with_class_harm": 0,
+    "e2_declined_with_class_benefit": 11,
+    "e2_fusion_error_net_counts": {
+      "fault_misses": -6091,
+      "fault_type_confusions": 16525,
+      "false_alarms": 6755
+    }
+  },
+  "local_reproduction": {
+    "summary_entry": "run_suite.py:summarize",
+    "entry_scripts": [
+      "run_suite.py",
+      "run_test.py",
+      "run_e2.py"
+    ],
+    "database": "scara_full_results.sqlite3",
+    "full_runtime_in_git": false,
+    "local_assets_required": true,
+    "publication_scope": "Aggregated statistics only; the full local runtime, database, original arrays and source checkpoints are not published by this artifact.",
+    "summary_cli_dependencies": "The local run_suite.py summary command additionally checks local arrays and requires its existing NumPy, PyTorch and model-code dependencies."
+  }
+}

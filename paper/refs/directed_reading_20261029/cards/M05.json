@@ -1,0 +1,201 @@
+{
+  "paper_id": "M05",
+  "title": "Test-Time Adaptation for Combating Missing Modalities in Egocentric Videos",
+  "group": "直接多模态 TTA/CTTA",
+  "counts_as_confirmed": true,
+  "selection_reason": "READING_GUIDE 指定缺失模态边界；明确完整模态可得率、predict→update和LTA额外数据权限，并对照官方脚本。",
+  "related_questions": [
+    "Q001：在线适应的权限、数据流与状态边界",
+    "下一轮 Setting 讨论：模态质量/缺失、因果评价、跨域状态与计算预算"
+  ],
+  "prior_reading_scope": "已核对本地PDF前两页身份，读取摘要、方法与关键评估段落；位置：§3/PDF3–4、§4/PDF4–5、§5.1/PDF6。未完成全文精读、附录系统核对或代码审查。",
+  "pages_read": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    14,
+    15
+  ],
+  "appendix_scope": "附录A/B.1–B.3（PDF14–15）细读完整模态更新理由、优化/种子；其余附录结果与所有架构训练细节未逐项审查。",
+  "reading_status": "partial",
+  "reading_scope": "已定向细读所列方法、协议及附录页，并静态检查所列代码；未逐页审查所有结果、证明与参考文献，不标记全文精读。",
+  "pdf_path": "D:\\Research\\zjh-TTA-Learning\\papers\\topic_survey_batch01_20261019\\library\\P01_dynamic_multimodal_balance\\R15_2025_Test_Time_Adaptation_for_Combating_Missing_Modalities_in_Egocentric_Videos.pdf",
+  "pdf_sha256": "50a4e1a230e45bb0ef71ffba7d357f9dd1520897b7067c3aa842ee40b531faf7",
+  "version": "publisher",
+  "authors": "Merey Ramazanova; Alejandro Pardo; Bernard Ghanem; Motasem Alfarra",
+  "year": "2025",
+  "venue": "ICLR 2025",
+  "identity_note": "既有强标识/题录与PDF身份证据通过",
+  "task": {
+    "task": "Egocentric action recognition：EPIC-SOUNDS声音事件44类；EPIC-KITCHENS noun/verb动作识别（300 nouns、97 verbs），论文报告action accuracy。[S1,S3]",
+    "raw_data": "wearable相机烹饪活动长视频及音轨；EPIC-SOUNDS同100小时视频另加声音标签。官方代码先按标注动作段裁短、tar/WebDataset分片，再用metadata提供可用模态和view信息。[S3,C1]",
+    "modalities": "audio+video，m∈{A,V,AV}；测试丢主导模态，缺失置零/attention mask；不是独立工业传感器同步采集。[S1,C1]",
+    "sample_unit": "一个带动作/声音标签的视频clip；适应时三个视图通常为同key的A/V/AV组合，而不是3个独立时间样本，代码assert all keys identical。[C2,C3]",
+    "input_type": "视频中心时间段/resize/crop/归一化；音频Kaldi fbank、padding、transpose和固定归一化；missing由metadata和attention标识。[C1]",
+    "input_shape": "论文仅x∈R^d，未报完整数值shape。代码decoder给audio[1,F,T]、collate后[B,1,F,T]；video读出[T,H,W,C]再转换为[B,C,T,H,W]；config默认2s×8fps、224crop，推断T=16；音频F=128，T取output_spectogram_time，未核对全部最终覆盖配置不把208注释当所有实验值。[S1,C1,C3]",
+    "output_type": "类别logits/softmax分布；EPIC-KITCHENS noun/verb多head输出，EPIC-SOUNDS单head。[S1,S3,C2]",
+    "output_shape": "EPIC-SOUNDS [B,44]；EPIC-KITCHENS noun[B,300],verb[B,97]（模型多head和论文类别数相结合的静态推断；action组合评分实现process_tta_res.py未完整审查）。[S3,C2]",
+    "domains": "source为对应dataset训练集；标准Sval是unlabeled validation加随机缺失；LTA另先用训练集子集Sin完整模态无标签适应；warm-up为5000条Ego4D-AR训练片段，均与标准协议分开。[S3,S4]",
+    "permissions": "标准不访问源样本/目标标签，只源model及冻结原模型预测；LTA可访问训练子集无标签完整模态，warm-up可访问额外OOD无标签完整模态。测试标签只用于指标/日志；源码原模型预测预计算文件的生成范围/标签内容未核验。[S1–S4,C2,C3]"
+  },
+  "flow": {
+    "chain": "原视频/标注→动作段裁短/分片→metadata读配对与缺失→center crop与fbank→A/V/AV视图→当前预测→（论文）仅AV到达时更新→记录到达时输出评分。官方脚本另为完整子集适应→最终checkpoint评缺失子集，须分开。[S2,C1–C3]",
+    "batch": "论文允许sample/batch；官方EPIC脚本batch_size=3、num_views=3，每batch为同key三个视图；三组合是同底层clip的人工模态视图，非三个时间点。具体metadata CSV未取得，真实view序列对应未核实。[C2,C3]",
+    "ordering": "build_dataset_inference repeat=False但.shuffle(dataset_size)；发布脚本把has_video与no_video分两阶段。未保留真实采集时间相关性。[C1,C3]",
+    "domain_switch": "论文标准协议的缺失状态由P={pA,pV,pAV}样本级分布定义；没有任务类别增加或明确多域回访协议。LTA先Sin后Sval是额外阶段，不能等同CTTA遗忘评测。[S1,S4]",
+    "repetition": "标准S只当前样本、无history replay；一clip3种模态组合，原source预测文件另预计算。LTA/warm-up额外样本访问；脚本的缺失子集在完整子集末态下离线推理。[S2,S4,C1–C3]",
+    "access": "论文拒绝用完整S求期望，改用当前xt估计；pAV>0是获得更新反馈的关键。脚本静态可见完整目标metadata和原预测表，是否符合严格在线输入可得性尚需补材料。[S2,C3]",
+    "predict_update_evaluate": "论文明确predict-before-update，评价yhat_t（PDF4§3.2、PDF5步骤）。代码test_step先forward、后backward，评价仍引用更新前logits；但外层完整/缺失分组使缺失样本可受整段完整子流未来信息影响，不能只凭test_step宣布严格因果已实现。[S2,C2,C3]",
+    "future_access": "论文标准意图不访问未来；公开shell先完整子流adapt再final模型评no_video，若与原交错时刻比较则不满足因果。原模型预测表预计算本身非自动标签泄漏，但时间/完整模态权限和总成本必须单独审计。[C3]",
+    "example": "示意论文序列：t1仅音频→先预测、不更新；t2音视频全→先预测，构造A/V/AV与source-AV参考后一步更新；t3仅音频→用θ3预测、不更新。脚本顺序则把t2先适应后再评t1/t3，二者不可混记。"
+  },
+  "update": {
+    "source_training": "方法声称不约束原模型架构/训练；实验MBT或self-attention在各源训练集微调，另分析Omnivore预训练。[S1,S3,S5]",
+    "initialization": "θ0源checkpoint；冻结原模型fθ0作distillation reference；公开实现加载预计算original_model_predictions而非在线常驻teacher。[S2,C2,C3]",
+    "trainable": "主实验只归一化learnable参数，其他冻结；代码collect_params仅LayerNorm weight/bias。附录B.3另报全参数版本不可混入默认。[S4,C2]",
+    "frozen": "源reference不更新；默认非LN参数冻结，模型没有EMA teacher或原型。[S4,C2]",
+    "normalization": "当前MBT用LayerNorm；源码给LN附track_running_stats属性不证明有BN running统计，不能与Tent BN机制混同。[C2]",
+    "loss_feedback": "LMI=三模态组合期望的sum p log p −平均预测的sum p log p（负conditional-entropy+entropy形式），目的是输出对模态不变；加AV输出与原source-AV预测的KL保持完整模态性能。论文公式KL方向adapted||source；PyTorch KLDiv(log adapted, source)实际source||adapted。[S2,C2]",
+    "forward_backward_steps": "论文§6.5：3当前model inference+1源model inference+1 backward，称总推理5倍/并行延迟约2倍，未给等硬件完整测量范围。实现把3组合并成batch，参考logits已预计算，成本不能因此省略。仅完整模态论文执行1 SGD更新。[S5,C2,C3]",
+    "state": "适应LN参数、SGD momentum跨到达保留；source参考固定；无显式目标memory/EMA。公开脚本保存适应末态checkpoint传给缺失子流。[C2,C3]",
+    "reset": "论文单次流从源θ0开始，不描述流中域边界重置。不同missing-rate实验分别初始化；LTA/warmup保留初始阶段适应状态。[S2–S4]",
+    "skip_trigger": "论文仅AV完整样本更新，m=A/V跳过θ_{t+1}=θ_t；公开has_video/no_video分阶段实现该筛选，test_step本体对单模态分支仍构造loss/step，不可单独称显式skip已实现。[S2,C2,C3]",
+    "pseudocode": "论文标准协议还原：\nθ <- θ0; source_reference <- frozen(θ0)\nfor (x_t,m_t) in arrival_order:\n  yhat_t <- predict(θ,x_t,m_t); evaluate(yhat_t,y_t)\n  if m_t == AV:\n    pA,pV,pAV <- predict(θ,zero_missing_views(x_t))\n    p0AV <- predict(source_reference,x_t,AV)\n    L <- λ1 MI(pA,pV,pAV) + λ2 KL_paper(pAV || p0AV)\n    SGD_step(L, LN_affine_only)\n  else: keep θ\n\n公开EPIC脚本还原（有协议差异）：\nreference <- load_precomputed_clean_AV_predictions\nθ <- adapt_over(filtered_has_video_subset, three_views, shuffled)\nsave(θ_final)\nscore_no_video_subset(θ_final); combine_outputs\n[S2,C2,C3]"
+  },
+  "evaluation": {
+    "split_leakage": "官方train/val/test split；论文标准用validation样本适应/评分（非隐藏test）。LTA明确取训练子集Sin无标签完整样本；warmup5000 Ego4D片段有额外数据权限。真实时间排序、动作段重叠对泄漏的影响未核。[S3,S4]",
+    "model_selection": "λ1=λ2=3由grid search确定，但未明确grid search用哪组标签/验证数据；不标记无标签选模已证实。pAV=0标准不更新，LTA/暖启动结果仍可改善，不能据此称在纯unimodal流中可自适应。[S2,S4]",
+    "metrics_seeds_repeats": "action accuracy；论文5 seeds均值，附录Table11有std未逐表审查；公开脚本默认seed42且README建议不改，5次结果与脚本种子生成关系待核。[S4,C3]",
+    "budget": "完整样本三当前forward+源参考forward+反向，缺失样本只预测；总体期望预算随pAV变化。预计算原预测、三视图、LTA/OOD暖启动与源训练都需分项，不能把已缓存参考记作零成本。[S5,C2,C3]",
+    "boundary": "证据支持特定egocentric分类的missing-modality适应，依赖完整模态样本出现；不证明永远缺失模态、传感器异步、工业类别漂移或未知边界CTTA遗忘解决。公开脚本与论文因果协议差异阻止直接复用其分数作严格在线对照。"
+  },
+  "evidence": [
+    {
+      "id": "S1",
+      "level": "论文明确说明",
+      "claim": "输入m/P/任务/zero padding/源模型权限",
+      "location": "PDF3–4 §3.1"
+    },
+    {
+      "id": "S2",
+      "level": "论文明确说明",
+      "claim": "严格预测后更新、当前样本近似、完整模态更新、MI+KL",
+      "location": "PDF4–5 §3.2/§4；Eq1–2；PDF14 Appendix A"
+    },
+    {
+      "id": "S3",
+      "level": "论文明确说明",
+      "claim": "数据/类别/官方划分/缺失率/MBT",
+      "location": "PDF6 §5.1"
+    },
+    {
+      "id": "S4",
+      "level": "论文明确说明",
+      "claim": "LTA/Ego4D额外权限、LN-only/grid search/SGD/5 seeds",
+      "location": "PDF7–8 §5.3–5.4；PDF14 B.1；PDF15 B.3"
+    },
+    {
+      "id": "S5",
+      "level": "论文明确说明",
+      "claim": "3当前forward+1source forward+1backward和计算声明",
+      "location": "PDF10 §6.5"
+    },
+    {
+      "id": "C1",
+      "level": "代码已证实",
+      "claim": "tar读取/shuffle/metadata视图/配对与缺失/预处理",
+      "location": "code/meryusha__midl_tta/datasets/dataset_builders.py:106–140,199–340；build_dataset_inference/custom_video_imu_decoder；common/transforms.py:143–180"
+    },
+    {
+      "id": "C2",
+      "level": "代码已证实",
+      "claim": "LN更新/固定预测表/SGD/MI与KL方向/评分logits",
+      "location": "code/meryusha__midl_tta/lightning_module.py:808–867,870–892,933–991,997–1059；tta_lightning_model"
+    },
+    {
+      "id": "C3",
+      "level": "代码已证实",
+      "claim": "完整子集适应保存末态后评缺失子集、batch3/3视图、source预测预计算",
+      "location": "code/meryusha__midl_tta/scripts/inference/tta_epic/tta_inference_epic.sh:58–125；README.md:38–85；configs/finetune/EPIC/default.yaml:63–79；configs/finetune/default.yaml:123–150"
+    }
+  ],
+  "code_checks": {
+    "status": "静态代码已读取；未执行、未导入、未安装。只对所列文件/范围负责。",
+    "repositories": [
+      "https://github.com/meryusha/midl_tta"
+    ],
+    "files": [
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\README.md",
+        "read_scope": "完整；声明official，公开预测文件/运行入口",
+        "sha256": "16c29079b9253def8db8c3b3b8ca8d4c8850779a7cdf4b9165b25bfbc7828506"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\inference_lightning.py",
+        "read_scope": "45–79：加载配置/Trainer.test入口",
+        "sha256": "6c7403f795ce529d07c2735834ebf35d4390f1d8e912e3899215eb2ebea6fc7c"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\lightning_module.py",
+        "read_scope": "32–113,759–770,808–1060：变换、TTA初始化/forward/update/eval；未审查全部训练逻辑",
+        "sha256": "b2036bcd8d558d40bd9797c9854867e0fc38fee5500f903134a179d9b2b5e1d0"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\datasets\\dataset_builders.py",
+        "read_scope": "12–32,97–140,199–340：collate/views/流顺序/缺失/预处理",
+        "sha256": "9912c78338ded7ea8e1efb646e3836f0b3057b4ac8d035461d605fba13ddefe1"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\model\\templates.py",
+        "read_scope": "MBT forward与归一化/fusion路径定向检查，未检查所有架构",
+        "sha256": "121d031533adc22cc3cac623ab96b743ee085f7fd188c08dcae4f55cc176bb18"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\configs\\finetune\\default.yaml",
+        "read_scope": "48–62,123–150：views/采样/音频默认配置",
+        "sha256": "89f002118cf092831496f5e4a765ea8ee081fc6b2229dc1cf91d66aa1a46bda5"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\configs\\finetune\\EPIC\\default.yaml",
+        "read_scope": "29–32,63–79：EPIC覆盖",
+        "sha256": "626a38e6532820f2c67605982f7059c0b421be6fa37c11dc228bf42854872b80"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\scripts\\inference\\tta_epic\\tta_inference_epic.sh",
+        "read_scope": "完整静态阅读，未执行",
+        "sha256": "66877d14c33f27e5c35a4566dd563ccec0ff2ca985ba66d3a5b598c71f829dd6"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\scripts\\inference\\tta_sounds\\tta_inference_epic_sound.sh",
+        "read_scope": "对应完整/缺失分阶段入口静态检查",
+        "sha256": "867b1633b8c7f123fcf90b93604b9f5530663e4ccceac7b4100bd4eb94d08ea8"
+      },
+      {
+        "path": "D:\\Research\\zjh-TTA-Learning\\outputs\\01a187a5-2255-7732-a0bb-41c5bbcf1a3e\\directed_reading_20261029\\code\\meryusha__midl_tta\\common\\transforms.py",
+        "read_scope": "143–180：THWC→CTHW转换；未执行",
+        "sha256": "dd38d2277ce610616997e604fc693d08dbd9a71b9751405e4b732822cac9ba13"
+      }
+    ],
+    "commit": "49ecb07108a69c950c944507b6f71b496d8fcac0",
+    "commit_date": "2025-03-09T13:44:42Z",
+    "license": null,
+    "discrepancies": [
+      "论文严格交错到达→预测→仅完整样本更新；官方EPIC脚本58–125先has_video适应全部完整子流后用final checkpoint评no_video，不是相同因果协议。",
+      "论文KL写adapted||source；KLDivLoss(log adapted, source)实现source||adapted，不能静默合并。",
+      "论文SGD LR25×10^-4=0.0025；shell 0.00025，类又按TRAIN batch scaling/32阈值设置；运行最终LR未执行确认。",
+      "发布实现读预计算完整模态source预测表；该表的生成/内容/范围未获取，因此只确认文件依赖，未确认其对每个不可观测模态样本的访问权限。",
+      "论文5seed；README和示例脚本seed42，复现实验seed对应与预计算成本待核。"
+    ]
+  },
+  "open_questions": [
+    "取得原始metadata CSV与source_prediction生成脚本，确认三个views、完整/缺失掩码和原始到达时刻。",
+    "发表主结果是否由当前公开双阶段shell得到；如有严格因果入口应另外核查。",
+    "超参数grid search具体数据/目标标签权限、最终LR与action联合评分实现待核。",
+    "永久缺失pAV=0不能从标准MiDl获得更新信号，暖启动表需要单独比较。"
+  ]
+}

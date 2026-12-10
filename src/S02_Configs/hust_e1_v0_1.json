@@ -1,0 +1,53 @@
+{
+  "schema": "HUST-E1-v0.1",
+  "metric_definition": "R_is_class_recall",
+  "set_frequencies_hz": [5, 10, 20, 30],
+  "class_codes": ["BF", "BOW", "BROKEN", "H", "MISAL", "UNBAL"],
+  "channel_order": ["X", "Y", "Z", "Sound"],
+  "window_length": 2048,
+  "stride": 2048,
+  "models": {
+    "VIB": {"input_channels": [3], "hidden_dim": 128, "output_dim": 512, "effective_parameters": 1701254},
+    "ACOUSTIC": {"input_channels": [1], "hidden_dim": 128, "output_dim": 512, "effective_parameters": 1697414},
+    "VA": {"input_channels": [3, 1], "hidden_dim": 89, "output_dim": 512, "effective_parameters": 1689822}
+  },
+  "encoder_mode": "time_only",
+  "internal_normalization": "none",
+  "freeze_unused_frequency_parameters": true,
+  "normalization": {"fit_role": "train", "dtype": "float64", "ddof": 0, "epsilon": 0, "points_per_channel": 589824},
+  "optimizer": {
+    "name": "SGD", "lr": 0.001, "momentum": 0.9, "weight_decay": 0.0001,
+    "dampening": 0, "nesterov": false, "maximize": false,
+    "foreach": null, "fused": null, "differentiable": false
+  },
+  "optimizer_default_reference": "PyTorch 2.4.1",
+  "numerics": {
+    "cublas_workspace_config": ":4096:8", "cudnn_deterministic": true,
+    "cudnn_benchmark": false, "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false, "deterministic_algorithms": true,
+    "autocast": false, "dtype": "float32"
+  },
+  "task_order": ["source_frequency", "fold", "seed", "model_type"],
+  "model_order": ["VIB", "ACOUSTIC", "VA"],
+  "resume": {"boundary": "completed_epoch", "checkpoint": "last.pt", "atomic_write": true},
+  "scheduler": null,
+  "loss": "CrossEntropyLoss",
+  "training": {
+    "batch_size": 16, "drop_last": false, "max_epochs": 100, "min_epochs": 20,
+    "patience": 20, "seeds": [0, 1, 2, 3, 4], "train_windows": 288,
+    "development_windows": 96, "updates_per_epoch": 18,
+    "selection": "strict_source_development_macro_recall_earliest_tie",
+    "stale_count_starts_at_epoch": 1
+  },
+  "folds": [
+    {"fold": 1, "train": [2, 3, 4], "development": [1], "source_holdout": [0]},
+    {"fold": 2, "train": [0, 3, 4], "development": [2], "source_holdout": [1]},
+    {"fold": 3, "train": [0, 1, 4], "development": [3], "source_holdout": [2]},
+    {"fold": 4, "train": [0, 1, 2], "development": [4], "source_holdout": [3]},
+    {"fold": 5, "train": [1, 2, 3], "development": [0], "source_holdout": [4]}
+  ],
+  "training_tasks": 300,
+  "target_directions": 12,
+  "evaluation_policy": "all_checkpoints_frozen_then_all_predictions_frozen_then_label_join",
+  "statistical_scope": "descriptive; folds, seeds, blocks and windows are not independent physical acquisitions"
+}
