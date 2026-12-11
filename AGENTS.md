@@ -1,104 +1,44 @@
-# Paper2-TTA | Research Agent Entry
+# Paper2-TTA｜科研 Agent 入口
 
-## Project Identity
+本仓库用于研究变工况下多模态工业故障诊断中的测试时适应（TTA），重点分析混合类别目标流中的类别级模态异质性、适应收益与损害，以及故障漏报（FN）和故障类型混淆（FC）的变化。
 
-This repository is the research workspace for **Paper2-TTA**:
-multimodal test-time adaptation (TTA) for industrial fault diagnosis
-under operating-condition shifts.
+执行任务前阅读 `README.md` 和 `paper/core/01_PROJECT_RULES.md`；
+之后遵守所在目录的局部指令。科研状态以 `paper/core/02_RESEARCH.md` 为准，
+不得根据论文大纲、历史记录或 AI 建议自行建立第二套科学定义。
 
-The central research focus is class-wise multimodal diagnostic
-heterogeneity, class-wise adaptation gains and harms, and
-fault-specific error consequences.
+## 按任务读取材料
 
-The primary research questions are:
+- 项目说明与文件导航：`README.md`
+- 研究问题、Research Gap、正式主张与作者决定：`paper/core/02_RESEARCH.md`
+- 方法机制、数学定义与可证伪预测：`paper/core/03_METHOD.md`
+- 数据划分、信息权限、实验 Setting 与评价协议：`paper/core/04_EXPERIMENTS.md`
+- 文献综述范围与检索/纳入规则：`paper/core/05_REVIEW.md`
+- 原始文献发现、局限与最近邻比较：`paper/core/06_LITERATURE.md`
+- 基于真实产物的研究进展：`paper/core/07_PROGRESS.md`
+- 实际代码、配置、运行入口与复现方式：`paper/core/08_EXECUTION.md`
+- 当前论文大纲与正文：`paper/draft/main.md`
+- 实验记录与证据：`paper/experiments/`
+- 图表及其来源：`paper/assets/`
+- 学术写作、证据和审稿规范：`.agent/PAPER_SKILL_CORE.md`
 
-- RQ1: Class-wise Modality Heterogeneity under Condition Shifts.
-- RQ2: Class-wise Adaptation Gains and Harms.
-- RQ3: Fault-specific Error Consequences (FN vs. FC).
+仅阅读当前任务需要的文件；编号是导航，不代表必须按顺序完成全部阶段。
 
-The main evaluation scenario is mixed-class online target streaming.
-Record-wise single-class streaming serves as a reference protocol.
+## 研究边界
 
-The research must remain centered on TTA. Do not silently replace
-the research problem with offline domain adaptation, generic
-multimodal diagnosis, or continual learning.
+- 研究主线是多模态在线 TTA，不得擅自改成普通多模态分类、离线 UDA 或其他研究范式。
+- 主要评价场景为混合类别目标流；记录级单类别流作为参照。
+- 遵守 source-only 训练及目标端无标签适应边界；目标标签仅用于协议允许的离线评价。
+- 预测/更新顺序、状态重置和参数更新范围以对应实验协议为准。
+- HUSTmotor、SCARA 和轮轨轴承实验分别维护数据身份与协议；不得混用实验分母。
+- HUSTmotor 的 VIB 是 X/Y/Z 三轴振动合并后的一个物理模态，ACO 为声学模态。
+- HUSTmotor 动态速度 E5-A/E5-B 与轮轨轴承实测变速实验属于不同实验身份；未获作者确认不得合并或改写。
 
-## Mandatory Instructions
+## 修改边界
 
-Before substantive work, read:
+`paper/core/02_RESEARCH.md` 是研究问题、正式主张、作者选择和正文入口的权威来源；
+`03_METHOD.md` 与 `04_EXPERIMENTS.md` 分别记录方法定义和实验协议；
+`07_PROGRESS.md` 只是进展摘要，不得反向覆盖科学决定。
 
-1. `paper/core/01_PROJECT_RULES.md`
-2. The applicable scientific authority in `paper/core/`
-3. `paper/draft/main.md` when the task concerns manuscript structure,
-   research arguments, or paper writing.
-4. `.agent/PAPER_SKILL_CORE.md` before academic drafting, revision,
-   experimental interpretation, or manuscript review.
-5. `.agent/AGENTS.md` when using internal research Skills or Router.
+AI 修改 Core 文件前，须按 `paper/core/01_PROJECT_RULES.md` 展示具体路径、理由和最小 diff，并取得作者确认。不得把候选方法、未运行实验或未核验结果写成已确认事实。
 
-Read only the documents relevant to the current task.
-Do not treat this list as a mandatory sequence of research stages.
-
-## Scientific Authority
-
-| Concern | Authoritative location |
-|---|---|
-| Project execution and authorization | `paper/core/01_PROJECT_RULES.md` |
-| Research problem, claims and author decisions | `paper/core/02_RESEARCH.md` |
-| Method and mathematical definitions | `paper/core/03_METHOD.md` |
-| Experimental settings and information permissions | `paper/core/04_EXPERIMENTS.md` |
-| Literature review protocol | `paper/core/05_REVIEW.md` |
-| Verified literature findings | `paper/core/06_LITERATURE.md` |
-| Research progress | `paper/core/07_PROGRESS.md` |
-| Actual execution and reproduction | `paper/core/08_EXECUTION.md` |
-| Current manuscript and outline | `paper/draft/main.md` |
-| Experimental evidence | `paper/experiments/` |
-| Figures and tables | `paper/assets/` |
-
-Core scientific definitions and explicitly confirmed author decisions
-take precedence over manuscript drafts and historical notes.
-
-Source code, actual configurations, data manifests and native
-experimental artifacts establish implementation and execution facts.
-
-Never silently resolve a scientific conflict by choosing the
-most favorable interpretation.
-
-## Project Research Constraints
-
-- Preserve source-only training and the authorized target information
-  boundary.
-- Target labels are reserved for permitted offline evaluation.
-- Preserve the predict-before-update online protocol where specified.
-- Distinguish physical modalities from model configurations and
-  adaptation methods.
-- Distinguish training seeds, folds, stream orders and independent
-  physical acquisitions.
-- Preserve the mixed-class main evaluation scenario and the
-  record-wise reference protocol.
-- Do not assume candidate methods or unexecuted experiments are
-  confirmed scientific contributions.
-- Keep HUSTmotor, SCARA and wheel-rail experiments under their
-  respective dataset and protocol identities.
-- Do not merge different E5 protocols without explicit author approval.
-
-## Agent Responsibilities
-
-Agents are expected to:
-
-1. Understand the scientific question before proposing an algorithm.
-2. Verify nearest-neighbor literature and competing explanations.
-3. Prefer the minimum necessary scientific mechanism.
-4. Preserve negative results, complete denominators and evidence provenance.
-5. Distinguish implementation, execution, verification and scientific support.
-6. Explain important research decisions so the author can understand them.
-7. Keep manuscript claims within the boundaries of actual evidence.
-
-Follow the execution, authorization, Git and validation rules in
-`paper/core/01_PROJECT_RULES.md`.
-
-The root `AGENTS.md` is the repository-wide discovery entry.
-Detailed internal Agent behavior and Skill routing belong to
-`.agent/AGENTS.md`.
-
-Do not create competing instruction files or duplicate scientific
-authorities.
+根目录 `AGENTS.md` 负责项目入口；内部科研 Agent 与 Skill 路由见 `.agent/AGENTS.md`。执行、授权、Git 和验证细则以 `paper/core/01_PROJECT_RULES.md` 为准。
