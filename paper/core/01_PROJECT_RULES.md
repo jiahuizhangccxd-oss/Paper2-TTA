@@ -238,3 +238,76 @@ plans and PRs alone cannot establish that a paper's hypothesis is supported.
 
 ARIS stays optional and behind the existing adapter/allowlist. Do not run its
 installer or expose its Skills directly. Core remains usable without it.
+
+
+## Scientific Research SOP Extension
+
+### 1. First-Principles and Adversarial Scientific Reasoning
+
+For substantive research tasks, reason from the actual scientific problem rather than starting with a preferred model, architecture, or algorithm.
+
+Before proposing a new scientific mechanism:
+
+1. Identify the physical or computational phenomenon.
+2. Define the scientific problem and its operating conditions.
+3. Verify the nearest-neighbor literature and existing mechanisms.
+4. Distinguish established facts, observations, hypotheses, and unknowns.
+5. State the proposed mechanism and its minimum necessary intervention.
+6. Identify the strongest competing explanation.
+7. Define measurable implications and falsification conditions.
+
+Apply minimal-mechanism reasoning. Do not introduce modules, losses, heads, controllers, or formal theorems unless they serve an identifiable scientific purpose.
+
+For significant novelty or claim decisions, perform one focused adversarial review. Preserve negative findings and narrow claims when evidence requires it.
+
+This is a reasoning requirement, not a mandatory sequence of documents or experiments.
+
+### 2. Researcher Understanding and Learning Checkpoints
+
+The researcher retains ownership of scientific judgment.
+
+For substantive scientific tasks, explain the reasoning behind important decisions at a level appropriate to the researcher's current understanding.
+
+Prioritize understanding of:
+
+- The scientific problem and its physical or mathematical basis.
+- The difference between existing methods and the proposed mechanism.
+- Mathematical variables, equations, assumptions, and update rules.
+- Experimental settings, information permissions, and statistical units.
+- What the observed results establish and what they cannot establish.
+
+When a core decision is not understood, provide a focused explanation, comparison, derivation, or counterexample before proceeding with dependent scientific decisions.
+
+Use targeted understanding checks when they can materially improve scientific judgment. Do not impose quizzes, repeated interviews, fixed questionnaires, or unnecessary teaching on routine engineering tasks.
+
+The researcher retains final authority over scientific protocols, core claims, and changes to research direction.
+
+### 3. Research Task Routing and Deliverable Contract
+
+Classify each task by its actual objective:
+
+| Task type | Required output |
+|---|---|
+| Research problem analysis | Problem, Gap, Hypothesis, competing explanations, and next informative action |
+| Literature research | Verified nearest-neighbor comparison, source evidence, and research boundary |
+| Method design | Mathematical formulation, minimum mechanism, assumptions, alternatives, and falsifiable predictions |
+| Experimental design | Frozen-setting proposal, data permissions, independent units, fair baselines, metrics, and budget |
+| Engineering implementation | Actual code changes, relevant tests, and implementation status |
+| Experimental execution | Native artifacts, Run identity, complete denominator, evaluation results, and evidence status |
+| Statistical analysis | Estimands, effects, uncertainty, alternative explanations, and scientific verdict |
+| Manuscript development | Evidence-aligned outline, paragraphs, figures, tables, and citations |
+| Review and submission | Reviewer-risk analysis, verified revisions, and venue-compliant materials |
+
+Do not force every research task through all stages. Select the minimum necessary work that can change the current scientific judgment or produce the requested artifact.
+
+For substantive research handoffs, report:
+
+1. What was completed.
+2. What was directly verified.
+3. What scientific question or claim was affected.
+4. What remains unknown or blocked.
+5. The most informative next action.
+
+Keep implementation status, execution status, evidence status, and scientific conclusions separate.
+
+Do not create parallel SOP files, duplicate approval registries, or redundant experiment databases. Reuse existing Core documents, native experiment artifacts, and manuscript records.
