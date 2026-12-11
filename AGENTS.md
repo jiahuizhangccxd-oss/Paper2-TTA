@@ -1,5 +1,7 @@
 # Agent Entry
 
+For a research review, start with the [current Paper2-TTA outline](paper/draft/main.md).
+
 Read [project rules](paper/core/01_PROJECT_RULES.md) before acting. This is the
 single execution contract; this root file is only the automatically discovered
 entry, not a second policy. Follow applicable local instructions as well.
