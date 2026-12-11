@@ -27,21 +27,21 @@
 
 | Field | Value | Type |
 |---|---|---|
-| failure.observed_failure_or_contradiction | TODO | text |
-| failure.why_it_matters | TODO | text |
-| failure.favored_explanation | TODO | text |
-| failure.strongest_competing_explanation | TODO | text |
+| failure.observed_failure_or_contradiction | The current manuscript reports that overall TTA performance can improve while selected fault classes lose Recall, and that error changes may differ between fault misses (FN) and inter-fault confusions (FC). Treat these as reported observations until each source artifact is verified. | text |
+| failure.why_it_matters | Aggregate metrics can conceal class-specific diagnostic harm, and the error type determines whether an adaptation failure corresponds to a missed fault or a wrong fault identity. | text |
+| failure.favored_explanation | A candidate explanation is that class-conditional multimodal evidence varies with operating conditions and may require non-uniform adaptation decisions. | text |
+| failure.strongest_competing_explanation | Observed differences may instead reflect stream composition/order, state-reset protocol, model/configuration differences, pseudo-class errors, common-mode failure or data/acquisition dependence. | text |
 
 ## scientific_job · 科学职责
 
 | Field | Value | Type |
 |---|---|---|
-| scientific_job.research_question | TODO | text |
+| scientific_job.research_question | RQ2, interpreted jointly with RQ1 and RQ3: determine whether label-free class-conditional evidence can guide online multimodal TTA while controlling class-wise gains and harms. | text |
 | scientific_job.target_decision | TODO | text |
 | scientific_job.unit_of_analysis | TODO | text |
 | scientific_job.input_object | TODO | text |
 | scientific_job.output_object | TODO | text |
-| scientific_job.operating_regime | TODO | text |
+| scientific_job.operating_regime | Source-only trained multimodal fault classifier; unlabeled online target stream; mixed-class stream as the primary scenario and record-wise stream as a reference; predict-before-update where specified by the dataset protocol. | text |
 
 ## mechanism · 最小机制与预测
 
@@ -80,6 +80,38 @@
 | --- | --- | --- | --- |
 
 空表表示尚无正式条目。不要为了模板完整创建假 claim、实验或组件。
+
+## Paper2-TTA 当前方法研究边界（候选方向，未冻结）
+
+### 研究目标
+
+探索是否能够利用**合法的无标签类别条件多模态证据**，将类别级诊断风险映射为受约束的在线 TTA 更新动作。该方向旨在回应统一适应可能产生整体收益与局部类别损害并存的问题；目前仍是方法研究目标，不代表已形成可运行的新算法或已证明其有效性。
+
+### 已知约束
+
+- 训练阶段遵循 source-only 设定。
+- 目标端适应不得使用真实类别标签。
+- 目标标签只可用于协议允许的离线评价。
+- 在线预测与更新顺序、参数更新范围及状态重置边界必须服从相应实验协议。
+- 物理模态、模型配置和适应方法必须分开定义。
+
+### 尚未决定的机制
+
+| 设计项 | 当前状态 | 决定前必须回答的问题 |
+|---|---|---|
+| 类别条件证据估计器 | TODO / Open | 证据如何在无标签条件下获得，伪类别错误如何影响估计？ |
+| 跨模态可靠性/冲突建模 | TODO / Open | 模态一致是否被错误地当成模态可靠？如何识别共同失准？ |
+| 证据到适应动作的映射 | TODO / Open | 何种证据会触发何种更新，映射是否可解释且可证伪？ |
+| 可更新参数集合 | TODO / Open | 哪些参数允许更新，如何与 Frozen/Tent-BN1d 等基线公平比较？ |
+| 优化目标与约束 | TODO / Open | 优化目标是否使用合法信息，是否引入额外监督或预算？ |
+| 置信/拒更/回退机制 | TODO / Open | 是否确有必要，是否优于更简单的固定策略？ |
+| 相对最近邻的机制增量 | TODO / Open | 相对 AdaPGC、AdaPGC-plus 等方法究竟改变了哪个计算关系？ |
+
+Entropy、Margin、Agreement、Disagreement、Prototype、Gaussian、Gate、Dynamic Fusion、Conservative Update 和 Threshold/Fallback 均为待审查候选，不是已选组件。不得仅因它们出现在文献或讨论中就加入正式组件表。
+
+### 最近邻与方法准入
+
+在方法定义前，必须对照 Tent、AdaPGC、AdaPGC-plus 及其他经原文核验的最近邻，逐项比较问题设定、信息权限、统计对象、适应动作、更新参数、资源预算和已验证边界。若无法证明机制非等价或独立增量，应收窄/调整方法主张，而不是增加模块或更换术语。
 
 ## 数学定义与设计理由（按实际需要填写）
 
