@@ -7,37 +7,35 @@
 
 ## 当前实际情况
 
-- `02_RESEARCH.md` 的研究对象与核心问题尚未填写，正式 claims、contributions 和 required experiments 为空。
-- 尚无可据此判断创新性、方法有效性或真实实验完成情况的项目证据。
-- 仓库已有的 Prompt、技能、方法/实验模板与仓库测试不构成某篇论文的科学结果。
-- 下一项建议：提供实际研究对象、已有材料和本轮目标，从 [分步 Prompt](../prompts/README.md) 中选当前最有价值的一步；已有项目先读取其自身状态和产物。
+- **研究身份：** 本仓库已绑定 Paper2-TTA，研究主线为变工况下混合类别目标流的类别级多模态在线 TTA。
+- **研究问题：** 当前论文大纲已组织 RQ1（类别相关模态异质性）、RQ2（类别级适应收益与损害）和 RQ3（FN 与 FC 错误后果）。这些 RQ 是当前研究框架，不等于正式 Claim 已批准。
+- **论文状态：** Markdown 大纲位于 paper/draft/main.md（V1.3.10）；当前阶段按 outline 记录。大纲已有 Section/Subsection、P1–P43 和结果叙述，但尚未达到完整三级逻辑单元及逐段 Sense Group 编译规格。
+- **数据集：** HUSTmotor、SCARA 和轮轨轴承台架均已进入当前研究材料；其物理模态、实验协议和统计单位必须分别维护，不得混合实验身份。
+- **已有实验报告：** 大纲记录了 HUSTmotor/SCARA 的 E1–E4 分析以及轮轨实测变速 E5 结果。该表述仅说明稿件已有结果记录，不代表所有原生预测、配置、运行日志和评价工件都已纳入当前 Git 仓库或完成独立复算。
+- **新方法：** 类别条件无标签证据驱动的多模态在线适应仍为候选研究方向；方法估计器、证据到动作映射、更新参数、目标函数和必要组件尚未冻结。
+- **最近邻风险：** Tent、AdaPGC、AdaPGC-plus、DASP、TTSA、SuMi、MiDl、DiagConTA 等需要按原文和实现进行机制级核验；不能把类别条件统计/模态可靠性比较本身直接宣称为新颖机制。
+- **证据管理：** paper/experiments/evidence_matrix.md 与 run_ledger.md 当前尚未形成覆盖正文数值的完整记录；图表 manifest 目前是空表。部分历史运行资产在仓库外部位置，需逐项确认可访问性和原生追溯链。
+- **未决实验：** HUSTmotor E5-A/B 与轮轨实测变速 E5 是两套独立实验身份。HUST E5-A/B 尚未采集/运行；15 Hz 源记录及设备动态采集条件待核实。不得把轮轨 E5 的结果视为 HUST E5 的替代证据。
+- **投稿定位：** 目标期刊尚未确定；不据此推断投稿准备完成。
 
 ## 阶段进展视图
 
-下表用于接续工作，不表示必须顺序填满。阶段名不是 `paper_stage` 的新枚举；
-综述、纯理论与已有项目按实际贡献调整。只有直接检查产物后才更新相应行，
-记录核验日期和证据位置；不使用完成百分比推断科学成熟度。
+下表记录当前可核验状态，不表示所有阶段必须顺序完成。状态只反映已检查的产物，不以计划、文件存在或测试数量推断科学成熟度。
 
 | 工作 | 负责 skill（顺序交接） | 当前可核验进展 | 下一个可检查的产物 |
 |---|---|---|---|
-| 当前项目与初步 idea | `01-project-brief` → `scientific-brainstorming` | 未绑定课题；不能选择方向 | 已知事实、竞争解释与候选问题 |
-| 文献调研与全文获取 | `03-literature-deep-research` → 外部 `project-paper-curator` | 尚未核验真实题录、全文与深读数量 | 分别报告独立工作、有效 PDF、深读与缺失项 |
-| 最近邻定位 | `03-literature-deep-research` | 无原文支持的比较结论 | 公平比较矩阵、原文依据与 gap |
-| 正式假设与 motivation | `hypothesis-generation` → `15-figure-table-design` | 未形成可确认的候选 | 机制、反证条件和 motivation 草图供作者选择 |
-| 方法、理论与最小仿真 | `method-design` → `experimental-design` → `06-experiment-ops` | 模板存在不代表推导成立或实验运行 | 必要证明、物理/任务可信 PoC、负对照与失效边界 |
-| 方法 framework | `15-figure-table-design` | 无项目方法图 | 对照方法核验拓扑的可编辑框图 |
-| 真实实验协议与结果模板 | `experimental-design` → `15-figure-table-design` | 未确认数据、协议或预算 | 独立数据源、强基线、TBD 图表和支持/反证模式供审阅 |
-| 配置、Shell 与实际运行 | `code-change` → `06-experiment-ops` | 无本文实际运行证据 | 通用实现、配置列表、完整 Shell 与真实输出 |
-| 分析与创新主张判断 | `statistical-analysis` → `05-claim-evidence` | 尚不可判定 | 每条主张的效应、不确定性、替代解释与支持边界 |
-| 全文、图表与语言 | `08-markdown-draft` → `15-figure-table-design` → `10-language-polish` | 未提供真实稿件与结果图 | 唯一正文、真实数据图、完整 caption 和准确意群 |
-| 引文、定点复审与投稿 | `11-reference-audit` → `peer-review` → `09-tex-freeze-formalize` → `12-submission-pack` | 尚未形成可提交材料 | 核验后的正文/引用/材料及真实作者确认 |
-| 真实审稿返修 | `13-reviewer-response` | 未提供编辑决定或真实审稿意见 | 意见对应的实际修改、证据位置与回复；待做和已核验完成分开 |
+| 研究问题与方向 | 01-project-brief → 02-research-question | RQ1–RQ3 已在当前大纲中形成；正式 Claim/Contribution 尚未登记 | 核验最近邻后由作者确认正式 Claim 与边界 |
+| 文献调研与最近邻定位 | 03-literature-deep-research → 11-reference-audit | 有文献库、阅读记录和部分核心文献分析；BibTeX 与正式比较矩阵仍需补齐/核验 | 原文级机制比较、准确题录及对应 RQ/Claim |
+| 假设与方法 | hypothesis-generation → method-design | 方法仍为 draft；候选方向是无标签类别条件证据驱动的在线适应 | 最小数学机制、竞争解释、证伪条件和公平最近邻增量 |
+| 实验协议 | experimental-design | HUSTmotor/SCARA 已有多项实验协议和配置；轮轨 E5 有实测分析材料；HUST 动态 E5-A/B 仍为计划 | 每个 Exp 的协议、数据角色、原生入口、独立单位与作者确认依据 |
+| 实验执行与复现 | 06-experiment-ops | 大纲报告已有结果；Git 跟踪的原生工件覆盖不完整，不能据此声称全量可复现 | 完成已有结果的 Run/Eval 身份登记与原生工件可访问性核查 |
+| 统计与 Claim–Evidence | statistical-analysis → 05-claim-evidence | 大纲含 Recall、FN/FC 和配对结果摘要；正式 evidence matrix 尚为空 | 对正文数值逐项建立 Cell→Exp→Run→Eval→Raw Artifact 关系 |
+| 论文大纲与正文 | 08-markdown-draft → 15-figure-table-design | V1.3.10 已有 P1–P43 和段落论证草案；三级逻辑单元及 SG 编号未完成 | 在保留原证据的前提下完成三级标题、逐段 2–4 个 Sense Groups 和图表规格 |
+| 图表 | 15-figure-table-design | Fig./Table 蓝图在大纲中；实际图表 manifest 尚无登记项 | 逐图表核验原始数据、绘图脚本、单位、不确定性和 Caption |
+| 目标期刊与投稿 | 04-journal-fit → 12-submission-pack | 目标期刊未确定 | 基于方法贡献、证据成熟度和期刊官方要求进行选刊 |
+| 审稿返修 | 13-reviewer-response | 当前未以本文件确认真实编辑决定/审稿意见 | 收到真实意见后逐条建立证据与稿件修改对应关系 |
 
-实际文献目标、数据集要求、预算和已有授权从项目协议读取。分步实证研究 Prompt
-采用用户指定的 50 篇独立工作和至少两个独立真实数据集；不能凭两个切分或同一论文
-的多个版本补足数量。`project-paper-curator` 在提供该 skill 的环境使用，未随本仓默认安装。
-需要专项支持时见[按任务选用 Skill](../../.agent/references/task_specific_skill_selection.md)；
-读取外部规范、实际执行工具和完成科学核验是不同进展，不能因链接已接入而标记审稿或实验完成。
+**状态解释：** “已有结果报告”不等于“原生工件已在仓库”；“协议已写”不等于“实验已执行”；“方法候选”不等于“方法已实现”；“实现/测试通过”不等于“科学主张成立”。
 
 ## 主张与证据
 
@@ -60,8 +58,7 @@
 只读任务不写文件。作者授权仍在原权威位置记录；本页的“完成”不能代替批准。
 原始运行、历史决定分别留在现有记录与 Git 历史中，不再添加第二套日志。
 
-在 LQQL_OS submodule 中，这是一份可复用起始页。具体论文的进展维护在该论文项目内，
-不要将多篇文章的状态写回共享 PaperTrace。下游已有权威 STATUS 时继续使用它，不另建副本。
+本文件服务于 Paper2-TTA，不是 PaperTrace 通用模板状态页。研究事实与作者决定仍以 02 为准；本页只呈现可读进展，不新增批准字段或第二套研究状态。
 
 ## 当前任务 gap（只有存在真实任务时填写）
 
