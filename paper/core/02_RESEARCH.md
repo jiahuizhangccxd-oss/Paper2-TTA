@@ -12,11 +12,11 @@
 | Field | Value | Type |
 |---|---|---|
 | schema_version | 1 | json |
-| project_name | TODO | text |
+| project_name | Paper2-TTA | text |
 | paper_title | TODO | text |
 | short_title | TODO | text |
 | language | English | text |
-| paper_stage | idea | text |
+| paper_stage | outline | text |
 | active_source | markdown | text |
 | target_venue | {} | json |
 | authors | [] | json |
@@ -53,27 +53,27 @@
 
 | Field | Value | Type |
 |---|---|---|
-| problem_definition.object | TODO | text |
-| problem_definition.environment | TODO | text |
-| problem_definition.observation | TODO | text |
-| problem_definition.task_or_decision | TODO | text |
-| problem_definition.failure_or_contradiction | TODO | text |
-| problem_definition.desired_understanding | TODO | text |
+| problem_definition.object | Industrial rotating/robotic machinery fault diagnosis using multimodal sensor observations under operating-condition shifts. | text |
+| problem_definition.environment | Cross-condition and online target-stream evaluation on HUSTmotor, SCARA and wheel-rail bearing test-rig datasets; dataset-specific protocols remain separate. | text |
+| problem_definition.observation | HUSTmotor: three-axis vibration X/Y/Z combined as VIB and acoustic ACO; SCARA: electrical signals and three-axis vibration; wheel-rail: measured vibration/acoustic and available current/speed-related signals. | text |
+| problem_definition.task_or_decision | Closed-set fault diagnosis with source-only training and online test-time adaptation on unlabeled target streams. | text |
+| problem_definition.failure_or_contradiction | The current manuscript reports class-wise modality heterogeneity and cases where overall TTA gains coexist with class-wise degradation; reported FN/FC consequences and their native-artifact verification must remain separately tracked. | text |
+| problem_definition.desired_understanding | Determine when and how multimodal TTA produces class-wise gains or harms under operating-condition shifts, and whether resulting errors are fault misses or inter-fault confusions. | text |
 
 ## research_state · 当前科学判断
 
 | Field | Value | Type |
 |---|---|---|
-| research_state.central_question | TODO | text |
-| research_state.current_claim_at_risk | TODO | text |
-| research_state.strongest_support | TODO | text |
-| research_state.favored_explanation | TODO | text |
-| research_state.strongest_competing_explanation | TODO | text |
-| research_state.largest_unresolved_uncertainty | TODO | text |
-| research_state.current_novelty_risk | TODO | text |
-| research_state.most_informative_next_action | TODO | text |
-| research_state.possible_outcomes_and_decisions | TODO | text |
-| research_state.stopping_condition | TODO | text |
+| research_state.central_question | Under operating-condition shifts and mixed-class online target streaming, how do class-wise multimodal diagnostic differences relate to TTA gains, harms and fault-specific error consequences? | text |
+| research_state.current_claim_at_risk | No formal main claim has been approved; candidate C1/C2 in the manuscript remain provisional and must not be promoted automatically. | text |
+| research_state.strongest_support | The current manuscript reports HUSTmotor and SCARA E1–E4 analyses and wheel-rail variable-speed results. These are manuscript-level evidence summaries; native-artifact availability and independent reproduction must be checked per result before confirmatory status is assigned. | text |
+| research_state.favored_explanation | Candidate explanation: modality-relative diagnostic performance and TTA response vary by fault class and operating condition. This remains a hypothesis, not a confirmed causal mechanism. | text |
+| research_state.strongest_competing_explanation | Differences may arise from stream composition, ordering, reset boundaries, model configuration, data construction or physical-acquisition dependence rather than class-conditional modality reliability alone. | text |
+| research_state.largest_unresolved_uncertainty | Whether a genuinely non-equivalent, label-free class-conditional adaptation mechanism can outperform the strongest nearest-neighbor TTA methods under fair information and resource budgets. | text |
+| research_state.current_novelty_risk | AdaPGC and AdaPGC-plus already cover class-conditional statistics and multimodal reliability-related mechanisms; novelty must be established through exact mechanism-level comparison, not terminology or module combination. | text |
+| research_state.most_informative_next_action | Reconcile the manuscript, frozen experiment records and native artifacts; then conduct a mechanism-level nearest-neighbor audit before selecting or formalizing a new TTA mechanism. | text |
+| research_state.possible_outcomes_and_decisions | If a non-equivalent mechanism and independent evidence are established, propose a formal claim for author approval; if nearest-neighbor overlap remains, narrow or redirect the method claim; if evidence cannot distinguish explanations, retain an inconclusive status. | text |
+| research_state.stopping_condition | Do not freeze a method claim until its mathematical mechanism, information permissions, decisive comparison, falsification condition and evidence path are specified and author-approved. | text |
 
 ## artifacts · 现有产物位置
 
@@ -115,6 +115,20 @@
 | --- | --- | --- |
 
 空表表示尚无正式条目。不要为了模板完整创建假 claim、实验或组件。
+
+## 当前研究问题（工作版本，不等同于正式 Claim）
+
+研究主线围绕变工况下混合类别目标流的多模态在线 TTA。以下 RQ 沿用当前论文大纲中的研究框架；其存在不代表对应科学主张已获正式批准或所有证据已完成独立核验。
+
+| RQ | 工作表述 | 当前职责 |
+|---|---|---|
+| RQ1 | Class-wise Modality Heterogeneity under Condition Shifts | 分析不同故障类别的相对模态诊断表现是否随工况变化。 |
+| RQ2 | Class-wise Adaptation Gains and Harms | 分析在线 TTA 的整体收益与类别级损害是否并存。 |
+| RQ3 | Fault-specific Error Consequences (FN vs. FC) | 区分适应引起的故障漏报与故障类型混淆。 |
+
+**研究边界：** 主要评价场景为混合类别在线目标流；记录级单类别流作为参照。研究范式保持 TTA，不将本研究改写为离线 UDA、普通多模态分类或一般 CTTA。目标标签仅用于协议允许的离线评价，不得用于训练、适应、校准、模型选择或超参数选择。
+
+**候选贡献状态：** 当前大纲中的 C1（类别条件多模态适应方法）和 C2（类别级适应评价）均为候选贡献，不在本文件的正式 main_claims 或 main_contributions 表中登记，直至作者完成科学裁决。
 
 ## 如何填写 Research Gap（不是流程缺口）
 
