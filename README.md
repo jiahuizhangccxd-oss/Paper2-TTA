@@ -1,4 +1,17 @@
-# PaperTrace
+# Paper2-TTA｜变工况多模态故障诊断中的测试时适应
+
+本研究关注混合类别目标流上的在线测试时适应（TTA）。当总体诊断性能提高时，哪些故障类别的召回率仍会下降？这些损害有多少表现为故障漏报，又有多少表现为不同故障类型之间的混淆？
+
+[阅读当前论文大纲](paper/draft/main.md)
+
+| 想看什么 | 从哪里看 |
+|---|---|
+| 论文要回答什么问题，准备如何改进适应方法 | [§1.3 三个研究问题](paper/draft/main.md#13-three-research-questions) 和 [§4 候选方法](paper/draft/main.md#4-methodology候选多模态方法框架) |
+| HUSTmotor、SCARA 怎样划分数据，Frozen 和 Tent-BN1d 怎样预测与更新 | [§5.1 数据与源模型](paper/draft/main.md#51-hustmotor-and-scara-data-and-source-models) 至 §5.4，其中 [§5.3 给出两种基线的伪代码](paper/draft/main.md#53-baselines-and-comparison-fairness) |
+| 混合流上的总体收益、受损类别和错误去向 | [§6.2 E4 主实验](paper/draft/main.md#62-mixed-class-streaming-tta-and-class-wise-risk-analysis-e4-main-scenario) |
+| 哪些结果能从仓库复核，哪些需要本地实验资产 | [附录 A.4 证据与代码入口](paper/draft/main.md#a4-证据代码与外部文献入口) |
+
+## PaperTrace 工作区使用说明
 
 **PaperTrace 是面向单篇科研论文的轻量工作区。** 让能读写项目文件的 AI Agent 围绕一个真实问题，直接推进研究设计、代码、实验、图表、论文和审稿返修，而不是反复生成计划和检查表。
 
