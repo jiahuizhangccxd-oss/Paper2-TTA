@@ -1,6 +1,6 @@
 # 04｜实验设定与比较协议
 
-> **未绑定真实论文；本文件是待作者编辑的模板，不是已批准协议。**
+> **已绑定 Paper2-TTA 研究项目。** 本文件登记已知研究边界和协议索引；每个 Exp 的冻结状态仍以对应作者确认记录、实验协议、实际配置和原生工件为准。候选实验不因列入本文件而获得运行授权。
 > 作者直接编辑；AI 修改须先展示 diff 并获确认。只填写本次实验必要的部分；编号、示例、空表不产生实验义务。
 > 主张与当前判断在 [02](02_RESEARCH.md)，数学机制在 [03](03_METHOD.md)，实际入口在 [08](08_EXECUTION.md)。
 
@@ -8,11 +8,34 @@
 
 | 项目 | 本项目确定的内容 |
 |---|---|
-| 本次需要回答的主张/问题 | unknown；引用 02 中条目，不复制完整主张 |
-| 论文类型与本协议适用范围 | unknown；纯理论/综述没有实验时明确不适用 |
-| 本次采用的 setting | unknown；从下方选择适用项，不是全部运行 |
-| 当前协议与原始配置位置 | unknown |
+| 本次需要回答的主张/问题 | RQ1–RQ3（工作研究问题）；正式 Claim 尚未由作者在 02 中登记 |
+| 论文类型与本协议适用范围 | 多模态工业故障诊断中的在线 TTA 实证研究；本文件只约束 Paper2-TTA 对应实验 |
+| 本次采用的 setting | Source-only training + unlabeled online target-time adaptation；混合类别目标流为主要场景，记录级单类别流为参照 |
+| 当前协议与原始配置位置 | 见下方数据集/实验登记；具体配置以 src/S02_Configs/、paper/experiments/ 中实际存在的协议及相应原生工件为准 |
 | 作者对该协议及运行范围的确认依据 | 尚未确认；仅引用真实对话或 PR，不由 AI 自行填写批准 |
+
+## 1.1 Paper2-TTA 已知共同约束
+
+| 维度 | 当前研究约束 | 状态/边界 |
+|---|---|---|
+| Training | Source-only training | 具体训练划分以各数据集配置/协议为准 |
+| Target labels | 不用于训练、在线适应、校准、模型选择或超参数选择；仅用于获准的离线评价 | 不得越权 |
+| Online order | 按批在线处理；在明确规定的协议中先预测后更新 | 各数据集执行细节不能互相替代 |
+| Main stream | Mixed-class target stream | 主要评价场景 |
+| Reference stream | Record-wise single-class stream | 参照场景，不替代主场景 |
+| State | 模型、优化器、BN 和随机状态的初始化/恢复范围按各实验协议定义 | 不得自行推断或统一重置 |
+| Statistical units | 物理试件/父记录/独立采集、Fold、training Seed、stream order、window 分开报告 | Fold/Seed/窗口重复不自动等于独立物理采集 |
+| Modality identity | 物理模态、模型配置、适应方法分别登记 | 不把 VIB 三轴误记为三个物理模态 |
+
+## 1.2 数据集与实验身份索引
+
+| Dataset | 已知数据身份 | 当前实验内容/边界 | 证据与执行状态说明 |
+|---|---|---|---|
+| HUSTmotor | VIB = X/Y/Z 三轴振动合并；ACO = 声学；6 类。当前 E1 配置列出的固定频率为 5/10/20/30 Hz。 | E1 冻结跨工况模态差异；E2 记录级适应参照；E3 分支/统计路径诊断；E4 混合类别流；HUST 动态速度 E5-A/B 另有候选方案，需独立核实 15 Hz 数据和采集条件。 | E1 配置可在仓库核查；历史 E2–E4 原生资产有部分位于仓库外部路径，逐项证据状态不可由大纲文字替代。HUST E5-A/B 为计划，未执行。 |
+| SCARA | 电气信号与三轴振动；4 类；负载条件按原始协议；现有公开配置包含 1024 点输入。 | E1 冻结基线；E2 记录级适应；E4 混合类别流及方向分析；其他诊断为协议指定的辅助分析。 | 仓库存在 E1 协议和公开先导摘要/核验脚本；完整结果库与部分运行资产不一定在 Git 跟踪范围内。不得把先导 Seed 42 当正式统计重复。 |
+| Wheel-rail bearing rig | 实测变速轴承记录；已有材料涉及振动、声学及电流/速度相关信号。 | 当前大纲中的轮轨 E5 是独立实测变速实验线；三模态和自定义轨迹扩展需按实际协议核验。 | 当前大纲报告双模态多 Seed 结果；原始 .mat、运行输出及评价文件需从其实际外部存储位置核验。 |
+
+**E5 身份冲突保护：** HUSTmotor E5-A（源覆盖范围内连续动态速度主实验）/E5-B（15–20 Hz 未见速度区间独立补充）与轮轨轴承实测变速 E5 是不同数据集、不同实验身份。不得合并结果、共用分母或仅为编号方便而改写协议。HUST E5-A/B 的 15 Hz 源数据可用性及设备连续变速能力仍需核验；轮轨实验不能替代该数据缺口。任何编号/论文归属调整须先经作者科学裁决。
 
 ## 2. 十六个 setting 维度
 
@@ -20,20 +43,20 @@
 
 | Setting | 要回答的问题 | 应写到什么程度 | 示例（不是默认值） | 本项目取值/位置 |
 |---|---|---|---|---|
-| Problem | 究竟预测或决策什么？ | 输入、输出、预测时点、类别/单位、可观测真值、用途 | 故障分类 / RUL / 异常检测 | unknown |
+| Problem | 究竟预测或决策什么？ | 输入、输出、预测时点、类别/单位、可观测真值、用途 | 故障分类 / RUL / 异常检测 | 多模态闭集故障分类；RQ1–RQ3，正式 Claim 未登记 |
 | Object | 独立物理对象是什么？ | 设备身份、故障来源、真实/仿真、生命周期边界 | 轴承 / 齿轮箱 / 电池 / 机器人 | unknown |
-| Observation | 模型允许看到什么？ | 通道、单位、采样率、长度、缺失模式、可见元数据 | 振动 / 电流 / 多变量时序 | unknown |
+| Observation | 模型允许看到什么？ | 通道、单位、采样率、长度、缺失模式、可见元数据 | 振动 / 电流 / 多变量时序 | 按数据集分别定义：HUST VIB(X/Y/Z合并)+ACO；SCARA 电气+三轴振动；轮轨按对应采集文件定义。目标标签不进入在线决策 |
 | Domain | 什么变化构成域？ | 域变量及组合、哪些训练见过、哪些严格未见 | 转速 × 载荷、设备、站点、时间 | unknown |
-| Task regime | 训练、适应和测试如何交互？ | 标签与输入权限、更新时机、状态是否重置 | supervised / DG / UDA / TTA / continual | unknown |
+| Task regime | 训练、适应和测试如何交互？ | 标签与输入权限、更新时机、状态是否重置 | supervised / DG / UDA / TTA / continual | Source-only training；unlabeled online TTA；mixed-class 主场景、record-wise 参照；先预测后更新（按各协议） |
 | Independent unit | 什么才是独立统计单位？ | 对象/采集/完整运行/会话层级；聚类结构 | machine、run、physical acquisition | unknown |
 | Split | 哪些单位互斥？ | 划分顺序、group ID、时间边界、验证来源、最终测试身份 | train/validation/test 按设备或运行隔离 | unknown |
-| Target access | 每阶段允许访问目标域什么？ | 输入、标签、元数据、批量/逐点可见性、更新/选择权限 | no access / unlabeled / few labeled | unknown |
+| Target access | 每阶段允许访问目标域什么？ | 输入、标签、元数据、批量/逐点可见性、更新/选择权限 | no access / unlabeled / few labeled | 在线仅允许协议规定的无标签目标输入及合法元数据；目标真值仅用于授权离线评价 |
 | Preprocessing | 哪些统计量在哪里拟合？ | 单位、重采样/抗混叠、切窗、归一化、缺失值、拟合范围 | training-only normalization | unknown |
-| Method | 实际改变哪个机制？ | 指向 03 的最小干预；保持其他差异受控 | representation / constraint / decision | unknown |
+| Method | 实际改变哪个机制？ | 指向 03 的最小干预；保持其他差异受控 | representation / constraint / decision | Frozen、BN-stat-only、Tent-BN1d 为已有参照/基线；新类别条件机制仍为候选，见 03 |
 | Baselines | 最强有效参照是什么？ | 简单参照、最近邻方法、可访问数据、调参机会和数值专家 | matched classical + closest prior | unknown |
 | Loss | 优化目标是什么？ | 公式、各项权重、计算数据、监督来源与梯度方向 | classification / regression / auxiliary | unknown |
-| Metrics | 评价什么性质？ | 定义、单位、聚合权重、阈值、主次指标和越大/小越好 | Macro-F1 / MAE / AUROC / latency | unknown |
-| Tuning | 如何选择参数与 checkpoint？ | 开发数据、选择指标、候选空间、早停、校准与选择区别 | 源域验证 / 独立校准 | unknown |
+| Metrics | 评价什么性质？ | 定义、单位、聚合权重、阈值、主次指标和越大/小越好 | Macro-F1 / MAE / AUROC / latency | 沿用各实验已定义的 Recall/Macro Recall、类别级 Recall、FN、FC、FMR/FAR 及配对统计；具体分母/聚合以对应评价器和实验合同为准 |
+| Tuning | 如何选择参数与 checkpoint？ | 开发数据、选择指标、候选空间、早停、校准与选择区别 | 源域验证 / 独立校准 | 按数据集源域开发协议；禁止使用目标标签调参、校准、选模或停止决策 |
 | Budget | 可以消耗多少资源？ | 单次与累计 CPU/GPU/API/磁盘预算、重复、已用量、停止条件 | GPU-hours、seeds、search trials | unknown |
 | Claim test | 什么结果改变主张？ | 待估效应、竞争解释、支持/反证/不可判定模式及边界 | effect size + mechanism/boundary | unknown |
 
