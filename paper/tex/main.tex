@@ -1,0 +1,452 @@
+% Paper2-TTA. Internal review draft. Compile twice with pdflatex and IEEEtran 1.8b.
+% Companion figure: R1-D5-EN.pdf. No private data, credentials or machine paths required.
+% Evidence index: outline v1.3.10, Secs. 5-6 (dev 1327bd42), matched to the Drive blueprint.
+% Historical single-order comparison: rounds 1-3, round 3 table 3.
+% R1 trajectories: 10E-1A table 3. Decisions: 10G-1/2 tables 1, 3, 6-16.
+% Oracle analysis: 10G-M tables in Sec. 1.2. Numbers transcribed from reports, not a new run.
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\definecolor{sea}{RGB}{0,104,100}
+\definecolor{rust}{RGB}{165,67,18}
+\definecolor{deep}{RGB}{29,72,120}
+\newcommand{\pending}[1]{\textcolor{rust}{\textit{[Pending: #1]}}}
+\newcommand{\pp}{\ensuremath{\mathrm{pp}}}
+\newcommand{\argm}{\operatorname*{arg\,max}}
+\newcommand{\our}{HMC-TTA}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\tabstyle}{\centering\footnotesize\renewcommand{\arraystretch}{1.12}}
+\newcommand{\chartrow}[4]{\put(0,#1){\makebox(65,10)[l]{#2}}\put(140,#1){\makebox(0,10)[l]{\textcolor{sea}{\rule{#3pt}{6pt}}}}\put(207,#1){\makebox(40,10)[r]{#4}}}
+\newcommand{\negrow}[4]{\put(0,#1){\makebox(65,10)[l]{#2}}\put(140,#1){\makebox(0,10)[r]{\textcolor{rust}{\rule{#3pt}{6pt}}}}\put(207,#1){\makebox(40,10)[r]{#4}}}
+\begin{document}
+\title{When Should a Sensor Override Fusion?\\Hierarchical Multimodal Competition for Online Fault Diagnosis Under Operating-Condition Shifts}
+\author{Author names and affiliations pending}
+\markboth{IEEE Transactions Manuscript Draft  /  December 2026  /  For Discussion}{Multimodal Competition for Online Fault Diagnosis}
+\maketitle
+\begin{abstract}
+A vibration sensor can resolve a fault that a multimodal classifier misses. The same intervention can also displace a correct diagnosis after a change in load. We study when to accept an alternative diagnosis during single-pass, unlabeled test-time adaptation. A fusion network adapts its normalization parameters by information maximization. Auxiliary heads propose alternatives using either vibration or a weighted combination of modalities. A second decision rule uses past disagreement frequency and current evidence to decide whether to accept each proposal. Across two dual-modal systems and a three-modal motor dataset evaluated under two stream orders, the mean of four all-class macro recalls reaches 83.60\% for the online competition baseline, compared with 79.41\% for entropy minimization. Applying the hierarchical rule to stored pre-update predictions raises this mean to 83.92\%. The rule prevents 2,767 harmful changes while giving up 477 corrections. Most of the net gain comes from the robot dataset. A control using the fusion margin and stream history falls only 0.009 percentage points short. These results support selective intervention and leave the independent value of sample-level modality reliability open.
+\end{abstract}
+\begin{IEEEkeywords}
+Fault diagnosis, multimodal fusion, operating-condition shift, online test-time adaptation, sensor fusion.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{n} industrial motor can exhibit different vibration and acoustic signatures when its operating frequency changes, even if the underlying fault persists. A fusion classifier trained at one frequency can therefore have access to a useful sensor yet still assign the highest score to the wrong class. The diagnostic question is whether the evidence from that sensor warrants changing the decision before the next batch arrives.
+
+Consider the six states of HUSTmotor \cite{hust}. In a frozen cross-condition comparison, the vibration model outperforms the acoustic model by 35.67 percentage points (pp) for voltage unbalance. For shaft misalignment, the acoustic model leads by 19.15 pp. Fig.~\ref{fig:mot} shows the sign change across classes. An operator does not know the fault class at inference, so a rule that selects the best sensor for each true class cannot be deployed.
+
+\begin{figure}[!t]
+\centering\footnotesize\sffamily
+\setlength{\unitlength}{1pt}
+\begin{picture}(249,105)
+\put(0,93){\makebox(70,9)[l]{\textbf{Motor state}}}
+\put(74,93){\makebox(61,9)[r]{\color{rust}Audio leads}}
+\put(145,93){\makebox(70,9)[l]{\color{sea}Vibration leads}}
+\put(205,93){\makebox(42,9)[r]{\textbf{Gap (pp)}}}
+\put(140,3){\color{black!60}\line(0,1){87}}
+\chartrow{77}{Bearing fault}{31.17}{$+17.32$}
+\chartrow{63}{Bowed rotor}{15.03}{$+8.35$}
+\negrow{49}{Broken bars}{0.28}{$-0.15$}
+\negrow{35}{Healthy}{11.97}{$-6.65$}
+\negrow{21}{Misalignment}{34.47}{$-19.15$}
+\chartrow{7}{Voltage unbalance}{64.21}{$+35.67$}
+\end{picture}
+\caption{Class recall of the frozen vibration model minus that of the frozen acoustic model on HUSTmotor, averaged over 12 transfers. These separately trained models establish the motivation. The online rule uses heads attached to the fusion network.}\label{fig:mot}
+\end{figure}
+
+Test-time entropy minimization (Tent) \cite{tent} offers a practical starting point. In our reference mixed stream, it improves all-class macro recall on all 12 SCARA transfers. Yet on 3-to-0 kg transfer, recall for screw-nut jamming drops by 50.24 pp. A fault detector can still flag an anomaly while giving maintenance staff the wrong fault type. Aggregate recall alone cannot describe this outcome.
+
+Our study asks three questions. \emph{RQ1:} How does the relative diagnostic performance of each modality vary by condition and class? \emph{RQ2:} Can an online rule improve overall recall while limiting changes to previously correct predictions? \emph{RQ3:} When a fault prediction deteriorates, does the system miss the fault or assign it to another fault class?
+
+We make three contributions to this analysis.
+\begin{itemize}
+\item We measure the value of individual changes to a fused diagnosis on matched windows, separating recovered faults, displaced correct predictions, and changes between wrong classes.
+\item We formulate a hierarchical decision rule (\our) that combines the recent rate of competing predictions with the evidence for a particular alternative. Its effect can be measured on a fixed adaptation trajectory.
+\item We compare two- and three-modality streams, isolate the contribution of history with matched controls, and quantify how many errors survive because neither available decision is correct.
+\end{itemize}
+
+\section{Related Work}
+\subsection{Adaptation without target labels}
+Tent \cite{tent} uses prediction entropy to adapt normalization parameters. ETA, the sample-selection component of EATA \cite{eata}, filters uncertain and redundant samples. SAR \cite{sar} combines reliability filtering with sharpness-aware optimization, and COME \cite{come} moderates entropy minimization. These methods change how the learner updates its parameters. T3A \cite{t3a} instead adjusts classifier supports, while LAME \cite{lame} refines predictions through relationships among samples. We include both families because a change in the prediction rule can affect the current batch even when a parameter update affects only the next one.
+
+\subsection{Multimodal reliability under shift}
+READ \cite{read} investigates reliability bias in multimodal adaptation. Test-time selective adaptation (TSA) \cite{tsa} studies the case where one modality shifts and learns how to route adaptation. DASP \cite{dasp} separates stability and plasticity in multimodal adaptation. We borrow its prediction-level objective as one component and examine a different decision: given a concrete alternative to the fused class, should that alternative be accepted for this window? Our setting keeps all sensor streams available.
+
+Information maximization in source-free adaptation \cite{shot} and learned combinations of source predictions \cite{decision} motivate two distinct optimization variables here. One controls the representation through normalization. The other controls the auxiliary distribution. Their separation makes it possible to inspect the consequences of changing a diagnosis without treating the new class as a training label.
+
+\section{Problem Formulation}
+A labeled source condition supplies a training set, a development set for checkpoint selection, and a held-out set for source evaluation. At test time the learner receives a sequence of unlabeled batches $\mathcal B_t$ from a different operating condition. A window $x_i=(x_i^1,\ldots,x_i^M)$ has $M$ synchronized input streams as indexed by the data loader. The physical alignment of SCARA channels remains an acquisition question. The class set of size $K$ is fixed within a dataset.
+
+Each task starts from one source checkpoint with its training-set normalization and source-trained auxiliary heads. The learner can use current inputs, frozen source assets and state accumulated from earlier batches. The true labels, future inputs, condition identifiers and source examples are unavailable to the decision rule. The evaluator associates labels with recorded predictions after inference. For a batch with state $\Theta_t$,
+\begin{equation}
+ \hat{\boldsymbol y}_t=f(\mathcal B_t;\Theta_t),\qquad
+ \Theta_{t+1}=U(\mathcal B_t,\Theta_t).
+ \label{eq:order}
+\end{equation}
+We record $\hat{\boldsymbol y}_t$ before applying $U$. Batch normalization (BN) uses the current batch in the forward pass. Thus the model has batch context even on its first prediction. Online access is causal at the batch level.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.965\textwidth]{R1-D5-EN.pdf}
+\caption{Online backbone and proposal mechanism (R1+D5). The CNN produces both fused and auxiliary distributions. The selected evidence competes against the fused class. The two examples illustrate the decision rule, with schematic signals and scores. For the hierarchical extension in Fig.~\ref{fig:gate}, the D5 output becomes a proposal and the acceptance test runs before the prediction is saved.}\label{fig:net}
+\end{figure*}
+
+\section{Hierarchical Multimodal Competition}
+\subsection{Predicting from the same forward pass}
+Let $h_i^m$ denote encoder $m$'s representation. A frozen classifier on each branch produces $p_i^m$ and a frozen classifier on concatenated features produces $p_i^F$. All are softmax probability vectors. The auxiliary heads are fitted on labeled source data with the fusion backbone fixed. The fused class is $a_i=\argm_c p_i^F(c)$. At inference the branch and fusion predictions share features, so agreement between the heads is correlated evidence.
+
+\subsection{Choosing a challenger}
+Let $H(p)=-\sum_c p(c)\log p(c)$, and let $\bar h_m$ be the mean of $H(p_i^m)/\log K$ over the current batch. With vibration denoted by $V$, the batch rule (D5) uses
+\begin{equation}
+ q_i=\begin{cases}
+ p_i^V,&\bar h_V<\bar h_F,\\
+ \sum_m w_{m,t}p_i^m,&\text{otherwise}.
+ \end{cases}\label{eq:route}
+\end{equation}
+This is an asymmetric rule with a vibration reference. The alternative $k_i=\argm_{c\ne a_i}q_i(c)$ must overcome the relative advantage of the fused class. Define
+\begin{align}
+ E_i&=q_i(k_i)-q_i(a_i),\\
+ D_i&=\frac{p_i^F(a_i)-p_i^F(k_i)}
+ {p_i^F(a_i)+p_i^F(k_i)+\epsilon}.
+\end{align}
+The D5 proposal $b_i$ is $k_i$ if $E_i>D_i$ and $a_i$ otherwise. With $E_i=0.30$, fused probabilities of 0.70 and 0.10 give $D_i\simeq0.75$ and preserve the fused decision. Probabilities of 0.44 and 0.36 give $D_i\simeq0.10$ and admit the challenger. This numerical illustration uses no label.
+
+\subsection{Using prior disagreements to regulate intervention}
+A proposal can be harmful even when it passes the first margin test. Define a disagreement as $b_i\ne a_i$ and let $d_t$ be the fraction of such proposals in batch $t$. We use the unfiltered proposals so that rejection by the hierarchical rule does not reduce the next estimate of demand. The first batch follows D5. After observing that batch, set $r_1=d_1$. Thereafter,
+\begin{equation}
+ r_t=\beta r_{t-1}+(1-\beta)d_t,\qquad
+ u_t=\min(1,r_{t-1}/\tau),\quad t>1.
+\end{equation}
+Only $r_{t-1}$ informs the current decision. We use $\beta=0.90$ and $\tau=0.10$. A high value of $u_t$ indicates frequent previous challenges. Its relationship to actual corrective value is an empirical question.
+
+Let $s_i$ denote the current sample's support for the proposed change, computed with historical, modality-specific reliability weights shared across classes (G13). The fusion cost $c_i$ and acceptance score $J_i$ are
+\begin{align}
+ c_i&=p_i^F(a_i)-p_i^F(b_i),\\
+ J_i&=u_t+(1-u_t)s_i,\\
+ \hat y_i&=\begin{cases}
+ b_i,& J_i\ge c_i,\\
+ a_i,& J_i<c_i .
+ \end{cases}\label{eq:accept}
+\end{align}
+The second test uses an absolute probability gap. When $u_t=1$, all proposals pass. Under infrequent competition the decision depends more on $s_i$. The stream statistic advances after each batch, including prediction-only batches. \pending{Verify the exact support normalization, smoothing and tie handling against the implementation before release of a reproducible specification.}
+
+\begin{figure}[!t]
+\centering\sffamily\footnotesize
+\setlength{\unitlength}{1pt}
+\begin{picture}(246,107)
+\put(0,79){\color{deep}\framebox(111,25){\shortstack{Previous batches\\Disagreement rate}}}
+\put(132,79){\color{sea}\framebox(112,25){\shortstack{Current window\\Support for D5 class}}}
+\put(55,79){\line(0,-1){9}}\put(188,79){\line(0,-1){9}}\put(55,70){\line(1,0){133}}
+\put(122,70){\vector(0,-1){10}}
+\put(26,37){\framebox(192,23){Does support clear the fusion gap?}}
+\put(71,37){\vector(0,-1){13}}\put(175,37){\vector(0,-1){13}}
+\put(0,2){\color{deep}\framebox(116,21){No: keep fusion}}
+\put(129,2){\color{sea}\framebox(115,21){Yes: accept D5}}
+\end{picture}
+\caption{Hierarchical acceptance on a fixed online trajectory. The first batch retains the D5 decision. The history term in later batches is computed before incorporating the current disagreement rate.}\label{fig:gate}
+\end{figure}
+
+\subsection{Online updates and decision replay}
+The fusion objective, denoted R1, follows the information-maximization component of DASP \cite{dasp}. For a batch of size $B$,
+\begin{equation}
+ \mathcal L_{\rm R1}=\frac{0.5}{B}\sum_i H(p_i^F)
+ -H\left(\frac{1}{B}\sum_i p_i^F\right).\label{eq:loss}
+\end{equation}
+The first term rewards decisive predictions, while the second favors a diverse batch marginal. These incentives may conflict on a locally homogeneous stream. The optimizer updates the active BN scale and shift parameters in all encoders. The convolutional weights and classifiers remain fixed.
+
+The auxiliary weights $w_t$ start uniform. A separate Adam optimizer learns the combination from detached branch predictions using information maximization. It maintains these weights on eligible batches even when vibration supplies the proposal. The accepted class never becomes a pseudo-label for (\ref{eq:loss}). Hence the hierarchical rule can be applied sequentially to saved pre-update outputs without changing the R1 trajectory. This calculation tests a decision intervention. A gradient update conditioned on the new decision requires a separate online experiment.
+
+\begin{table}[!t]
+\caption{Processing one target stream in chronological order}\label{tab:alg}
+\tabstyle
+\begin{tabular}{@{}rp{.881\columnwidth}@{}}
+\toprule
+1 & Restore the source model. Initialize the auxiliary weights, optimizers and empty history.\\
+2 & For each incoming batch, compute fused and branch probabilities with current batch statistics.\\
+3 & Select the evidence in (\ref{eq:route}) and produce one D5 proposal per window.\\
+4 & Keep D5 on the first batch. Subsequently use (\ref{eq:accept}) with the previous history. Save the decisions.\\
+5 & Advance the disagreement and support statistics. On eligible batches, update BN and the separate weight learner once.\\
+6 & Discard task state at the end of the stream. Score stored predictions with labels offline.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Setup}
+\subsection{Data and source splits}
+Table~\ref{tab:data} summarizes the three systems. Each source condition supplies labeled training windows, a development set for model selection and a holdout for source evaluation. We standardize each time-domain channel using the mean and population standard deviation fitted to the training windows of that fold. Input normalization stays fixed at test time.
+
+\begin{table}[!t]
+\caption{Window counts per source class and target stream}\label{tab:data}
+\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Property & HUSTmotor & SCARA & MCC5\\\midrule
+Modalities & V, A & V, E & V, C, T\\
+Classes / settings & 6 / 4 & 4 / 4 & 15 / 3\\
+Samples per window & 2,048 & 1,024 & 2,048\\
+Train / dev / held out & 48 / 16 / 16 & 30 / 10 / 10 & 48 / 16 / 16\\
+Folds / transfers & 5 / 12 & 5 / 12 & 1 / 4\\
+Target windows / class & 80 & 50 & 32\\
+Batches $\times$ size & $30\times16$ & $20\times10$ & $30\times16$\\
+Update opportunities & 24 & 16 & 24\\
+Distinct window IDs & 1,920 & 800 & 1,440\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright V: vibration. A: audio. E: electrical signals. C: phase currents. T: torque. MCC5 uses one fixed temporal split.
+\end{table}
+
+\subhead{HUSTmotor} Three acceleration axes form one modality and a microphone provides the other \cite{hust}. The four settings are 5, 10, 20 and 30 Hz. They specify excitation frequency, not measured shaft speed. We use all 12 ordered transfers. The six classes are bearing fault (BF), bowed rotor (BOW), broken rotor bars (BROKEN), healthy operation (H), misalignment (MISAL) and voltage unbalance (UNBAL). There are 24 class--condition recordings.
+
+\subhead{SCARA} In the first acquisition batch at the 4000r setting, four loads (0, 3, 6 and 9 kg) produce 12 ordered transfers. Six electrical channels complement three vibration axes. The classes comprise spline-nut jamming, screw-nut jamming, normal operation and missing balls. Cyclic padding repeats vibration samples across some windows. Disjoint indices therefore do not establish physical independence. \pending{Acquisition identifiers and verification of electrical--vibration timing.}
+
+\subhead{MCC5-THU Motor} The selected subset of \cite{mcc} contains 45 recordings with three vibration axes, three phase currents and one torque channel at 12.8 kHz. Conditions A, B and C correspond to 2000 r/min with the 20-Nm cycle, 2000 r/min with the 40-Nm cycle and 3000 r/min with the 20-Nm cycle. We test both directions of A--B and A--C. A fixed 60/20/20 temporal partition excludes windows crossing boundaries. Random (R) and time-aligned (A) orders reuse the same target windows.
+
+\subsection{Training and target access}
+HUSTmotor and SCARA rotate five blocks per class through three training blocks, one development block and one holdout block. Each branch maps its input to 512 features. Concatenation yields 1,024 or 1,536 features. Dual-branch hidden widths are 89 on HUSTmotor and 128 on SCARA. We use cross-entropy and SGD with learning rate 0.001, momentum 0.9 and weight decay $10^{-4}$. The dual-modal runs use batches of 16, a maximum of 100 epochs and patience 20. MCC5 runs use at most 20 epochs. Source development macro recall selects the earliest best checkpoint. The MCC5 linear auxiliary heads use Adam at 0.001 on fixed source features with batches of 32 and patience 20.
+
+For the mixed stream, the scheduler interleaves anonymized records within a fixed target condition. HUSTmotor and SCARA retain order within each record. For example, every model trained at 5 Hz sees the same 480 windows at 10 Hz in the same order for a given stream seed. At each new task we restore the checkpoint and reset both optimizers. Every fifth batch is prediction-only. This matches the number of update opportunities in the record-wise comparison, which resets after each five-batch record.
+
+R1 uses Adam at 0.001 on 6,656, 8,704 and 9,984 BN affine scalars for HUSTmotor, SCARA and MCC5, respectively. Dropout is off. The auxiliary optimizer has learning rate 0.05. Tent uses the same BN scope and timing. Frozen uses source BN statistics, so its difference from Tent includes the switch to current-batch statistics and the effects of earlier updates.
+
+\subsection{Comparators and scope}
+An earlier screen compares eight methods on one fixed order. COME and ETA use the project's BN1d update budget. ETA uses entropy below $0.4\log K$ and a cosine threshold of 0.05 without the Fisher penalty. T3A and SAR use pre-update scoring. TSA operates on concatenated CNN features with source BN statistics and learned residual matrices. Its parameter count and feature interface differ from Tent's. LAME operates at the prediction level. These are protocol-specific implementations.
+
+The main comparison uses training seeds 0--4 and stream seeds 20261128, 20261224 and 20261225. It separates fusion alone (R1), vibration-only challenges (R1+B6), batch routing (R1+D5), and hierarchical acceptance (G13). The decision screen considers 21 variants. G12, G13 and G15 were designated primary candidates in the experiment plan. The best exploratory variant is reported separately.
+
+\subsection{Metrics, repetitions and attribution}
+Macro recall averages class recalls over all classes or faults alone. We average folds within direction and training seed, weight directions equally, and aggregate stream orders within seed. We report sample standard deviations over five training seeds. The four-scope mean weights HUSTmotor, SCARA, MCC5-R and MCC5-A equally. Our three-dataset mean averages the MCC5 orders first.
+
+A miss is a fault classified as normal. Type confusion is a fault assigned to a different fault class. Both rates use true fault windows as the denominator. False alarms use normal windows. When a proposal changes the fused class, offline labels distinguish a correction ($U$), a harmful change ($H$), and a switch between wrong classes ($W$). The change in the number correct is $U-H$. Pooled counts weight large streams more heavily than the four-scope mean.
+
+\section{Results}
+\subsection{Sensor rankings and baseline behavior}
+For RQ1, 11 of 72 HUSTmotor class--transfer cells exhibit a reversal of the vibration--audio recall ordering between source and target after seed averaging. On SCARA, the independent vibration, electrical and fusion models achieve 64.04\%, 42.36\% and 52.77\% target macro recall. For healthy windows, electrical recall is 69.75\% compared with vibration recall of 30.34\%. The model that leads overall can trail on an individual class. Model capacities and training histories constrain any interpretation in terms of sensor physics.
+
+\begin{table}[!t]
+\caption{Single-order screen. All-class macro recall (\%). Rail columns use separate source speeds (r/min).}\label{tab:baseline}
+\tabstyle\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & HUST & SCARA & 400 & 600 & 800\\\midrule
+Frozen & 27.22 & 52.77 & 91.06 & 98.30 & 81.17\\
+Tent & 67.91 & 84.61 & 99.92 & 99.63 & 99.47\\
+COME & 68.00 & 84.60 & 99.95 & 99.63 & 99.35\\
+ETA & 67.68 & 84.39 & 99.49 & 99.14 & 98.70\\
+T3A & 30.47 & 54.40 & 55.76 & 93.06 & 68.47\\
+LAME & 23.58 & 39.56 & 82.02 & 93.73 & 67.19\\
+SAR & 67.54 & 84.34 & 99.48 & 99.20 & 98.72\\
+TSA & 27.86 & 56.82 & 99.29 & 99.30 & 73.39\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright HUST and SCARA use stream seed 20261128. The wheel--rail arm uses its own 660-batch protocol. Values are rounded.
+\end{table}
+
+\begin{table*}[!t]
+\caption{All-class macro recall (\%) over three stream seeds and five training seeds. The first block contains online references. The second block reports decisions reconstructed sequentially on stored R1 outputs. Standard deviations summarize training seeds.}\label{tab:main}
+\tabstyle
+\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Method & Decision mechanism & HUST & SCARA & MCC5-R & MCC5-A & Four scopes & Three datasets\\\midrule
+Frozen & Source statistics & 27.217 & 52.772 & 59.302 & 59.302 & $49.648\pm1.606$ & 46.430\\
+Tent & Entropy minimization & 67.773 & 84.730 & 80.365 & 84.771 & $79.410\pm0.757$ & 78.357\\
+R1 & Fusion only & 68.797 & 84.375 & 81.229 & 86.125 & $80.131\pm0.819$ & 78.950\\
+R1+B6 & Vibration challenges & 74.728 & 92.228 & 80.688 & 85.309 & $83.238\pm0.568$ & 83.318\\
+R1+D5 & Batch routing & 74.045 & 92.212 & 81.830 & 86.330 & $83.604\pm0.347$ & 83.446\\\midrule
+G5 & Stream switch & 74.148 & 93.472 & 81.465 & 86.222 & 83.8269 & 83.8213\\
+G8 & Sample support alone & 70.130 & 85.414 & 81.906 & 86.451 & 81.0808 & 80.0481\\
+G12 & History and confidence & 74.091 & 93.341 & 81.865 & 86.354 & $83.913\pm0.412$ & 83.847\\
+G15 & Conservative veto & 74.060 & 93.270 & 81.858 & 86.351 & $83.885\pm0.397$ & 83.811\\
+G17 & History and fusion gap & 74.107 & 93.326 & 81.819 & 86.382 & 83.9084 & 83.8443\\
+\textbf{G13} & \textbf{Hierarchical acceptance} & 74.095 & 93.356 & 81.858 & 86.361 & $\mathbf{83.917\pm0.415}$ & 83.853\\
+G6 & Exploratory stream switch & 74.008 & 93.598 & 81.965 & 86.465 & 84.0091 & 83.9403\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{tab:baseline} shows why Tent is a demanding reference. COME gains 0.090 pp on HUSTmotor and loses 0.010 pp on SCARA. ETA updates on only 505 of 7,200 opportunities on HUSTmotor and 408 of 4,800 on SCARA. On HUSTmotor the entropy screen admits 64,561 windows, but the redundancy screen retains only 2,845. Realized update counts complicate loss-level attribution.
+
+The wheel--rail rig uses 22 variable-speed records at 1.6 kN, giving 10,560 windows in 660 batches of 16. Only the final batch skips updating. A joint 400/600/800 r/min source model already obtains 100.00\% frozen macro recall versus 99.93\% for Tent. The ceiling and reuse of the target recordings across sources limit this arm's discrimination. We exclude it from the main mean.
+
+
+
+\subsection{Overall diagnostic performance}
+The comparison comprises 900 HUSTmotor tasks, 900 SCARA tasks and 60 tasks for each MCC5 order. In Table~\ref{tab:main}, replacing Tent's loss with R1 yields a four-scope gain of 0.722 pp. R1 alone loses 0.355 pp on SCARA. Adding D5 to R1 improves the mean by 3.473 pp. Vibration-only competition yields the highest HUSTmotor recall, but on MCC5 it falls below R1 by 0.542 pp under random ordering and 0.816 pp under time alignment.
+
+G13 improves on R1+D5 by $0.3131\pm0.0750$ pp across training seeds. The five paired gains after averaging stream orders are 0.246, 0.285, 0.321, 0.275 and 0.439 pp. All 15 training-seed and stream-seed combinations improve in the aggregate. Of 32 direction--order cells, 20 improve, three tie and nine decline. Across 1,920 tasks, 628 improve, 1,170 tie and 122 decline. The exploratory switch G6 has the higher mean of 84.0091\%, with a worst direction change of $-1.0028$ pp versus $-0.1778$ pp for G13.
+
+\begin{table}[!t]
+\caption{Changes made by D5 relative to R1 fusion before hierarchical acceptance. $U$ denotes corrections, $H$ harmful changes and $W$ switches between wrong classes.}\label{tab:net}
+\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Scope & Changed (\%) & $U$ & $H$ & $W$\\\midrule
+HUSTmotor & 14.263 & 39,334 & 16,662 & 5,620\\
+SCARA & 15.921 & 21,239 & 7,132 & 287\\
+MCC5-R & 6.062 & 812 & 639 & 295\\
+MCC5-A & 3.806 & 542 & 483 & 71\\\midrule
+All & 13.906 & 61,927 & 24,916 & 6,273\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Where the corrections come from}
+Table~\ref{tab:net} partitions 93,116 disagreements among 669,600 paired model--window evaluations. Of the 61,927 beneficial D5 changes, G13 retains 61,450 (99.23\%). It prevents 2,767 of 24,916 harmful changes (11.11\%) and suppresses 71 changes between wrong classes. The net gain is $2,767-477=2,290$ correct decisions, 2,059 of them on SCARA.
+
+The load split explains much of this concentration. When a SCARA transfer involves 0 kg, D5 changes 27.61\% of decisions and gains 19.09 pp over raw R1. Between nonzero loads it changes 4.23\% and loses 3.41 pp. On these six nonzero-load transfers, G13 reduces the false alarm rate from 15.18\% to 7.01\%. In contrast, all six HUSTmotor transfers involving 5 Hz lose between 0.011 and 0.178 pp relative to D5. This variation qualifies the overall improvement in RQ2.
+
+\begin{table}[!t]
+\caption{Per-class recall over three stream seeds (\%). The change is G13 minus R1+D5 in percentage points.}\label{tab:class}
+\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+System & Class & R1+D5 & G13 & Change\\\midrule
+HUST & BF & 95.487 & 95.646 & $+0.159$\\
+ & BOW & 61.622 & 61.771 & $+0.149$\\
+ & BROKEN & 77.915 & 77.961 & $+0.046$\\
+ & Healthy & 83.010 & 83.032 & $+0.022$\\
+ & MISAL & 80.019 & 80.175 & $+0.156$\\
+ & UNBAL & 46.217 & 45.983 & $-0.234$\\\midrule
+SCARA & Spline jam & 97.460 & 97.473 & $+0.013$\\
+ & Screw jam & 88.040 & 88.140 & $+0.100$\\
+ & Healthy & 84.102 & 88.438 & $+4.336$\\
+ & Missing balls & 99.247 & 99.373 & $+0.126$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Class-specific effects and error consequences}
+Table~\ref{tab:class} shows that reduced false alarms account for most of the robot gain. On HUSTmotor, the weakest class, voltage unbalance, loses 0.234 pp even as the mean improves. A loss in fault recall can involve either a miss or a type confusion. For RQ3 we use the earlier paired single-order comparison to establish that these consequences can diverge.
+
+On HUSTmotor, Frozen and Tent respectively produce 615 and 2,008 misses among 120,000 fault evaluations. Type confusions decline from 83,126 to 40,345. On SCARA, misses decrease from 15,092 to 1,595 among 45,000 fault evaluations. Screw-nut jamming on 3-to-0 kg transfer accounts for 628 additional type confusions with zero net change in misses. These counts describe Frozen versus Tent. \pending{Add the complete paired miss and confusion breakdown for the hierarchical method under all three orders.}
+
+\subsection{Ablations and robustness}
+The G5 stream switch alone yields 83.8269\%, whereas G8 sample support alone yields 81.0808\%. The G17 control retains the history and fusion gap while removing the new modality support term. Its 83.9084\% leaves a 0.0090-pp increment for G13. Equal weighting of the extra evidence yields 83.9154\%. These small gaps provide weak evidence for a distinct benefit from learned sample-level reliability.
+
+On MCC5, supplying vibration and current to the additional support calculation yields 84.1111\% averaged over orders. Including torque gives 84.1094\%. Both tests retain all three inputs in the CNN and D5. They isolate the extra support term and cannot establish the value of removing a sensor from the backbone.
+
+\begin{table}[!t]
+\caption{Controlled stream changes on the reduced matrix (\%). Equal weights for HUSTmotor, SCARA and MCC5-R.}\label{tab:skew}
+\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Stream & R1+D5 & G13 & Change (pp)\\\midrule
+Balanced, full length & 83.242 & 83.467 & $+0.225$\\
+Balanced, shortened & 81.824 & 82.579 & $+0.755$\\
+Locally single-class & 16.831 & 16.828 & $-0.003$\\
+50\% normal & 77.247 & 77.772 & $+0.525$\\
+Long tail, three rotations & 78.240 & 78.989 & $+0.749$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:skew} reports a sensitivity study on a 104-task base matrix. Shortened streams have 144, 80 and 64 windows for HUSTmotor, SCARA and MCC5, respectively. Three cyclic assignments rotate the identities of frequent classes in the long tail. Window sets differ across shortened conditions. Improvements under skew coexist with a pronounced failure on locally single-class batches. In the earlier record-wise SCARA protocol, resetting at every record also yields only 24.12\% for Tent versus 52.77\% for Frozen. Order, batch composition and reset boundaries change together in that comparison.
+
+Under 50\% normal prevalence, G13 improves accuracy from 71.137\% to 72.220\% and lowers false alarms from 38.804\% to 36.613\%. Fault-only macro recall falls by 0.027 pp. Under the long tail, misses increase from 1.133\% to 1.302\% while false alarms fall from 26.147\% to 23.443\%. The improvement in mean recall therefore does not imply a reduction in missed faults.
+
+\section{Discussion and Limitations}
+\subsection{Which component matters?}
+The same D5 rule helps in a large shift and can overrule a nearly correct classifier on an easier transfer. History provides context for how often the two predictions differ. The six nonzero-load transfers show why conservative intervention can help. A low disagreement rate is still an indirect proxy. It can equally describe two models that share a systematic error.
+
+\subsection{How much room remains for a better gate?}
+On MCC5, G13 makes 9,153 errors across the two orders. In 8,048 of them (87.93\%), both R1 fusion and D5 are wrong. An offline oracle that selects either of these two decisions reaches 86.03\%, compared with 84.11\% for G13. Adding the three auxiliary top predictions to the oracle raises the attainable mean to 90.64\%. This ceiling uses true labels solely to measure candidate coverage. A practical extension would test whether a new candidate can be identified from current and past inputs before assigning it any weight.
+
+\subsection{Evidence boundaries}
+The 669,600 evaluations correspond to 4,160 distinct window identifiers. Reusing a recording across models, source conditions and stream orders measures algorithmic sensitivity. It does not increase the number of independent recording sessions. SCARA padding can inflate apparent source generalization. The selected MCC5 regimes and possible associations between torque polarity and class constrain physical interpretation. The synthetic interleaving of classes specifies a deployment scenario whose field prevalence is unknown.
+
+These development comparisons draw on existing experiment reports. Repeated inspection of target benchmarks informed method design. Independent acquisitions are needed to assess generalization. The G13 evaluation reuses the R1 parameter trajectory. \pending{Validate a live implementation against stored-output replay and report latency, memory and paired prediction discrepancies.}
+
+\section{Conclusion}
+Selective changes to fused diagnoses improved mean recall under mixed-class shifts. The online R1+D5 baseline reached 83.60\% across four scopes. A history-dependent rule reached 83.92\% in sequential replay while retaining 99.23\% of the original corrections. The main gain was fewer false alarms on the robot. Voltage unbalance and locally homogeneous streams remain difficult. Limited coverage of the two existing candidates on MCC5 motivates testing new candidate generators.
+
+\section*{Data Availability and Acknowledgment}
+HUSTmotor and MCC5 are described in \cite{hust,mcc}. \pending{Confirm robot and rail data access terms, derived prediction identifiers, funding, author roles and acknowledgments.}
+
+
+\appendix
+\section{Direction-Level and Matched Controls}
+Table~\ref{tab:dir} separates a change in ranking on one transfer from a consistent change across datasets. The largest gains are on SCARA transfers from 3 to 6 kg and 9 to 3 kg. In both cases the raw R1 classifier already exceeds 98\% recall and D5 sacrifices some of that performance. G13 recovers part of this loss. For the more difficult reverse transfer from 30 to 5 Hz, the raw R1 score is 33.394\% and D5 reaches 51.894\%. The hierarchical decision retains nearly all of this increase.
+
+\begin{table}[!t]
+\caption{Paired transfer results (\%). Directions use Hz for HUST and kg for SCARA. Changes use unrounded scores.}\label{tab:dir}
+\tabstyle\renewcommand{\arraystretch}{1.02}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Scope & Transfer & R1+D5 & G13 & $\Delta$ (pp)\\\midrule
+HUST & $5\to 10$ & 82.106 & 82.006 & $-0.100$\\
+ & $5\to 20$ & 75.994 & 75.817 & $-0.178$\\
+ & $5\to 30$ & 60.039 & 59.939 & $-0.100$\\
+ & $10\to 5$ & 75.531 & 75.436 & $-0.094$\\
+ & $10\to 20$ & 91.281 & 91.642 & $+0.361$\\
+ & $10\to 30$ & 66.611 & 66.644 & $+0.033$\\
+ & $20\to 5$ & 58.950 & 58.883 & $-0.067$\\
+ & $20\to 10$ & 90.042 & 90.306 & $+0.264$\\
+ & $20\to 30$ & 84.958 & 85.442 & $+0.483$\\
+ & $30\to 5$ & 51.894 & 51.883 & $-0.011$\\
+ & $30\to 10$ & 67.364 & 67.369 & $+0.006$\\
+ & $30\to 20$ & 83.772 & 83.769 & $-0.003$\\
+\midrule
+SCARA & $0\to 3$ & 93.687 & 93.727 & $+0.040$\\
+ & $0\to 6$ & 85.907 & 85.907 & $0$\\
+ & $0\to 9$ & 86.993 & 86.993 & $0$\\
+ & $3\to 0$ & 91.887 & 92.367 & $+0.480$\\
+ & $3\to 6$ & 95.280 & 97.987 & $+2.707$\\
+ & $3\to 9$ & 94.920 & 97.173 & $+2.253$\\
+ & $6\to 0$ & 87.813 & 87.813 & $0$\\
+ & $6\to 3$ & 97.947 & 99.600 & $+1.653$\\
+ & $6\to 9$ & 97.687 & 99.760 & $+2.073$\\
+ & $9\to 0$ & 86.060 & 86.087 & $+0.027$\\
+ & $9\to 3$ & 94.847 & 97.553 & $+2.707$\\
+ & $9\to 6$ & 93.520 & 95.307 & $+1.787$\\
+\midrule
+MCC5-R & $A\to B$ & 86.694 & 86.583 & $-0.111$\\
+ & $A\to C$ & 75.208 & 75.333 & $+0.125$\\
+ & $B\to A$ & 92.542 & 92.611 & $+0.069$\\
+ & $C\to A$ & 72.875 & 72.903 & $+0.028$\\
+\midrule
+MCC5-A & $A\to B$ & 93.514 & 93.569 & $+0.056$\\
+ & $A\to C$ & 80.333 & 80.431 & $+0.097$\\
+ & $B\to A$ & 93.403 & 93.347 & $-0.056$\\
+ & $C\to A$ & 78.069 & 78.097 & $+0.028$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subhead{Matched rejection budget} To assess whether the rule identifies specific harmful changes, two controls reject the same number of D5 proposals in each batch. The random control uses the expected number of recovered decisions under uniform selection. The confidence control rejects proposals where fusion is most confident. Their four-scope means are 83.9056\% and 83.9140\%, respectively. The 0.0034-pp gap between G13 and the confidence control is too small to support a strong claim about identifying individual errors. Shifting the pairing of auxiliary evidence within each batch gives 83.8809\%.
+
+\subhead{Sensitivity to history} Using the current disagreement rate in place of the preceding history gives 83.5922\%. Reversing the direction of the demand signal gives 80.9763\%. At fixed $\beta=0.90$, varying $\tau$ over 0.05, 0.10, 0.15 and 0.20 yields 83.7712\%, 83.9174\%, 84.0040\% and 83.9745\%. We retain the planned scale of 0.10 in the main table. At that scale the means for $\beta=0.80$ and 0.95 are 83.9337\% and 83.9076\%.
+
+\subhead{Interpreting a change in the mean} For paired methods, let $\Delta_{d}$ denote a recall difference for one evaluation scope. Reporting $(\Delta_{\rm HUST}+\Delta_{\rm SCARA}+\Delta_{\rm R}+\Delta_{\rm A})/4$ gives MCC5 half of the total weight. Averaging R and A first and then averaging over the three datasets changes the G13 gain over R1+D5 from 0.3131 to 0.4077 pp. These estimates answer different questions and share observations. 
+
+\subhead{Candidate coverage on MCC5} Table~\ref{tab:oracle} uses 28,800 paired evaluations per order. Where both proposals fail, a branch head supplies the correct class on 2,657 of 8,048 evaluations (33.01\%). This count measures availability. An unlabeled rule would also have to identify the useful candidate without disturbing correct predictions.
+
+\begin{table}[!ht]
+\caption{MCC5 candidate coverage. Only the two oracle rows use labels to select an output.}\label{tab:oracle}
+\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Decision or event & Random & Aligned\\\midrule
+G13 recall (\%) & 81.858 & 86.361\\
+Oracle over R1 and D5 (\%) & 84.049 & 88.007\\
+Oracle adding branch heads (\%) & 89.528 & 91.753\\\midrule
+G13 errors & 5,225 & 3,928\\
+Both R1 and D5 wrong & 4,594 & 3,454\\
+Of these, any branch correct & 1,578 & 1,079\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{thebibliography}{13}
+\bibitem{hust} C. Zhao, W. Shen, E. Zio, and H. Ma, ``Multimodal unified generalization and translation network for intelligent fault diagnosis under dynamic environments,'' \emph{Eng. Appl. Artif. Intell.}, vol. 162, Art. no. 112559, 2025.
+\bibitem{tent} D. Wang, E. Shelhamer, S. Liu, B. Olshausen, and T. Darrell, ``Tent: Fully test-time adaptation by entropy minimization,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{eata} S. Niu \emph{et al.}, ``Efficient test-time model adaptation without forgetting,'' in \emph{Proc. ICML}, 2022, pp. 16888--16905.
+\bibitem{sar} S. Niu \emph{et al.}, ``Towards stable test-time adaptation in dynamic wild world,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{come} Q. Zhang, Y. Bian, X. Kong, P. Zhao, and C. Zhang, ``COME: Test-time adaption by conservatively minimizing entropy,'' in \emph{Proc. ICLR}, 2025.
+\bibitem{t3a} Y. Iwasawa and Y. Matsuo, ``Test-time classifier adjustment module for model-agnostic domain generalization,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 34, 2021.
+\bibitem{lame} M. Boudiaf, R. Mueller, I. Ben Ayed, and L. Bertinetto, ``Parameter-free online test-time adaptation,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{read} M. Yang, Y. Li, C. Zhang, P. Hu, and X. Peng, ``Test-time adaptation against multi-modal reliability bias,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{tsa} M. Chen \emph{et al.}, ``Test-time selective adaptation for uni-modal distribution shift in multi-modal data,'' in \emph{Proc. ICML}, 2025.
+\bibitem{dasp} Y. He, Z. Guo, and T. Jin, ``Decoupling stability and plasticity for multi-modal test-time adaptation,'' in \emph{Proc. CVPR}, 2026.
+\bibitem{shot} J. Liang, D. Hu, and J. Feng, ``Do we really need to access the source data? Source hypothesis transfer for unsupervised domain adaptation,'' in \emph{Proc. ICML}, 2020, pp. 6028--6039.
+\bibitem{decision} S. M. Ahmed \emph{et al.}, ``Unsupervised multi-source domain adaptation without access to source data,'' in \emph{Proc. CVPR}, 2021.
+\bibitem{mcc} S. Chen, Z. Liu, C. Li, D. Zou, X. He, and D. Zhou, ``Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,'' \emph{Mendeley Data}, V1, 2026, doi: 10.17632/6s3dggj9mw.1.
+\end{thebibliography}
+\end{document}
