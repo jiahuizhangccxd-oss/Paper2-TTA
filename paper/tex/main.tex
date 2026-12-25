@@ -1,6 +1,6 @@
 % Paper2-TTA. Internal review draft. Compile twice with pdflatex and IEEEtran 1.8b.
-% Companion figure: R1-D5-EN.pdf. No private data, credentials or machine paths required.
-% Evidence index: outline v1.3.10, Secs. 5-6 (dev 1327bd42), matched to the Drive blueprint.
+% Companion figure: G13-EN.pdf. No private data, credentials or machine paths required.
+% Evidence index: outline v1.3.10, Secs. 5-6 (dev 5ff9a76b), matched to the Drive blueprint.
 % Historical single-order comparison: rounds 1-3, round 3 table 3.
 % R1 trajectories: 10E-1A table 3. Decisions: 10G-1/2 tables 1, 3, 6-16.
 % Oracle analysis: 10G-M tables in Sec. 1.2. Numbers transcribed from reports, not a new run.
@@ -14,7 +14,7 @@
 \newcommand{\argm}{\operatorname*{arg\,max}}
 \newcommand{\our}{HMC-TTA}
 \newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
-\newcommand{\tabstyle}{\centering\footnotesize\renewcommand{\arraystretch}{1.12}}
+\newcommand{\tabstyle}{\centering\footnotesize\renewcommand{\arraystretch}{1.06}}
 \newcommand{\chartrow}[4]{\put(0,#1){\makebox(65,10)[l]{#2}}\put(140,#1){\makebox(0,10)[l]{\textcolor{sea}{\rule{#3pt}{6pt}}}}\put(207,#1){\makebox(40,10)[r]{#4}}}
 \newcommand{\negrow}[4]{\put(0,#1){\makebox(65,10)[l]{#2}}\put(140,#1){\makebox(0,10)[r]{\textcolor{rust}{\rule{#3pt}{6pt}}}}\put(207,#1){\makebox(40,10)[r]{#4}}}
 \begin{document}
@@ -86,13 +86,13 @@ We record $\hat{\boldsymbol y}_t$ before applying $U$. Batch normalization (BN) 
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=.965\textwidth]{R1-D5-EN.pdf}
-\caption{Online backbone and proposal mechanism (R1+D5). The CNN produces both fused and auxiliary distributions. The selected evidence competes against the fused class. The two examples illustrate the decision rule, with schematic signals and scores. For the hierarchical extension in Fig.~\ref{fig:gate}, the D5 output becomes a proposal and the acceptance test runs before the prediction is saved.}\label{fig:net}
+\includegraphics[width=\textwidth]{G13-EN.pdf}
+\caption{HMC-TTA (G13). (a)--(c) D5 selects a branch distribution for the batch and proposes a class per window. (d) G13 retains D5 on the first batch and then tests each proposal against the absolute fusion gap. (e) Dashed arrows show the order of updates after prediction. Signals and bars are schematic.}\label{fig:net}
 \end{figure*}
 
 \section{Hierarchical Multimodal Competition}
 \subsection{Predicting from the same forward pass}
-Let $h_i^m$ denote encoder $m$'s representation. A frozen classifier on each branch produces $p_i^m$ and a frozen classifier on concatenated features produces $p_i^F$. All are softmax probability vectors. The auxiliary heads are fitted on labeled source data with the fusion backbone fixed. The fused class is $a_i=\argm_c p_i^F(c)$. At inference the branch and fusion predictions share features, so agreement between the heads is correlated evidence.
+Fig.~\ref{fig:net}(a) shows a single forward pass. Each encoder produces $h_i^m$. Frozen heads map individual and concatenated features to softmax distributions $p_i^m$ and $p_i^F$, respectively. We fit the auxiliary heads on labeled source data with the fusion network fixed. The fused class is $a_i=\argm_c p_i^F(c)$. Shared features correlate the heads' predictions.
 
 \subsection{Choosing a challenger}
 Let $H(p)=-\sum_c p(c)\log p(c)$, and let $\bar h_m$ be the mean of $H(p_i^m)/\log K$ over the current batch. With vibration denoted by $V$, the batch rule (D5) uses
@@ -111,14 +111,17 @@ This is an asymmetric rule with a vibration reference. The alternative $k_i=\arg
 The D5 proposal $b_i$ is $k_i$ if $E_i>D_i$ and $a_i$ otherwise. With $E_i=0.30$, fused probabilities of 0.70 and 0.10 give $D_i\simeq0.75$ and preserve the fused decision. Probabilities of 0.44 and 0.36 give $D_i\simeq0.10$ and admit the challenger. This numerical illustration uses no label.
 
 \subsection{Using prior disagreements to regulate intervention}
-A proposal can be harmful even when it passes the first margin test. Define a disagreement as $b_i\ne a_i$ and let $d_t$ be the fraction of such proposals in batch $t$. We use the unfiltered proposals so that rejection by the hierarchical rule does not reduce the next estimate of demand. The first batch follows D5. After observing that batch, set $r_1=d_1$. Thereafter,
+Let $d_t$ be the fraction of windows with $b_i\ne a_i$ before gating. Measuring disagreement before rejection prevents the gate from suppressing its own future input. Keep D5 on the first batch and set $r_1=d_1$. For subsequent batches,
 \begin{equation}
  r_t=\beta r_{t-1}+(1-\beta)d_t,\qquad
  u_t=\min(1,r_{t-1}/\tau),\quad t>1.
 \end{equation}
-Only $r_{t-1}$ informs the current decision. We use $\beta=0.90$ and $\tau=0.10$. A high value of $u_t$ indicates frequent previous challenges. Its relationship to actual corrective value is an empirical question.
-
-Let $s_i$ denote the current sample's support for the proposed change, computed with historical, modality-specific reliability weights shared across classes (G13). The fusion cost $c_i$ and acceptance score $J_i$ are
+We set $\beta=0.90$ and $\tau=0.10$. The history term $u_t$ measures past challenge frequency, not correctness. In Fig.~\ref{fig:net}(d), class-shared weights $g_{m,t}$ summarize earlier modality support, with $g_{m,t}\ge 0$ and $\sum_m g_{m,t}=1$. The current window contributes
+\begin{equation}
+ s_i=\operatorname{clip}_{[0,1]}\!\left(\sum_m g_{m,t}
+ [p_i^m(b_i)-p_i^m(a_i)]\right).
+\end{equation}
+Unlike the routing weights $w_{m,t}$ in (\ref{eq:route}), these weights affect acceptance. We compute
 \begin{align}
  c_i&=p_i^F(a_i)-p_i^F(b_i),\\
  J_i&=u_t+(1-u_t)s_i,\\
@@ -127,23 +130,7 @@ Let $s_i$ denote the current sample's support for the proposed change, computed 
  a_i,& J_i<c_i .
  \end{cases}\label{eq:accept}
 \end{align}
-The second test uses an absolute probability gap. When $u_t=1$, all proposals pass. Under infrequent competition the decision depends more on $s_i$. The stream statistic advances after each batch, including prediction-only batches. \pending{Verify the exact support normalization, smoothing and tie handling against the implementation before release of a reproducible specification.}
-
-\begin{figure}[!t]
-\centering\sffamily\footnotesize
-\setlength{\unitlength}{1pt}
-\begin{picture}(246,107)
-\put(0,79){\color{deep}\framebox(111,25){\shortstack{Previous batches\\Disagreement rate}}}
-\put(132,79){\color{sea}\framebox(112,25){\shortstack{Current window\\Support for D5 class}}}
-\put(55,79){\line(0,-1){9}}\put(188,79){\line(0,-1){9}}\put(55,70){\line(1,0){133}}
-\put(122,70){\vector(0,-1){10}}
-\put(26,37){\framebox(192,23){Does support clear the fusion gap?}}
-\put(71,37){\vector(0,-1){13}}\put(175,37){\vector(0,-1){13}}
-\put(0,2){\color{deep}\framebox(116,21){No: keep fusion}}
-\put(129,2){\color{sea}\framebox(115,21){Yes: accept D5}}
-\end{picture}
-\caption{Hierarchical acceptance on a fixed online trajectory. The first batch retains the D5 decision. The history term in later batches is computed before incorporating the current disagreement rate.}\label{fig:gate}
-\end{figure}
+The second test uses an absolute probability gap. When $u_t\ge c_i$, the proposal passes even if $s_i=0$. Otherwise, it needs support of at least $(c_i-u_t)/(1-u_t)$. The stream statistic advances after each batch, including prediction-only batches. \pending{Verify the exact support normalization, smoothing and tie handling against the implementation before release of a reproducible specification.}
 
 \subsection{Online updates and decision replay}
 The fusion objective, denoted R1, follows the information-maximization component of DASP \cite{dasp}. For a batch of size $B$,
@@ -153,7 +140,7 @@ The fusion objective, denoted R1, follows the information-maximization component
 \end{equation}
 The first term rewards decisive predictions, while the second favors a diverse batch marginal. These incentives may conflict on a locally homogeneous stream. The optimizer updates the active BN scale and shift parameters in all encoders. The convolutional weights and classifiers remain fixed.
 
-The auxiliary weights $w_t$ start uniform. A separate Adam optimizer learns the combination from detached branch predictions using information maximization. It maintains these weights on eligible batches even when vibration supplies the proposal. The accepted class never becomes a pseudo-label for (\ref{eq:loss}). Hence the hierarchical rule can be applied sequentially to saved pre-update outputs without changing the R1 trajectory. This calculation tests a decision intervention. A gradient update conditioned on the new decision requires a separate online experiment.
+A separate Adam optimizer initializes $w_t$ uniformly and learns the mixture by information maximization on detached probabilities. It runs on eligible batches even when vibration supplies the proposal. Neither optimizer uses the accepted class as a pseudo-label. Replaying the gate on saved pre-update outputs therefore isolates the decision effect on a fixed R1 trajectory. A decision-dependent loss would require a new online experiment.
 
 \begin{table}[!t]
 \caption{Processing one target stream in chronological order}\label{tab:alg}
@@ -361,8 +348,7 @@ Selective changes to fused diagnoses improved mean recall under mixed-class shif
 HUSTmotor and MCC5 are described in \cite{hust,mcc}. \pending{Confirm robot and rail data access terms, derived prediction identifiers, funding, author roles and acknowledgments.}
 
 
-\appendix
-\section{Direction-Level and Matched Controls}
+\appendix[Direction-Level and Matched Controls]
 Table~\ref{tab:dir} separates a change in ranking on one transfer from a consistent change across datasets. The largest gains are on SCARA transfers from 3 to 6 kg and 9 to 3 kg. In both cases the raw R1 classifier already exceeds 98\% recall and D5 sacrifices some of that performance. G13 recovers part of this loss. For the more difficult reverse transfer from 30 to 5 Hz, the raw R1 score is 33.394\% and D5 reaches 51.894\%. The hierarchical decision retains nearly all of this increase.
 
 \begin{table}[!t]
