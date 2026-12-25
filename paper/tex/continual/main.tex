@@ -1,0 +1,253 @@
+% Follow-up study proposal. Compile twice with pdflatex and IEEEtran 1.8b.
+% Internal provenance: Paper2-TTA dev 5ff9a76b, paper/draft/main.md, sections
+% 5.5 and 6, Tables 12A/B. Prior wheel-rail results are motivation only.
+% The motor design follows the E5 plan and implementation_spec in PR 3,
+% checked against the two P02-MMTTA Drive documents dated 2026-12-22.
+% The paired suffix and branch interventions below are proposed extensions.
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{navy}{RGB}{31,68,114}
+\definecolor{teal}{RGB}{0,105,98}
+\definecolor{rust}{RGB}{158,65,20}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\pending}[1]{\textcolor{rust}{\textit{[Open: #1]}}}
+\newcommand{\ts}{\centering\footnotesize\renewcommand{\arraystretch}{1.15}}
+\begin{document}
+\title{Multimodal Continual Test-Time Adaptation for Fault Diagnosis at Recurring Speeds}
+\author{Research proposal for discussion \quad$\cdot$\quad Author list pending}
+\markboth{IEEE Transactions format \quad / \quad Research proposal \quad / \quad December 2026}{Multimodal Adaptation Under Recurring Speed Changes}
+\maketitle
+\begin{abstract}
+A bearing may pass through the same speed on acceleration and deceleration. By the second visit, an online classifier has adapted to intervening conditions. A change in accuracy then reflects both the new observations and the state that the model has retained. We propose to study when this state helps fault diagnosis and whether its value differs between vibration and sound. Prior wheel--rail experiments motivate the question. With a source at 600~r/min, fault macro recall improved over the full stream for all five training seeds. Within a shared encoder-frequency interval, only one seed improved on the descending pass. The proposed study compares identical incoming batches under a carried state and a source-restored state. Branch-specific interventions test whether a common retention policy sacrifices useful information. The primary endpoint is fault macro recall on returning visits, with missed faults and false alarms reported separately. We specify a wheel--rail development study and a prospective motor experiment. The adaptation rule and final comparisons remain open.
+\end{abstract}
+\begin{IEEEkeywords}
+Continual test-time adaptation, fault diagnosis, multimodal sensing, recurrent operating conditions, variable speed.
+\end{IEEEkeywords}
+
+\section{Motivation}
+\IEEEPARstart{A}{n} electric drive accelerates, slows under a changed duty cycle, and accelerates again. A vibration sensor and a microphone observe the same machine. On the first pass through an operating range, adapting the classifier may improve diagnosis. On the return pass, its acoustic branch may still reflect noise encountered near the turning point. Its vibration branch may have retained a useful adjustment. These two possibilities lead to a practical question: should the classifier keep the same amount of history in both branches?
+
+Our preceding study asked when a competing sensor prediction should replace a fused diagnosis on the current window. That decision can change the reported class while leaving the next model update intact. Here the object of study is the state that generates the next prediction. Two classifiers can agree on every window before a reversal yet behave differently afterward if one retains its branch adjustments and the other clears them.
+
+\begin{table}[!t]
+\caption{Motivating evidence from an earlier wheel--rail study. Fault macro recall excludes the normal class. The final column counts training seeds with a positive paired difference.}
+\label{tab:prior}\ts
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Source (r/min) & Frozen (\%) & Tent (\%) & Gain (pp) & Positive\\\midrule
+400 & 88.074 & 99.906 & $+11.832$ & 5/5\\
+600 & 97.797 & 99.558 & $+1.761$ & 5/5\\
+800 & 81.633 & 99.502 & $+17.869$ & 5/5\\
+All three & 100.000 & 99.956 & $-0.044$ & 0/5\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!t]
+\centering\sffamily\footnotesize
+\setlength{\unitlength}{1pt}
+\begin{picture}(249,88)
+\put(0,77){\makebox(249,9)[l]{\textbf{Seeds with higher fault recall than Frozen}}}
+\put(0,55){\makebox(86,12)[l]{Full stream}}
+\put(0,35){\makebox(86,12)[l]{First ascent}}
+\put(0,15){\makebox(86,12)[l]{Next descent}}
+\multiput(88,55)(25,0){5}{\color{teal}\rule{22pt}{11pt}}
+\multiput(88,35)(25,0){5}{\color{black!14}\rule{22pt}{11pt}}
+\multiput(113,15)(25,0){4}{\color{black!14}\rule{22pt}{11pt}}
+\put(88,15){\color{teal}\rule{22pt}{11pt}}
+\put(219,55){\makebox(27,12){\textbf{5/5}}}
+\put(219,35){\makebox(27,12){\textbf{0/5}}}
+\put(219,15){\makebox(27,12){\textbf{1/5}}}
+\put(0,0){\scriptsize Counts only. Positions do not identify individual training seeds.}
+\end{picture}
+\caption{Earlier 600-r/min source comparison. The full stream contains 10,560 windows. The lower rows use 1,328 and 2,480 windows in a shared encoder pulse-frequency interval of 5,890--6,872 Hz. A gray block denotes a tie or decrease. The three sets differ in coverage.}
+\label{fig:prior}
+\end{figure}
+
+\subsection{What the earlier evidence establishes}
+Table~\ref{tab:prior} summarizes a controlled mixed stream built from 22 variable-speed recordings. Each single-speed source yielded a positive average gain with Tent~\cite{tent}. Yet each of the five trained models per single-speed setting lost recall on at least one class. For the 800-r/min source, fault-type confusion fell from 19.438\% to 0.227\%, while the fraction of faults classified as normal rose from 0 to 0.253\%. The 97 newly missed predictions involved 38 distinct windows. Counting each prediction as a new physical event would exaggerate the evidence.
+
+Fig.~\ref{fig:prior} gives a second reason to examine the return pass. A whole-stream improvement can coexist with few improvements over an interval traversed in both directions. Restricting speed alone leaves differences in observations, class proportions and adaptation history. Of the 97 new misses at 800~r/min, only 21 occurred in the shared interval. The complete stream must therefore remain visible alongside any local analysis.
+
+\section{Related Work and Research Gap}
+\subsection{Continual adaptation and recurring conditions}
+Tent estimates batch statistics and updates normalization parameters by minimizing predictive entropy~\cite{tent}. CoTTA addresses accumulated errors through teacher averaging and stochastic restoration~\cite{cotta}. NOTE studies temporal dependence and proposes prediction-balanced sampling~\cite{note}. ReservoirTTA explicitly treats evolving and recurring domains by routing samples to specialized models~\cite{res}. These studies establish recurrence and retention as existing research topics. The open comparison here concerns the value of a particular sensor's retained state on the same returning machinery observations.
+
+\subsection{Machinery diagnosis under changing conditions}
+Tian et al.~\cite{tian} combine class-balanced sampling, positive and negative learning, and teacher--student alignment for online machinery diagnosis. DiagConTA~\cite{diag} investigates adaptation over successive industrial domains. Han et al.~\cite{han} update diagnosis and feature extraction in separate stages. These studies motivate continual diagnosis. A sequence of stable settings and a measured ramp nevertheless support different inferences. A ramp can revisit a speed interval before the model settles, and two passes can have different loads, temperatures or rates of change.
+
+\subsection{Modality reliability and state retention}
+READ~\cite{read} adjusts interactions between modalities under reliability bias. DASP~\cite{dasp} separates stable and plastic components to adapt modalities asymmetrically. A branch can be accurate now and still benefit from discarding an earlier update. Conversely, a weak branch may have become more useful through adaptation. Neither present confidence nor an isolated branch score quantifies the value of its history to the fused decision.
+
+\begin{table}[!t]
+\caption{Three questions and the evidence required to answer them. All contrasts are prospective.}
+\label{tab:rq}\ts
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{.19\columnwidth}p{.375\columnwidth}p{.37\columnwidth}@{}}
+\toprule
+Question & Matched comparison & Interpretation\\\midrule
+RQ1. History & Carry all state versus restore source state on identical return batches & Does exposure to the prefix help later diagnosis?\\[3pt]
+RQ2. Sensor & Keep one branch's history versus remove it with the other states fixed & Does the value of history differ between sensors?\\[3pt]
+RQ3. Policy & Selective versus uniform retention at equal cost and access & Can the difference improve diagnosis on new runs?\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope of the gap}
+We need a paired estimate of each sensor's historical contribution on return and a way to predict its sign without labels. Table~\ref{tab:rq} separates these questions. Uniform gains from keeping both branches would weaken the case for selective retention.
+
+\begin{figure*}[!t]
+\centering\sffamily\footnotesize
+\setlength{\unitlength}{1pt}
+\begin{picture}(508,132)
+\put(0,119){\textbf{(a) Repeated visits to a speed band}}
+\put(251,119){\textbf{(b) Change the inherited state, hold the next inputs fixed}}
+\put(19,52){\color{teal!12}\rule{208pt}{16pt}}
+\put(19,18){\vector(1,0){211}}\put(19,18){\vector(0,1){87}}
+\put(6,33){\rotatebox{90}{Speed proxy}}
+\put(24,24){\color{navy}\linethickness{1.15pt}\line(1,1){72}}
+\put(96,96){\color{navy}\linethickness{1.15pt}\line(1,-1){66}}
+\put(162,30){\color{navy}\linethickness{1.15pt}\line(1,1){60}}
+\put(60,60){\color{teal}\circle*{5}}\put(132,60){\color{rust}\circle*{5}}\put(192,60){\color{teal}\circle*{5}}
+\put(20,74){\textcolor{teal}{Visit 1}}\put(140,73){\textcolor{rust}{Return 1}}
+\put(182,42){\textcolor{teal}{Return 2}}
+\put(118,1){\makebox(112,10)[r]{Acquisition time}}
+\put(251,62){\color{navy}\framebox(55,30){\shortstack{Same\\prefix}}}
+\put(306,77){\line(1,0){10}}\put(316,39){\line(0,1){55}}
+\put(316,94){\vector(1,0){14}}\put(316,66){\vector(1,0){14}}\put(316,39){\vector(1,0){14}}
+\put(330,84){\color{teal}\framebox(90,20){Keep both}}
+\put(330,56){\color{rust}\framebox(90,20){Restore both}}
+\put(330,29){\color{navy}\framebox(90,20){Restore one}}
+\put(420,94){\vector(1,0){17}}\put(420,66){\vector(1,0){17}}\put(420,39){\vector(1,0){17}}
+\put(437,29){\framebox(70,75){\shortstack{Identical\\return\\batches\\[5pt]Paired\\predictions}}}
+\put(251,5){\scriptsize Evaluation only. The deployed adapter receives no return signal.}
+\end{picture}
+\caption{Proposed history test. The curve illustrates the order of visits, with height and duration drawn schematically. The shaded band is fixed before scoring. At a designated boundary the evaluator copies the preceding state, changes only the specified components and supplies the same subsequent batches to each copy. Each copy processes each batch once.}
+\label{fig:fork}
+\end{figure*}
+
+\section{Problem Setting}
+\subsection{Source and deployment access}
+A source example contains aligned time-domain signals $x=(x^1,\ldots,x^M)$ and a machine state $y$. The class vocabulary remains fixed within a rig. We train on labeled, steady-condition records and select the checkpoint on source development records. We partition recordings before windowing and fit channel means and standard deviations on source training data only. The deployed model receives the checkpoint and fixed preprocessing parameters.
+
+At time $t$, the adapter sees one unlabeled batch $X_t$ and its prior state $S_{t-1}$. A forward pass may use statistics of the current batch. We store the prediction before any gradient update on that batch,
+\begin{equation}
+ \widehat Y_t=f(X_t;S_{t-1}),\qquad
+ S_t=\mathcal U(S_{t-1},X_t).
+ \label{eq:online}
+\end{equation}
+Here $\mathcal U$ denotes an unspecified update rule. The adapter performs at most one optimization step per eligible batch and stores no target windows for retraining. The first batch starts from the source state. State persists through reversals and revisits, and resets between independent streams. Predictions are causal at the batch level.
+
+The adapter has no access to source examples, labels, record identities, speed, trajectory boundaries, future batches or full-stream statistics. Only the evaluation process may associate frozen predictions with machine states and encoder traces. A diagnostic intervention triggered by a known return is therefore an offline comparison.
+
+\subsection{Defining a return}
+An external encoder measures a speed proxy $v$. Before scoring, we fix disjoint intervals, a minimum departure duration and a minimum dwell time. A return requires an initial visit, a sustained departure and a later visit to the same interval. Windows that cross interval edges contribute to the full stream and receive a separate boundary flag. Reversals and returns are distinct events. A reversal can occur without revisiting a previously occupied interval.
+
+In mixed replay the evaluator assigns visits within each run, maps the phase boundary to the next complete batch and scores designated windows only. A second ascent allows a same-direction comparison.
+
+\section{Study Design}
+\subsection{Wheel--rail development study}
+The existing rig operates at 1.6~kN with four states: normal, outer-race fault, inner-race fault and rolling-element fault. The primary input combines triaxial acceleration with microphone sound at 32,768~Hz. Each nonoverlapping 2,048-point window spans 62.5~ms. We retain the three single-speed source settings and use the joint source as a ceiling check.
+
+
+
+The historical replay interleaves windows by start time, class and record suffix while preserving order within each recording. For the new study we will also freeze an anonymous tie break independently of class and compare both orders on common windows. Individual-record streams will test sensitivity to local class persistence. Interleaving does not establish the temporal sequence of faults on one bearing.
+
+Each reference stream contains 660 batches of 16 windows with 659 update opportunities. The terminal batch only produces predictions. We will recheck source--target file overlap, repeated signal segments, encoder alignment and ordering before using this material for mechanism analysis. Encoder pulse frequency remains in hertz until shaft calibration is verified.
+
+\lead{Conditional third modality} A 16,384-Hz electrical channel would contribute 1,024 samples over the same 62.5~ms. Inclusion requires verification of its physical meaning, clock alignment and coverage. We will compare both input sets on the same valid timestamps, with separate source checkpoints. Comparing each adapted model with its own frozen counterpart separates the incremental adaptation gain from a better starting model.
+
+\subsection{Independent HUSTmotor study}
+We propose to pair triaxial vibration and sound for six motor states. The HUSTmotor ramp plan in Table~\ref{tab:motor} uses drive commands. F2 uses available static settings, subject to rig compatibility. Other rows require independent 15-Hz static data. Substituting ramp windows would compromise the split.
+
+\begin{table}[!t]
+\caption{Planned motor experiments. Each row denotes a source combination and two ramp directions. All entries are drive commands in Hz.}
+\label{tab:motor}\ts
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Study & Static sources & Ascent & Descent\\\midrule
+Within range, F1 & 5, 10, 15 & $5\to15$ & $15\to5$\\
+Within range, F2 & 5, 10, 20 & $5\to20$ & $20\to5$\\
+Within range, F3 & 5, 15, 20 & $5\to20$ & $20\to5$\\
+Within range, F4 & 10, 15, 20 & $10\to20$ & $20\to10$\\
+Beyond range & 5, 10, 15 & $15\to20$ & $20\to15$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The existing plan initializes each direction separately. For the return study we propose continuous up--down--up and mirrored down--up--down recordings, starting with F2. Joining independent ramps would confound state history and acquisition changes.
+
+The separate extrapolation study excludes 20-Hz data from source fitting and selection. A window qualifies if its minimum shaft speed exceeds the measured source upper bound plus a fixed tolerance. Without calibration, only command-range extrapolation can be assessed.
+
+\subsection{Matched history interventions}
+Fig.~\ref{fig:fork} defines a diagnostic experiment at the first complete batch of a return. We copy the full model, optimizer and persistent statistics after the same prefix. Each copy sees the same future window IDs, batches and update schedule. One retains all state. Another restores the source model and clears all adaptation state. Both use the same current-batch normalization procedure. The paired difference estimates the cost or benefit of the prefix under that procedure. A permanently frozen classifier answers a different question.
+
+Branch state includes mutable parameters, persistent buffers, optimizer moments and counters. We hold shared state fixed at the intervention and document any inseparable optimizer state. The first returning prediction measures the immediate effect. Subsequent predictions include learning after the intervention.
+
+Let $\mathcal M$ index the sensors. Let $R_e(A)$ be fault macro recall on return episode $e$ with history kept for branches $A\subseteq\mathcal M$, all other branches restored, and shared state held at its carried value at the boundary. The conditional value of keeping branch $m$ is
+\begin{equation}
+ V_{e,m}=R_e(\mathcal M)-R_e(\mathcal M\setminus\{m\}).
+ \label{eq:value}
+\end{equation}
+A negative value favors clearing that branch in this context. For two branches the interaction is
+\begin{equation}
+ I_e=R_e(\{1,2\})-R_e(\{1\})-R_e(\{2\})+R_e(\varnothing).
+\end{equation}
+The empty set here retains shared state. The full source restoration also clears it. For three modalities we will first measure the three leave-one-out contrasts. Estimating all interactions requires all eight subsets. Ground-truth labels enter these analyses only after the trajectories are complete.
+
+\lead{Worked example} Suppose the first complete return batch is batch 101. The evaluator copies the state after batch 100. A vibration intervention restores that encoder's adaptable parameters and optimizer state while keeping the adapted acoustic branch and the fusion head. Both copies predict the same 16 windows before either updates on batch 101. If restoring vibration corrects a rolling-element error, we record one recovered decision. If it also turns a correct inner-race diagnosis into a normal prediction, we record one new miss. The net correct count is zero, yet the operational consequences differ. This example illustrates the counting rule.
+
+\section{Evaluation and Decision Criteria}
+\subsection{Endpoints and controls}
+For the prespecified fault classes $\mathcal F$, the primary endpoint on return windows is
+\begin{equation}
+ R_{\rm fault}=\frac{1}{|\mathcal F|}\sum_{c\in\mathcal F}
+ \frac{N_{c\rightarrow c}}{N_c}.
+\end{equation}
+For class $c$, $N_c$ counts true windows and $N_{c\rightarrow c}$ counts correct decisions. We pool designated windows within a matched acquisition block. If any required class is absent, we report counts and leave macro recall undefined. We also report whole-stream fault recall and all-class recall.
+
+Misses and type confusions use true faults as the denominator. False alarms use normal windows. We report paired corrections and harms at the first returning batch, over a fixed subsequent horizon and across the returning interval. A speed- and duration-matched first pass provides context.
+
+\subsection{What would justify selective retention?}
+We first test whether carrying the full state helps, then compare branch values within blocks. A hindsight choice based on labels provides an upper bound. A deployable rule must improve return recall over a uniform policy while meeting prespecified limits on missed faults and whole-stream loss. We will set these limits and the minimum relevant gain before independent evaluation. Benefits confined to one ordering will be reported as order dependent.
+
+\subsection{Separating recurrence from generic model drift}
+A reset may help late in any stream. We will test resets away from returns, matching update count, class support and speed where possible. A separate control clears optimizer moments alone. For each return we copy the uninterrupted trajectory afresh to avoid compounding diagnostic interventions. Only the deployed policy inherits its own decisions across visits.
+
+\subsection{Replication unit and uncertainty}
+We pair by recording, batch, checkpoint and seed. We average five training seeds within a physical block, then weight independent blocks equally. Visits sharing a run, mounting or session remain grouped. With sufficient independent blocks we will bootstrap by block. Otherwise we will show paired changes and descriptive ranges.
+
+\begin{table}[!t]
+\caption{Prospective reporting structure. Every outcome awaits a new experiment. Positive recall contrasts favor the first condition.}
+\label{tab:plan}\ts
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{.48\columnwidth}rrr@{}}
+\toprule
+Paired contrast & Return & Full stream & Miss rate\\
+ & $\Delta$ pp & $\Delta$ pp & $\Delta$ pp\\\midrule
+Carry vs. restore all at return & TBD & TBD & TBD\\
+Keep vs. clear vibration & TBD & TBD & TBD\\
+Keep vs. clear audio & TBD & TBD & TBD\\
+Keep vs. clear electrical input$^{*}$ & TBD & TBD & TBD\\
+Selective vs. uniform retention & TBD & TBD & TBD\\\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright $^{*}$Conditional on verified electrical sensing. The first four rows are diagnostic interventions. Only the last row evaluates a deployable policy. Full-stream comparisons include the common prefix once in each arm.
+\end{table}
+
+\section{Open Method and Baseline Specifications}
+\lead{Proposed method} \pending{Specify evidence of stale state, the retention rule, affected parameters and training objective.} The same rule should handle two or three sensors under Eq.~(\ref{eq:online}).
+
+\lead{Baselines} \pending{Select reference implementations, freeze settings and match data access, timing and cost.} Table~\ref{tab:plan} reserves the new comparisons.
+
+\lead{Validation} \pending{Verify sensor calibration and alignment. Fix repetition counts, ramp rates and return criteria after a pilot.} Confirmation requires independent data.
+
+\section{Conclusion}
+A return to a familiar speed lets us ask which sensor adjustments survive a change in operating conditions. The proposed test varies inherited state on identical inputs. Its practical value depends on predicting useful retention without target labels on independent runs.
+
+\begin{thebibliography}{9}
+\bibitem{tent} D. Wang, E. Shelhamer, S. Liu, B. Olshausen, and T. Darrell, ``Tent: Fully test-time adaptation by entropy minimization,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{cotta} Q. Wang, O. Fink, L. Van Gool, and D. Dai, ``Continual test-time domain adaptation,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{note} T. Gong \emph{et al.}, ``NOTE: Robust continual test-time adaptation against temporal correlation,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022.
+\bibitem{res} G. Vray \emph{et al.}, ``ReservoirTTA: Prolonged test-time adaptation for evolving and recurring domains,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 38, 2025.
+\bibitem{tian} J. Tian, Y. Yu, H. R. Karimi, F. Gao, and J. Lin, ``A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions,'' \emph{Neural Netw.}, 2026, doi: 10.1016/j.neunet.2025.108192.
+\bibitem{diag} B. Chen \emph{et al.}, ``DiagConTA: Continual test-time domain adaptation for industrial fault diagnosis under dynamic working conditions,'' \emph{IEEE Trans. Ind. Informat.}, 2026, doi: 10.1109/TII.2026.3691586.
+\bibitem{han} P. Han, Z. Liu, J. Liu, and X. He, ``Dual-stage dynamic adaptation for fault diagnosis with time-varying operating conditions,'' \emph{IEEE/ASME Trans. Mechatronics}, 2026, doi: 10.1109/TMECH.2026.3698965.
+\bibitem{read} M. Yang, Y. Li, C. Zhang, P. Hu, and X. Peng, ``Test-time adaptation against multi-modal reliability bias,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{dasp} Y. He, Z. Guo, and T. Jin, ``Decoupling stability and plasticity for multi-modal test-time adaptation,'' in \emph{Proc. CVPR}, 2026.
+\end{thebibliography}
+\end{document}
