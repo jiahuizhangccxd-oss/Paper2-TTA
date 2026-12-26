@@ -20,7 +20,7 @@
 \definecolor{rust}{RGB}{165,67,18}
 \definecolor{deep}{RGB}{29,72,120}
 \definecolor{navy}{RGB}{29,72,120}
-\newcommand{\pending}[1]{\textcolor{rust}{【待补：#1】}}
+
 \newcommand{\argm}{\operatorname*{arg\,max}}
 \newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1}\quad}
 \newcommand{\tabstyle}{\centering\footnotesize\renewcommand{\arraystretch}{1.10}}
@@ -28,11 +28,11 @@
 \newcommand{\ts}{\tabstyle}
 \begin{document}
 \title{传感器何时应修正融合诊断？\\跨工况在线故障诊断中的分层多模态竞争}
-\author{作者姓名及单位待定}
+\author{【作者姓名】\\{\normalsize 【院系、单位、城市、国家】}\\{\small 通信作者：【姓名及单位邮箱】}}
 \markboth{IEEE Transactions 中文初稿\quad / \quad 2026 年 12 月\quad / \quad 讨论稿}{跨工况在线故障诊断中的分层多模态竞争}
 \maketitle
 \begin{abstract}
-振动信号有时能识别融合模型漏掉的故障。负载变化后，同一干预规则也可能把正确的融合判断改错。本文研究在无标签、单遍在线测试时适应过程中，何时应采纳单个窗口的替代诊断。融合网络通过最大化信息量更新归一化参数。辅助分类头根据振动预测或多模态加权预测提出候选类别。分层门控结合历史分歧频率与当前窗口的支持证据，决定是否采纳候选类别。实验涵盖两个双模态系统和一个按两种顺序组织目标流的三模态电机数据集。四个评价范围等权汇总后，在线竞争基准的全类宏召回率为 83.60\%，熵最小化基线为 79.41\%。在已保存的更新前预测上按序重放分层门控，均值达到 83.92\%。该规则避免了 2,767 次有害改判，同时放弃了 477 次有效纠错，净收益主要来自机器人数据集。仅利用融合概率差和流历史的对照低于该结果 0.009 个百分点。结果支持选择性干预，样本级模态可靠性证据的独立贡献仍待验证。
+在不同负载下，同一传感器既可能纠正融合模型的误诊，也可能推翻原本正确的判断。本文提出分层多模态竞争方法（HMC-TTA），在无标签目标流上单遍完成在线诊断。模型以信息最大化目标（R1）调整归一化参数。第一级通过批级路由（D5）选择振动或多模态加权分布，逐窗提出竞争类别。第二级结合历史分歧和当前概率差决定是否采纳。对两个双模态系统和一个三模态电机数据集的两种流顺序等权汇总，R1+D5 将四场景全类宏召回率均值从 Tent 的 79.41\% 提高至 83.60\%，提升 4.19 个百分点。在保存的更新前输出上按序重放门控后，均值达到 83.92\%。在机器人非零负载间的六个迁移方向上，正常误报率从 15.18\% 降至 7.01\%。在全部四个场景中，门控保留了 99.23\% 的有效纠错。配对消融显示，历史分歧与融合置信度已能解释筛选竞争决策所带来的大部分可测收益。
 \end{abstract}
 \begin{IEEEkeywords}
 故障诊断，多模态融合，工况迁移，在线测试时适应，传感器融合。
@@ -41,12 +41,14 @@
 \section{引言}
 即使故障持续存在，工业电机的运行频率变化也会改变振动和声学特征。因此，在单一频率上训练的融合分类器可能已接收到有用的传感器信号，却仍把最高分给了错误类别。实际诊断要解决的问题是，在下一批数据到达之前，这一路信号提供的证据是否足以修正当前判断？
 
-以 HUSTmotor 的六种状态为例\cite{hust}。在冻结模型的跨工况比较中，振动模型对电压不平衡的召回率比声学模型高 35.67 个百分点；对于轴系不对中，声学模型反而高出 19.15 个百分点。图~\ref{fig:mot} 左栏给出了各类别的平均召回率差。比较同一类别在源、目标工况上的表现时，72 个类别与方向组合中有 11 个发生了模态排名反转。推理时真实故障类别未知，无法直接按真实类别选择表现最好的传感器。
+以 HUSTmotor 的六种状态为例\cite{hust}。在冻结模型的 12 个迁移方向上取均值，振动模型对电压不平衡的召回率比声学模型高 35.67 个百分点；对于轴系不对中，声学模型反而高出 19.15 个百分点。图~\ref{fig:mot} 左栏给出了各类别的平均召回率差。比较同一类别在源、目标工况上的表现时，72 个类别与方向组合中有 11 个发生了模态排名反转。推理时真实故障类别未知，无法直接按真实类别选择表现最好的传感器。
+
+轴承诊断研究表明，振动信号的诊断价值与信号结构和测试条件有关\cite{randall,smith}。原始信号建模与域适应研究进一步考察了跨负载迁移\cite{wdcnn,lu}。将振动与声学\cite{vaf}或电流\cite{current}融合，可以从另一种物理量观察故障。部署时还需判断，当模态间出现分歧，哪些窗口值得改判？
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{motCN.pdf}
-\caption{研究动机。左栏比较 HUSTmotor 独立训练的振动与声学模型，按 12 个迁移方向平均。中、右栏为 SCARA 混合类别主随机流上 Frozen 与 Tent-BN1d 的配对结果。螺旋卡滞的 50 个窗口由 5 折、5 个训练种子的模型重复评价，共 1,250 次预测。右栏仅拆分原本正确、适应后判错的 638 次预测。}\label{fig:mot}
+\caption{研究动机。左栏比较 HUSTmotor 独立训练的振动与声学模型，按 12 个迁移方向平均。中、右栏为 SCARA 混合类别主随机流上 Frozen 与 Tent-BN1d 的配对结果。螺旋卡滞的 50 个窗口由 5 折、5 个训练种子的模型重复评价，共 1,250 次预测。右栏仅拆分原本正确、适应后判错的 638 次预测。FN 表示故障漏报，FC 表示故障类型混淆。}\label{fig:mot}
 \end{figure*}
 
 
@@ -66,20 +68,24 @@
 
 
 
-测试时熵最小化方法 Tent\cite{tent} 提供了一个可行的起点。在混合类别目标流上，Tent 提高了 SCARA 全部 12 个迁移方向的全类宏召回率。如图~\ref{fig:mot} 中栏所示，从 3 kg 迁移至 0 kg 时，全类宏召回率提高 30.86 个百分点，螺旋螺母卡滞的召回率却下降 50.24 个百分点。右栏显示，原本正确的 638 次诊断被改成了其他故障类别，其中 636 次被判为花键螺母卡滞。系统仍能检出异常，却可能引导维修人员排查错误的部件。
+测试时熵最小化方法 Tent\cite{tent} 提供了一个可行的起点。在混合类别目标流上，Tent 提高了 SCARA 全部 12 个迁移方向的全类宏召回率，其中 11 个方向仍有至少一个类别的召回率下降。如图~\ref{fig:mot} 中栏所示，从 3 kg 迁移至 0 kg 时，全类宏召回率提高 30.86 个百分点，螺旋螺母卡滞的召回率却下降 50.24 个百分点。右栏显示，原本正确的 638 次诊断被改成了其他故障类别，其中 636 次被判为花键螺母卡滞，另 2 次被判为缺滚珠。系统仍能检出异常，却可能引导维修人员排查错误的部件。
 
 本文研究三个问题。\textbf{RQ1} 各模态的相对诊断表现如何随工况和类别变化？\textbf{RQ2} 测试时适应能否提高整体诊断性能？整体改善时，哪些故障类别的召回率反而下降？\textbf{RQ3} 当故障诊断表现下降时，系统漏掉了故障，还是把它误判为另一种故障？
 
-本文的主要工作如下。
+本文的主要贡献如下。
 \begin{itemize}
-\item 在同一窗口上逐次比较融合诊断的改判结果，分别统计纠错、原本正确却被改错以及两种错误类别之间的转换。
-\item 设计分层决策规则（HMC-TTA），将近期竞争预测的出现频率与当前候选类别的支持证据结合，在固定适应轨迹上测量决策变化的影响。
-\item 比较双模态与三模态目标流，通过配对对照检验历史信息的贡献，并量化两个可选诊断均错误时仍无法纠正的错误数量。
+\item 将模型适应与两级竞争决策分开。R1 更新编码器供后续批次使用，D5 为当前批提出改判候选，历史门控再逐窗判断是否采纳。
+\item 量化整体收益来源。R1+D5 相对 Tent 将四场景均值提高 4.19 个百分点。对同一窗口配对，追踪门控保护的正确预测及其放弃的纠错。
+\item 固定 D5 候选，通过保留历史分歧的对照和匹配拒绝数量的置信度对照，检验额外模态证据的独立价值。
 \end{itemize}
 
 \section{相关工作}
 \subsection{无目标标签的测试时适应}
 Tent\cite{tent} 利用预测熵调整归一化参数。EATA 的样本筛选部分 ETA\cite{eata} 排除不确定和冗余样本。SAR\cite{sar} 将可靠性筛选与锐度感知优化结合，COME\cite{come} 则限制熵最小化的强度。这些方法调整参数更新过程。T3A\cite{t3a} 调整分类器的支持样本，LAME\cite{lame} 根据样本间关系修正预测。本文同时考虑这两类方法，因为决策规则的改变能作用于当前批，而参数更新从后续批次起生效。
+
+持续适应还受观测顺序影响。CoTTA 将预测平均与随机恢复相结合\cite{cotta}。NOTE 以实例感知归一化和均衡采样处理时间相关性\cite{note}。RoTTA 综合样本时效性和可靠性管理记忆库\cite{rotta}，EcoTTA 则通过自蒸馏约束轻量模块\cite{ecotta}。共轭伪标签将适应目标与训练损失联系起来\cite{conj}。本文的最终诊断不进入两个优化器，因此可沿同一参数轨迹比较决策规则。
+
+已有研究将测试时适应用于滚动轴承跨域诊断\cite{learn}。Tian 等\cite{tian}和 Chen 等\cite{diagconta}进一步研究动态工况下的持续工业诊断。本文在迁移任务间重置状态，在同一目标工况内改变窗口顺序，考察固定工况下类别组成对决策的影响。
 
 \subsection{工况迁移下的多模态可靠性}
 READ\cite{read} 研究多模态适应中的可靠性偏差。测试时选择性适应方法 TSA\cite{tsa} 研究单一模态发生偏移的情形，并学习选择适应路径。DASP\cite{dasp} 在多模态适应中区分稳定性与可塑性。本文借鉴其预测层面的优化目标，进一步考察在所有传感器均可用时，给定一个有别于融合类别的具体候选，当前窗口是否应当采纳它。
@@ -87,7 +93,7 @@ READ\cite{read} 研究多模态适应中的可靠性偏差。测试时选择性�
 无源数据适应中的信息最大化\cite{shot} 和多源预测组合权重学习\cite{decision} 分别启发了本文的两类优化变量。一类通过归一化调整特征表示，另一类控制辅助预测分布。分开优化这两类变量，可以在不把改判结果当作训练标签的前提下考察诊断改变的后果。
 
 \section{问题定义}
-在带标签的源工况上，训练集用于拟合模型，开发集用于选择检查点，留出集用于源域评价。测试阶段，模型按顺序接收另一工况的第 $k$ 个无标签批次 $\mathcal B_k$。窗口 $x_i=(x_i^1,\ldots,x_i^M)$ 由数据加载器按索引对齐的 $M$ 路模态输入组成。SCARA 通道在实际采集时的物理同步情况仍待核实。每个数据集内部的类别集合固定，类别数为 $K$。
+在带标签的源工况上，训练集用于拟合模型，开发集用于选择检查点，留出集用于源域评价。测试阶段，模型按顺序接收另一工况的第 $k$ 个无标签批次 $\mathcal B_k$。窗口 $x_i=(x_i^1,\ldots,x_i^M)$ 由数据加载器按索引对齐的 $M$ 路模态输入组成。每个数据集内部的类别集合固定，类别数为 $K$。
 
 每项任务从源模型检查点、当折训练集的标准化参数和源域训练的辅助分类头开始。模型可使用当前输入、预存的源端模型与统计量以及此前批次积累的状态。决策过程无法访问真实标签、未来输入、工况标识和源域样本。评价程序在推理结束后再将保存的预测与标签关联。设批次开始时的状态为 $\Theta_k$，则有
 \begin{equation}
@@ -129,7 +135,18 @@ READ\cite{read} 研究多模态适应中的可靠性偏差。测试时选择性�
  \bar d_k=\lambda \bar d_{k-1}+(1-\lambda)d_k,\qquad
  q_k=\min(1,\bar d_{k-1}/\tau),\quad k>1.
 \end{equation}
-取 $\lambda=0.90$、$\tau=0.10$。历史项 $q_k$ 描述以往竞争出现的频率，无法单独反映判断是否正确。图~\ref{fig:net}（d）计算样本支持度时使用的跨类别共享权重 $g_{k,m}$ 汇总此前各模态的支持信息，满足 $g_{k,m}\ge 0$ 且 $\sum_m g_{k,m}=1$。当前窗口的支持度为
+取 $\lambda=0.90$、$\tau=0.10$。历史项 $q_k$ 衡量 D5 发起竞争的频率，竞争频繁也可能伴随误判。
+
+如图~\ref{fig:net}（d）所示，每项任务开始时清空历史，令 $g_{1,m}=1/M$。当 $k>1$ 时，$S_{m,c}$ 表示模态与融合对类别 $c$ 的累计共同支持量，$N_{m,c}$ 表示模态支持量，$\pi_c^F$ 为历史融合类别基准。三者仅使用截至第 $k-1$ 批的预测。支持度变换为
+\begin{align}
+ u_{k,m,c}&=\frac{S_{m,c}+1/K}{N_{m,c}+1},\\
+ R_{k,m,c}&=\operatorname{clip}_{[0,1]}\!
+ \left(\frac{u_{k,m,c}-\pi_c^F}{1-\pi_c^F+\epsilon}\right),\\
+ v_{k,m}&=1+\frac{1}{K}\sum_{c=1}^K R_{k,m,c},\qquad
+ g_{k,m}=\frac{v_{k,m}}{\sum_{j=1}^M v_{k,j}}.
+\label{eq:weight}
+\end{align}
+单位平滑将支持比例向 $1/K$ 收缩。基准校正降低融合侧高频类别的一致性权重。正数 $\epsilon$ 用于稳定分母。对类别取均值后，每个模态获得一个共享权重，得分相同的模态权重相同。窗口支持度为
 \begin{equation}
  s_i=\operatorname{clip}_{[0,1]}\!\left(\sum_m g_{k,m}
  [p_i^m(b_i)-p_i^m(a_i)]\right).
@@ -143,7 +160,7 @@ READ\cite{read} 研究多模态适应中的可靠性偏差。测试时选择性�
  a_i,& J_i<c_i .
  \end{cases}\label{eq:accept}
 \end{align}
-第二次检验采用绝对概率差。当 $q_k\ge c_i$ 时，即使 $s_i=0$，候选也能通过；否则，所需的最小支持度为 $(c_i-q_k)/(1-q_k)$。每批结束后都推进流统计状态，包括仅预测的批次。\pending{对照实现核实支持度归一化、平滑及并列处理细节，形成可复现的完整定义。}
+采纳检验使用绝对概率差。当 $q_k\ge c_i$ 时，即使支持度为零也采纳候选，否则所需的最小支持度为 $(c_i-q_k)/(1-q_k)$。批均熵相等时走加权路径，$E_i=D_i$ 时保留融合判断，$J_i=c_i$ 时采纳 D5。每批预测后更新分歧及支持历史，包括无梯度更新的批次。现有记录可确定支持度变换，逐窗共同支持的累加实现、稳定常数取值和最高分类别并列时的索引规则仍缺乏实现级证据。
 
 \subsection{在线更新与决策重放}
 融合模型的优化目标 R1 借鉴 DASP\cite{dasp} 中的信息最大化项。设批大小为 $B$，则
@@ -196,7 +213,7 @@ READ\cite{read} 研究多模态适应中的可靠性偏差。测试时选择性�
 
 \subhead{HUSTmotor} 三轴加速度共同构成振动模态，麦克风提供声学模态\cite{hust}。5、10、20 和 30 Hz 表示设定的激励频率，与实测轴速有别。实验覆盖全部 12 个有向迁移任务。六种状态为轴承故障（BF）、转子弯曲（BOW）、转子断条（BROKEN）、正常（H）、轴系不对中（MISAL）和电压不平衡（UNBAL），共 24 条类别与工况组合记录。
 
-\subhead{SCARA} 选用第 1 采集批次、4000r 设置下的 0、3、6 和 9 kg 四档负载，形成 12 个迁移方向。输入包含六路电信号和三轴振动。四类状态为花键螺母卡滞、螺旋螺母卡滞、正常丝杠及缺滚珠。由于循环补齐，部分窗口复用了振动采样点，索引互斥仍无法保证物理样本相互独立。\pending{补充采集标识，核实电信号与振动的时间同步。}
+\subhead{SCARA} 选用采集批次 B1、4,000 r/min 设置下的 0、3、6 和 9 kg 四档负载，形成 12 个迁移方向。输入包含六路电信号和三轴振动。四类状态为花键螺母卡滞、螺旋螺母卡滞、正常丝杠及缺滚珠。由于循环补齐，部分窗口复用了振动采样点，索引互斥仍无法保证物理样本相互独立。融合数组按窗口索引配对。现有采集记录不足以确认电信号与振动共用时钟或达到采样点级同步。
 
 \subhead{MCC5-THU Motor} 所选子集\cite{mcc} 含 45 条记录，采样频率为 12.8 kHz，输入为三轴振动、三相电流和一路转矩。A、B、C 工况分别对应 2,000 r/min 与 20 N$\cdot$m 循环、2,000 r/min 与 40 N$\cdot$m 循环、3,000 r/min 与 20 N$\cdot$m 循环。测试 A 与 B、A 与 C 之间的双向迁移。按时间以 60/20/20 固定划分，排除跨边界窗口。随机流（R）和时间对齐流（A）使用相同的目标窗口。
 
@@ -210,6 +227,8 @@ R1 使用学习率为 0.001 的 Adam。在 HUSTmotor、SCARA 和 MCC5 上分别�
 \subsection{比较方法与适用范围}
 前期筛选在一种固定顺序下比较八种方法。COME 和 ETA 沿用本研究的 BN1d 更新预算。ETA 保留熵低于 $0.4\log K$ 的样本，余弦相似度阈值为 0.05，省去 Fisher 惩罚。T3A 和 SAR 以更新前预测计分。TSA 在 CNN 拼接特征上使用源 BN 统计量和可学习的残差矩阵，参数量及特征接口均与 Tent 有别。LAME 直接修正预测。以上结果对应本研究协议下的具体实现。
 
+\subhead{多模态方法的可比性} READ\cite{read} 更新模态序列自适应注意力的查询、键和值投影。本文源模型拼接池化后的 CNN 分支特征，没有对应的投影层。DASP\cite{dasp} 在预训练音视频骨干上依据特征冗余度，在稳定与可塑适配器之间分配更新，并引入稳定性约束。R1 承接其信息最大化目标，如式~(\ref{eq:loss}) 所示，更新 BN1d 仿射参数。完整移植任一架构都会改变源模型接口和可训练参数预算。
+
 主实验使用训练随机种子 0 至 4，目标流种子为 20261128、20261224 和 20261225。依次比较仅融合（R1）、仅振动参与竞争（R1+B6）、批级路由（R1+D5）和分层采纳（G13）。决策筛选共考察 21 种变体。实验计划预先指定 G12、G13 和 G15 为主要候选，另列均值最高的探索性变体。
 
 \subsection{评价指标、重复方式与归因}
@@ -220,6 +239,8 @@ R1 使用学习率为 0.001 的 Adam。在 HUSTmotor、SCARA 和 MCC5 上分别�
 \section{实验结果}
 \subsection{模态相对表现与基线结果}
 针对 RQ1，HUSTmotor 的 72 个类别与方向组合中，有 11 个组合在种子平均后出现振动与声学的召回率排序从源域到目标域反转。SCARA 上，独立训练的振动、电信号和融合模型的目标域宏召回率分别为 64.04\%、42.36\% 和 52.77\%。对正常窗口，电信号召回率为 69.75\%，振动仅为 30.34\%。整体领先的模型在某一类别上仍可能落后。模型容量和训练过程也会影响排序，因此从传感器物理特性解释这些差异时须考虑模型因素。
+
+表~\ref{tab:baseline} 采用单一顺序筛选，表~\ref{tab:main} 采用多流顺序配对比较。R1 行衡量 DASP 目标在当前骨干上的移植效果。在相同源检查点、批次顺序、更新机会和更新前评分规则下，尚无完整 READ 或 DASP 的可比成绩。
 
 \begin{table}[!t]
 \caption{固定顺序下八种基线的全类宏召回率（\%）。后三列为轮轨台架的单源转速（r/min）。}\label{tab:baseline}
@@ -314,9 +335,26 @@ SCARA & 花键卡滞 & 97.460 & 97.473 & $+0.013$\\
 \end{table}
 
 \subsection{类别差异与错误后果}
-表~\ref{tab:class} 表明，正常误报减少贡献了机器人的大部分增益。HUSTmotor 的平均表现提高，但最弱类别电压不平衡的召回率仍下降 0.234 个百分点。故障召回率下降可能表现为漏报或类型混淆。针对 RQ3，前期固定顺序的配对结果显示这两类后果可能向不同方向变化。
+表~\ref{tab:class} 显示，SCARA 的收益主要来自正常状态识别改善。HUSTmotor 的均值上升，但电压不平衡召回率下降 0.234 个百分点。针对 RQ3，本文分别考察最终错误构成和方法间的错误转换。
 
-在 HUSTmotor 的 120,000 次故障评价中，Frozen 和 Tent 分别漏报 615 和 2,008 次，类型混淆从 83,126 次降至 40,345 次。SCARA 的 45,000 次故障评价中，漏报从 15,092 次降至 1,595 次。3 kg 迁移至 0 kg 时，螺旋螺母卡滞净增 628 次类型混淆，漏报净变化为零。这些计数来自 Frozen 与 Tent 的比较。\pending{补充分层方法在三种流顺序下的配对漏报和类型混淆明细。}
+% Frozen manuscript values: outline Table 11D and Stage 10G-P2, Sec. 21.1.
+\begin{table}[!t]
+\caption{三个目标流种子下 G13 的故障召回率与错误构成（\%）}\label{tab:risk}
+\tabstyle
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+场景 & 故障宏召回率 & FMR & FC 率 & FAR\\\midrule
+HUSTmotor & 72.3072 & 0.6706 & 27.0222 & 16.9681\\
+SCARA & 94.9956 & 1.1733 & 3.8311 & 11.5622\\
+MCC5-R & 81.9196 & 1.3914 & 16.6890 & 19.0104\\
+MCC5-A & 86.1161 & 0.3274 & 13.5565 & 10.2083\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subhead{三流种子下的错误构成} 表~\ref{tab:risk} 显示，四个场景中 G13 的故障类型混淆率均高于漏报率，其中 HUSTmotor 的混淆率最高。SCARA 全流误报率包含涉及零负载的方向，而误报率从 15.18\% 降至 7.01\% 仅针对非零负载之间的迁移。各类别等量时，故障宏召回率、FMR 和 FC 率之和在舍入误差内为 100\%。仅凭边际比率无法识别从漏报变为类型混淆的具体窗口。
+
+\subhead{参考流的配对比较} 在 HUSTmotor 的 120,000 次故障评价中，Frozen 和 Tent 分别漏报 615 和 2,008 次，类型混淆从 83,126 次降至 40,345 次。SCARA 的 45,000 次故障评价中，漏报从 15,092 次降至 1,595 次。3 kg 迁移至 0 kg 时，螺旋螺母卡滞净增 628 次类型混淆，漏报净变化为零。这些计数来自单流顺序的 Frozen 和 Tent。三流种子下五种方法的配对错误分解需要逐窗决策记录。
 
 \subsection{消融与稳健性}
 仅使用流级开关的 G5 达到 83.8269\%，仅使用样本支持度的 G8 为 81.0808\%。G17 保留历史信息与融合概率差，去除额外的模态支持项，得到 83.9084\%。G13 相比之下仅增加 0.0090 个百分点。对额外证据采用等权组合可达 83.9154\%。这些差距很小，尚不足以确认学习得到的样本级可靠性具有独立收益。
@@ -344,7 +382,9 @@ SCARA & 花键卡滞 & 97.460 & 97.473 & $+0.013$\\
 
 \section{讨论与局限}
 \subsection{哪些部分发挥了作用？}
-同一 D5 规则在偏移较大时有助于纠错，在较容易的迁移中却可能推翻近乎正确的分类结果。历史信息反映两种预测通常有多大分歧。六个非零负载迁移方向展示了谨慎干预的益处。但低分歧率只是一种间接信号，两个模型存在相同的系统性错误时，也会频繁一致。
+主要增益出现在末级门控之前。四场景均值从 Tent 的 79.410\% 提高到 R1 的 80.131\%，再提高到 R1+D5 的 83.604\%。合计 4.19 个百分点的增益同时包含适应目标变化和多模态竞争的贡献。D5 提出候选后，门控可保护原本准确的融合预测。SCARA 非零负载之间六个方向的误报减少最能体现这种保护的实际价值。
+
+保留历史分歧与融合概率差的 G17 比 G13 低 0.0090 个百分点。固定每批拒绝数量后，优先依据融合置信度拒绝候选的对照仅低 0.0034 个百分点。这说明在当前骨干上，历史分歧与置信度已捕获筛选 D5 候选所能带来的大部分整体收益。两个对照均使用多模态候选，差距衡量的是额外支持项的增量价值。均值接近的规则仍可能保护不同窗口。
 
 \subsection{仅改进门控还有多大空间？}
 MCC5 两种顺序合计出现 9,153 次 G13 错误，其中 8,048 次（87.93\%）的 R1 融合预测与 D5 候选均错误。若利用真实标签从两个判断中择优，离线上限为 86.03\%，G13 为 84.11\%。再加入三个辅助头各自排名第一的预测，理论上限升至 90.64\%。这里使用标签仅为衡量候选覆盖。后续可研究如何在赋予新候选权重之前，仅凭当前与历史输入识别有效的候选。
@@ -352,13 +392,21 @@ MCC5 两种顺序合计出现 9,153 次 G13 错误，其中 8,048 次（87.93\%�
 \subsection{证据的适用范围}
 669,600 次评价对应 4,160 个不同窗口标识。在不同模型、源工况及流顺序间复用同一记录，可以衡量算法的敏感性，但不会增加独立采集的次数。SCARA 的循环补齐可能高估源域泛化表现。MCC5 的工况选择以及转矩极性与类别之间潜在的联系限制了物理解释。人工交错形成的混合流代表一种部署场景，其在实际现场中的出现频率尚不明确。
 
-本文依据已有实验报告进行开发阶段比较。在方法设计过程中曾多次查看目标基准表现，泛化能力需由独立采集验证。G13 评价复用 R1 参数轨迹。\pending{将实时实现与存储输出的重放逐窗核对，报告时延、显存占用和配对预测差异。}
+% Stage 10G-3B, Secs. 2.4 and 21, checks A3--A5.
+\subhead{在线执行与顺序重放} G13 主表成绩来自 R1 更新前输出的按序重放。另一次分支更新实验在相同的 1,920 项任务上实际在线执行全分支更新。验收记录显示，融合端点与 R1 一致，D5 候选及 G13 最终决策分别与历史结果逐窗一致。类别核对无法量化浮点差异。该实验还计算了额外的诊断梯度，整项任务耗时与试点显存记录无法给出五种方法在相同工作量下的单批时延和峰值显存。
+
+方法设计曾多次参考这些基准的表现，泛化能力仍需在独立采集上验证。
 
 \section{结论}
 在混合类别跨工况迁移中，选择性修正融合判断提高了平均召回率。在线基准 R1+D5 在四个评价范围上的均值为 83.60\%。基于历史的规则在顺序重放中达到 83.92\%，同时保留 99.23\% 的原有纠错。主要增益来自机器人正常误报的减少。电压不平衡与局部单类别流仍是难点。MCC5 上两个现有候选的覆盖有限，值得进一步研究候选生成机制。
 
-\section*{数据可用性与致谢}
-HUSTmotor 和 MCC5 见文献\cite{hust,mcc}。\pending{核实机器人和轮轨数据的访问条件、派生预测标识、资助、作者分工与致谢。}
+\section*{数据可用性}
+HUSTmotor 和 MCC5 的数据说明见文献\cite{hust,mcc}。【SCARA 与轮轨数据保管单位、访问条件及申请联系人】【代码及派生预测归档地址、版本与永久标识符】
+
+\section*{资助与致谢}
+\textbf{资助声明}　【资助单位与项目编号，或无外部资助声明】\par
+\textbf{作者贡献}　【作者姓名及分工】\par
+\textbf{致谢}　【协助人员或机构及具体贡献】
 
 
 \appendix[逐方向结果与配对对照]
@@ -433,7 +481,9 @@ R1 与 D5 均错误 & 4,594 & 3,454\\
 \end{tabular*}
 \end{table}
 
-\begin{thebibliography}{13}
+\IEEEtriggeratref{20}
+\begin{thebibliography}{27}
+\sloppy
 \bibitem{hust} C. Zhao, W. Shen, E. Zio, and H. Ma, ``Multimodal unified generalization and translation network for intelligent fault diagnosis under dynamic environments,'' \emph{Eng. Appl. Artif. Intell.}, vol. 162, Art. no. 112559, 2025.
 \bibitem{tent} D. Wang, E. Shelhamer, S. Liu, B. Olshausen, and T. Darrell, ``Tent: Fully test-time adaptation by entropy minimization,'' in \emph{Proc. ICLR}, 2021.
 \bibitem{eata} S. Niu \emph{et al.}, ``Efficient test-time model adaptation without forgetting,'' in \emph{Proc. ICML}, 2022, pp. 16888--16905.
@@ -447,5 +497,19 @@ R1 与 D5 均错误 & 4,594 & 3,454\\
 \bibitem{shot} J. Liang, D. Hu, and J. Feng, ``Do we really need to access the source data? Source hypothesis transfer for unsupervised domain adaptation,'' in \emph{Proc. ICML}, 2020, pp. 6028--6039.
 \bibitem{decision} S. M. Ahmed \emph{et al.}, ``Unsupervised multi-source domain adaptation without access to source data,'' in \emph{Proc. CVPR}, 2021.
 \bibitem{mcc} S. Chen, Z. Liu, C. Li, D. Zou, X. He, and D. Zhou, ``Multi-mode fault diagnosis datasets of three-phase asynchronous motor under variable working conditions,'' \emph{Mendeley Data}, V1, 2026, doi: 10.17632/6s3dggj9mw.1.
+\bibitem{randall} R. B. Randall and J. Antoni, ``Rolling element bearing diagnostics---A tutorial,'' \emph{Mech. Syst. Signal Process.}, vol. 25, no. 2, pp. 485--520, 2011, doi: 10.1016/j.ymssp.2010.07.017.
+\bibitem{smith} W. A. Smith and R. B. Randall, ``Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study,'' \emph{Mech. Syst. Signal Process.}, vols. 64--65, pp. 100--131, 2015, doi: 10.1016/j.ymssp.2015.04.021.
+\bibitem{wdcnn} W. Zhang, G. Peng, C. Li, Y. Chen, and Z. Zhang, ``A new deep learning model for fault diagnosis with good anti-noise and domain adaptation ability on raw vibration signals,'' \emph{Sensors}, vol. 17, no. 2, Art. no. 425, 2017, doi: 10.3390/s17020425.
+\bibitem{lu} W. Lu, B. Liang, Y. Cheng, D. Meng, J. Yang, and T. Zhang, ``Deep model based domain adaptation for fault diagnosis,'' \emph{IEEE Trans. Ind. Electron.}, vol. 64, no. 3, pp. 2296--2305, 2017, doi: 10.1109/TIE.2016.2627020.
+\bibitem{vaf} X. Wang, D. Mao, and X. Li, ``Bearing fault diagnosis based on vibro-acoustic data fusion and 1D-CNN network,'' \emph{Measurement}, vol. 173, Art. no. 108518, 2021, doi: 10.1016/j.measurement.2020.108518.
+\bibitem{current} B. Zhang, H. Li, W. Kong, M. Fu, and J. Ma, ``Early-stage fault diagnosis of motor bearing based on kurtosis weighting and fusion of current--vibration signals,'' \emph{Sensors}, vol. 24, no. 11, Art. no. 3373, 2024, doi: 10.3390/s24113373.
+\bibitem{cotta} Q. Wang, O. Fink, L. Van Gool, and D. Dai, ``Continual test-time domain adaptation,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2022, pp. 7201--7211, doi: 10.1109/CVPR52688.2022.00706.
+\bibitem{note} T. Gong, J. Jeong, T. Kim, Y. Kim, J. Shin, and S.-J. Lee, ``NOTE: Robust continual test-time adaptation against temporal correlation,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022, pp. 27253--27266, doi: 10.52202/068431-1976.
+\bibitem{rotta} L. Yuan, B. Xie, and S. Li, ``Robust test-time adaptation in dynamic scenarios,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2023, pp. 15922--15932, doi: 10.1109/CVPR52729.2023.01528.
+\bibitem{ecotta} J. Song, J. Lee, I. S. Kweon, and S. Choi, ``EcoTTA: Memory-efficient continual test-time adaptation via self-distilled regularization,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2023, pp. 11920--11929, doi: 10.1109/CVPR52729.2023.01147.
+\bibitem{conj} S. Goyal, M. Sun, A. Raghunathan, and J. Z. Kolter, ``Test time adaptation via conjugate pseudo-labels,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022, pp. 6204--6218, doi: 10.52202/068431-0449.
+\bibitem{learn} W. Li, Y. Chen, J. Li, J. Wen, and J. Chen, ``Learn then adapt: A novel test-time adaptation method for cross-domain fault diagnosis of rolling bearings,'' \emph{Electronics}, vol. 13, no. 19, Art. no. 3898, 2024, doi: 10.3390/electronics13193898.
+\bibitem{tian} J. Tian, Y. Yu, H. R. Karimi, F. Gao, and J. Lin, ``A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions,'' \emph{Neural Netw.}, vol. 194, Art. no. 108192, 2026, doi: 10.1016/j.neunet.2025.108192.
+\bibitem{diagconta} B. Chen, J. Li, Q. Li, J. Qian, X. Zhang, C. Shen, and Z. Song, ``DiagConTA: Continual test-time domain adaptation for industrial fault diagnosis under dynamic working conditions,'' \emph{IEEE Trans. Ind. Informat.}, vol. 22, no. 9, pp. 8210--8221, 2026, doi: 10.1109/TII.2026.3691586.
 \end{thebibliography}
 \end{document}
