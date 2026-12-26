@@ -1,0 +1,272 @@
+% 使用 XeLaTeX 编译两次。需要 IEEEtran、Noto Serif CJK SC、Noto Sans CJK SC。
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[no-math]{fontspec}
+\setmainfont{Noto Serif CJK SC}[ItalicFont=Noto Serif CJK SC,BoldItalicFont=Noto Serif CJK SC Bold]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.7pt
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\baselinestretch}{1.13}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1.8em}
+\definecolor{sea}{RGB}{0,104,100}
+\definecolor{teal}{RGB}{0,104,100}
+\definecolor{rust}{RGB}{165,67,18}
+\definecolor{deep}{RGB}{29,72,120}
+\definecolor{navy}{RGB}{29,72,120}
+\newcommand{\pending}[1]{\textcolor{rust}{【待补：#1】}}
+\newcommand{\argm}{\operatorname*{arg\,max}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\tabstyle}{\centering\footnotesize\renewcommand{\arraystretch}{1.10}}
+\newcommand{\lead}[1]{\subhead{#1}}
+\newcommand{\ts}{\tabstyle}
+% Internal provenance: Paper2-TTA dev 5ff9a76b, paper/draft/main.md, sections
+% 5.5 and 6, Tables 12A/B. Prior wheel-rail results are motivation only.
+% The motor design follows the E5 plan and implementation_spec in PR 3,
+% checked against the two P02-MMTTA Drive documents dated 2026-12-22.
+% The paired suffix and branch interventions below are proposed extensions.
+\begin{document}
+\title{转速工况重访下的多模态故障诊断：\\持续测试时适应中的历史状态保留}
+\author{研究方案讨论稿\quad$\cdot$\quad 作者名单待定}
+\markboth{IEEE Transactions 中文研究方案\quad / \quad 2026 年 12 月}{转速工况重访下的多模态持续测试时适应}
+\maketitle
+\begin{abstract}
+轴承在加速和减速过程中可能两次经过同一转速。第二次经过时，在线分类器已经适应了中途的工况。此时诊断准确率的变化既与当前观测有关，也与模型保留的历史状态有关。本文拟研究保留历史状态何时有利于故障诊断，以及这种收益在振动和声学模态之间有何差异。前期轮轨实验中，以 600~r/min 为源工况时，五个训练随机种子下的全流故障宏召回率均有提升。但在升速与降速共同经过的编码器脉冲频率区间内，降速时仅有一个种子取得提升。为估计历史状态的作用，我们将在完全相同的重访批次上比较延续适应状态和恢复源状态两种情形，并逐一干预模态分支，检验统一保留策略是否会丢失有用信息。主要指标为重访区间内的故障宏召回率，另行报告漏报率与误报率。本文给出轮轨台架开发实验和独立电机验证实验的设计，具体适应规则和最终对照方法待定。
+\end{abstract}
+\begin{IEEEkeywords}
+持续测试时适应，故障诊断，多模态感知，工况重访，变转速。
+\end{IEEEkeywords}
+
+\section{研究动机}
+电驱动系统启动后加速，随作业要求变化而减速，随后再次加速。振动传感器和麦克风同时监测这台设备。首次经过某一转速区间时，分类器的在线适应可能提高诊断性能。再次经过时，声学分支可能仍受转速转折点附近噪声的影响，振动分支却可能保留了有用的调整。这就提出了一个实际问题：两个分支应该保留同样多的历史信息吗？
+
+前一项研究关注何时应让传感器提出的竞争类别替代当前窗口的融合诊断。这项决策可以改变输出类别，同时维持原有的参数更新过程。本文关注决定下一次预测的模型状态。两个分类器在转速变化方向反转前可能对每个窗口给出相同判断。若一个保留各分支的调整，另一个清除这些调整，两者在反转后就可能给出不同的诊断。
+
+\begin{table}[!b]
+\caption{前期轮轨实验的故障宏召回率。计算时排除正常类。增益以百分点（pp）计。末列为配对差值为正的训练种子数与总数之比。}
+\label{tab:prior}\ts\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+源转速（r/min） & Frozen（\%） & Tent（\%） & 增益（pp） & 提升\\\midrule
+400 & 88.074 & 99.906 & $+11.832$ & 5/5\\
+600 & 97.797 & 99.558 & $+1.761$ & 5/5\\
+800 & 81.633 & 99.502 & $+17.869$ & 5/5\\
+三源联合 & 100.000 & 99.956 & $-0.044$ & 0/5\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!t]
+\centering\sffamily\footnotesize
+\setlength{\unitlength}{1pt}
+\begin{picture}(249,88)
+\put(0,77){\makebox(249,9)[l]{\textbf{故障宏召回率高于 Frozen 的训练种子数}}}
+\put(0,55){\makebox(86,12)[l]{完整目标流}}
+\put(0,35){\makebox(86,12)[l]{首次升速}}
+\put(0,15){\makebox(86,12)[l]{随后降速}}
+\multiput(88,55)(25,0){5}{\color{teal}\rule{22pt}{11pt}}
+\multiput(88,35)(25,0){5}{\color{black!14}\rule{22pt}{11pt}}
+\multiput(113,15)(25,0){4}{\color{black!14}\rule{22pt}{11pt}}
+\put(88,15){\color{teal}\rule{22pt}{11pt}}
+\put(219,55){\makebox(27,12){\textbf{5/5}}}
+\put(219,35){\makebox(27,12){\textbf{0/5}}}
+\put(219,15){\makebox(27,12){\textbf{1/5}}}
+\put(0,0){\scriptsize 色块仅表示数量，各行的相同位置不对应特定种子。}
+\end{picture}
+\caption{以 600~r/min 为源工况的前期结果。全流共 10,560 窗。后两行取升降速共同经过的编码器脉冲频率区间 5,890--6,872~Hz，分别含 1,328 和 2,480 窗。灰色表示持平或下降。三行的观测范围不同。}
+\label{fig:prior}
+\end{figure}
+
+\subsection{前期证据的含义}
+表~\ref{tab:prior} 汇总了由 22 条变速记录构造的受控混合流结果。分别使用三个单转速源工况时，Tent\cite{tent} 的平均增益均为正。然而，每个单转速设置下的五个模型都至少有一个类别的召回率下降。以 800~r/min 为源工况时，故障类型混淆率从 19.438\% 降至 0.227\%，故障被判为正常的比例却从 0 升至 0.253\%。新增的 97 次漏报涉及 38 个不同窗口。若将每次预测都计为一次独立物理事件，就会高估证据量。
+
+图~\ref{fig:prior} 进一步说明了单独考察重访过程的必要性。全流性能提升时，在升降速共同经过的区间内，仍可能只有少数模型取得改善。即使限定转速，观测信号、类别比例和适应历史也可能不同。800~r/min 源工况下的 97 次新增漏报中，仅 21 次出现在该共同区间。因此，分析局部区间时仍需同时报告全流结果。
+
+\section{相关工作与研究缺口}
+\subsection{持续适应与工况重访}
+Tent 估计当前批统计量，并通过最小化预测熵更新归一化参数\cite{tent}。CoTTA 通过教师模型平均与随机恢复抑制误差累积\cite{cotta}。NOTE 研究样本间的时间依赖，并按预测类别进行均衡采样\cite{note}。ReservoirTTA 将样本路由到专门模型，以应对持续演化和重复出现的域\cite{res}。已有研究涉及工况复现与状态保留。本文要进一步回答，在相同的机械设备重访观测上，保留某一传感器分支的历史状态能带来多大收益？
+
+\subsection{变工况下的机械故障诊断}
+Tian 等\cite{tian} 将类别均衡采样、正负学习和师生模型对齐用于机械在线诊断。DiagConTA\cite{diag} 研究连续工业域上的适应。Han 等\cite{han} 分阶段更新诊断模块和特征提取模块。这些工作为持续诊断提供了依据。相比依次切换稳态工况，实测连续变速过程有一项重要特点：模型可能尚未稳定就重返某一转速区间，且两次经过时的负载、温度或转速变化率可能各不相同。
+
+\subsection{模态可靠性与状态保留}
+READ\cite{read} 在模态可靠性存在偏差时调整模态间交互。DASP\cite{dasp} 将稳定成分和可塑成分分离，对不同模态实施非对称适应。当前准确的分支仍可能因舍弃一次历史更新而获益，当前较弱的分支也可能已通过适应变得更有用。仅凭当前置信度或单分支得分，难以量化其历史状态对融合决策的价值。
+
+\begin{table}[!t]
+\caption{拟研究的三个问题及相应的证据要求。各项比较均为实验计划。}
+\label{tab:rq}\ts
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}p{.19\columnwidth}p{.375\columnwidth}p{.37\columnwidth}@{}}
+\toprule
+研究问题 & 配对比较 & 要回答的问题\\\midrule
+RQ1 历史 & 对相同重访批次，比较延续全部状态和恢复源状态 & 此前经历的工况是否有助于后续诊断？\\[3pt]
+RQ2 模态 & 其他状态固定，比较保留和清除一个分支的历史 & 各传感器的历史状态价值是否不同？\\[3pt]
+RQ3 策略 & 在相同成本与信息权限下，比较选择性和统一保留 & 能否利用这种差异改善新采集过程中的诊断？\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{研究缺口的界定}
+我们需要配对估计各传感器的历史状态对重访诊断的贡献，并在无标签条件下判断贡献为正还是为负。表~\ref{tab:rq} 给出了相应的比较。如果保留两路状态始终有益，且各分支收益一致，采用选择性保留的依据就会减弱。
+
+\begin{figure*}[!t]
+\centering\sffamily\footnotesize
+\setlength{\unitlength}{1pt}
+\begin{picture}(508,132)
+\put(0,119){\textbf{(a) 多次经过同一转速区间}}
+\put(251,119){\textbf{(b) 改变继承的状态，各组输入保持一致}}
+\put(19,52){\color{teal!12}\rule{208pt}{16pt}}
+\put(19,18){\vector(1,0){211}}\put(19,18){\vector(0,1){87}}
+\put(6,33){\rotatebox{90}{转速代理量}}
+\put(24,24){\color{navy}\linethickness{1.15pt}\line(1,1){72}}
+\put(96,96){\color{navy}\linethickness{1.15pt}\line(1,-1){66}}
+\put(162,30){\color{navy}\linethickness{1.15pt}\line(1,1){60}}
+\put(60,60){\color{teal}\circle*{5}}\put(132,60){\color{rust}\circle*{5}}\put(192,60){\color{teal}\circle*{5}}
+\put(20,74){\textcolor{teal}{首次进入}}\put(140,73){\textcolor{rust}{首次重访}}
+\put(182,42){\textcolor{teal}{再次重访}}
+\put(118,1){\makebox(112,10)[r]{采集时间}}
+\put(251,62){\color{navy}\framebox(55,30){\shortstack{相同的\\前序批次}}}
+\put(306,77){\line(1,0){10}}\put(316,39){\line(0,1){55}}
+\put(316,94){\vector(1,0){14}}\put(316,66){\vector(1,0){14}}\put(316,39){\vector(1,0){14}}
+\put(330,84){\color{teal}\framebox(90,20){保留两路状态}}
+\put(330,56){\color{rust}\framebox(90,20){恢复两路源状态}}
+\put(330,29){\color{navy}\framebox(90,20){恢复一路源状态}}
+\put(420,94){\vector(1,0){17}}\put(420,66){\vector(1,0){17}}\put(420,39){\vector(1,0){17}}
+\put(437,29){\framebox(70,75){\shortstack{输入相同的\\重访批次\\[5pt]配对比较\\预测结果}}}
+\put(251,5){\scriptsize 仅供离线评价。部署时，适应器无法获知重访时刻。}
+\end{picture}
+\caption{拟开展的历史状态干预实验。曲线表示访问顺序，高度和历时仅为示意。阴影区间在评分前固定。评价程序在指定边界复制前序状态，只改变预先指定的部分，随后向各副本输入相同的批次。每个副本对每批数据仅处理一次。}
+\label{fig:fork}
+\end{figure*}
+
+\section{问题设定}
+\subsection{源域训练与部署阶段的信息权限}
+每个源域样本包含时间对齐的多模态时域信号 $x=(x^1,\ldots,x^M)$ 及设备状态 $y$。同一台架的类别集合固定。模型使用有标签的稳态记录训练，依据源域开发集选取检查点。先划分采集记录再切窗，各通道均值与标准差只在源域训练集上拟合。部署时，模型加载该检查点及固定的预处理参数。
+
+在时刻 $t$，适应器只能看到当前无标签批次 $X_t$ 和此前状态 $S_{t-1}$。前向传播可使用当前批统计量。在本批的任何梯度更新之前，先保存预测：
+\begin{equation}
+ \widehat Y_t=f(X_t;S_{t-1}),\qquad
+ S_t=\mathcal U(S_{t-1},X_t).
+ \label{eq:online}
+\end{equation}
+其中 $\mathcal U$ 表示待确定的更新规则。每个允许更新的批次最多执行一次优化，不留存目标窗口用于再训练。首批从源状态开始。转速变化方向反转和工况重访时，模型继续传递状态，在独立目标流之间重置。因果顺序以批次为单位。
+
+适应器无法访问源样本、真实标签、记录身份、转速、轨迹边界、未来批次或全流统计量。只有评价程序可以将已固定的预测与设备状态和编码器轨迹关联。因此，依赖已知重访时刻触发的诊断性干预仅用于离线比较。
+
+\subsection{重访的定义}
+通过外部编码器测量转速代理量 $v$。在评分前固定互不重叠的区间、最短离开时长及最短停留时长。一次重访须依次满足首次进入、持续离开和再次进入同一区间三个条件。跨越区间边缘的窗口计入全流，并单独标记为边界窗口。转速变化方向反转与重访是两个事件。方向反转后，设备可能尚未回到先前经过的区间。
+
+混合重放时，评价程序先在每次独立运行内部标注各次访问，将阶段边界映射到下一个完整批次，仅对指定窗口评分。第二次升速还可用于比较两次同向经过该区间的情况。
+
+\section{研究设计}
+\subsection{轮轨台架开发实验}
+现有台架的负载为 1.6~kN，包含正常、外圈故障、内圈故障和滚动体故障四种状态。主要输入为三轴加速度和麦克风声信号，采样频率为 32,768~Hz。每个无重叠窗口含 2,048 个采样点，时长 62.5~ms。保留三个单转速源设置，并以三源联合作为性能上限参照。
+
+
+
+历史重放依据窗口起始时间、类别和记录后缀交错编排，保留每条记录的内部顺序。新实验还将预先固定与类别无关的匿名并列排序规则，在相同窗口上比较两种排列。单记录流将用于检验局部类别持续出现的影响。交错顺序无法代表同一轴承上各类故障的真实发生时间顺序。
+
+每条参考流共 660 批，每批 16 窗，提供 659 次更新机会。末批仅预测。在使用这些材料分析机制前，将复核源域与目标域文件重叠、重复信号片段、编码器对齐及流顺序。轴转速标定完成前，编码器脉冲频率仍以 Hz 报告。
+
+\lead{第三模态的纳入条件} 采样频率为 16,384~Hz 的电信号在同一段 62.5~ms 内可提供 1,024 个采样点。纳入前需确认信号的物理含义、时钟对齐及覆盖范围。两种输入组合分别训练源模型，并在相同的有效时间戳上评价。将每个适应模型与自身的冻结版本配对，可区分适应带来的增益与源模型起点的差异。
+
+\subsection{独立的 HUSTmotor 实验}
+拟用三轴振动与声学信号识别六种电机状态。表~\ref{tab:motor} 中 HUSTmotor 变速方案采用驱动指令频率。台架兼容性确认后，F2 可使用现有稳态工况。其余各组还需独立采集 15~Hz 稳态数据。若用变速段窗口代替，将破坏数据划分的独立性。
+
+\begin{table}[!t]
+\caption{拟开展的电机实验。每行给出一组稳态源工况与两个变速方向，均以驱动指令频率（Hz）表示。}
+\label{tab:motor}\ts
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+实验 & 稳态源工况 & 升速 & 降速\\\midrule
+范围内 F1 & 5, 10, 15 & $5\to15$ & $15\to5$\\
+范围内 F2 & 5, 10, 20 & $5\to20$ & $20\to5$\\
+范围内 F3 & 5, 15, 20 & $5\to20$ & $20\to5$\\
+范围内 F4 & 10, 15, 20 & $10\to20$ & $20\to10$\\
+范围外 & 5, 10, 15 & $15\to20$ & $20\to15$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+现有方案对每个方向分别初始化。重访实验拟从 F2 开始，连续采集“升速—降速—升速”及其镜像“降速—升速—降速”轨迹。若拼接独立的变速记录，模型状态历史的作用就会与采集过程的变化混杂。
+
+单独的外推实验将 20~Hz 数据排除在源模型拟合与选择之外。仅当窗口内最低轴转速高于实测源域上界与预设容差之和时，该窗口才满足外推条件。缺少标定时，只能评价驱动指令范围上的外推。
+
+\subsection{历史状态的配对干预}
+如图~\ref{fig:fork} 所示，诊断性实验从重访后的第一个完整批次开始。处理完相同的前序批次后，复制完整模型、优化器和持久统计量。各副本接收相同的后续窗口、批次和更新安排。一个副本保留全部状态，另一个恢复源模型并清空全部适应状态。两者使用相同的当前批归一化过程。配对差值估计这一归一化条件下前序经历带来的代价或收益。全程冻结的分类器回答的是另一个问题。
+
+分支状态包括可变参数、持久缓冲区、优化器的矩估计及计数器。干预时固定共享状态，并记录无法独立拆分的优化器状态。重访后的首批预测反映即时影响，后续预测还包含干预后继续学习的影响。
+
+设 $\mathcal M$ 为传感器索引集合。对于第 $e$ 次重访，保留分支集合 $A\subseteq\mathcal M$ 的历史，将其余分支恢复到源状态，并在干预边界保持共享状态原值。将此时的故障宏召回率记作 $R_e(A)$，保留分支 $m$ 历史的条件价值为
+\begin{equation}
+ V_{e,m}=R_e(\mathcal M)-R_e(\mathcal M\setminus\{m\}).
+ \label{eq:value}
+\end{equation}
+若该值为负，清除该分支历史在此情形下更有利。对于两个分支，其交互项为
+\begin{equation}
+ I_e=R_e(\{1,2\})-R_e(\{1\})-R_e(\{2\})+R_e(\varnothing).
+\end{equation}
+这里的空集仍保留共享状态，而完全恢复源状态时也会清除共享状态。对于三模态，首先分别估计每次去掉一个分支历史的三组差值。若需估计全部交互作用，须覆盖八个子集。仅在所有适应轨迹完成后，才将真实标签用于上述分析。
+
+\lead{示例} 假定重访后的首个完整批次是第 101 批。评价程序在第 100 批结束后复制状态。振动分支干预将该编码器的可适应参数及优化器状态恢复到初始值，保留已适应的声学分支和融合头。两个副本先对相同的 16 窗进行预测，再各自更新。若恢复振动分支纠正了一次滚动体故障误判，记录一次纠错。若同时把一次原本正确的内圈故障判为正常，记录一次新增漏报。此时正确数净变化为零，但两种变化的实际后果不同。该示例仅说明计数规则。
+
+\section{评价指标与判断标准}
+\subsection{主要指标和对照}
+给定预先指定的故障类别集合 $\mathcal F$，重访窗口上的主要指标为
+\begin{equation}
+ R_{\rm fault}=\frac{1}{|\mathcal F|}\sum_{c\in\mathcal F}
+ \frac{N_{c\rightarrow c}}{N_c}.
+\end{equation}
+其中，$N_c$ 为真实类别为 $c$ 的窗口数，$N_{c\rightarrow c}$ 为其中正确识别的次数。在配对采集块内汇总指定窗口。若缺少任何必需类别，则报告计数，宏召回率记为未定义。同时报告全流故障宏召回率和全类宏召回率。
+
+漏报率和故障类型混淆率以真实故障窗口为分母，误报率以正常窗口为分母。分别在重访首批、随后固定时段和整个重访区间统计配对纠错与新增错误，并以转速和时长匹配的首次经过结果作为参照。
+
+\subsection{何时值得选择性保留？}
+首先检验延续全部状态是否有益，再在同一采集块内比较各分支的历史价值。事后使用标签选择最优状态组合可给出性能上限。可部署的规则应比统一策略取得更高的重访召回率，同时满足预设的漏报及全流性能损失限制。独立评价前将确定这些限制和有实际意义的最小增益。若收益仅在一种排列下出现，将明确报告其对顺序的依赖。
+
+\subsection{区分重访效应与一般模型漂移}
+任意长流的后期都可能受益于重置。我们将另在非重访时刻执行重置，尽可能匹配更新次数、各类样本数及转速。另一对照只清除优化器的矩估计。每次重访都重新复制未经中断的原始轨迹，避免多次诊断性干预相互影响。只有实际部署策略在各次访问间继承自身决策产生的状态。
+
+\subsection{重复单位与不确定性}
+按采集记录、批次、检查点和训练种子配对。在每个物理采集块内先平均五个训练种子，再对独立采集块等权汇总。共享同一次运行、安装或采集会话的多次访问归入同一组。若独立采集块充足，则按块进行自助重采样；否则报告配对变化及描述性范围。
+
+\begin{table}[!t]
+\caption{拟报告的配对结果。差值单位为百分点（pp），数值均待新实验获得，召回率差值为正表示前一条件更优。}
+\label{tab:plan}\ts
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{.407\columnwidth}rrr@{}}
+\toprule
+配对条件 & 重访召回 & 全流召回 & 漏报率\\
+ & $\Delta$ pp & $\Delta$ pp & $\Delta$ pp\\\midrule
+重访时延续与全部恢复 & 待测 & 待测 & 待测\\
+保留与清除振动历史 & 待测 & 待测 & 待测\\
+保留与清除声学历史 & 待测 & 待测 & 待测\\
+保留与清除电信号历史$^{*}$ & 待测 & 待测 & 待测\\
+选择性与统一保留 & 待测 & 待测 & 待测\\\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright $^{*}$仅在电信号通过核验后纳入。前四行用于诊断性干预，末行评价可部署策略。计算全流指标时，两组各计入一次相同的前序批次。
+\end{table}
+
+\section{待定的方法与基线}
+\lead{拟议方法} \pending{明确历史状态失效的判据、保留规则、涉及的参数及优化目标。} 同一规则需在式（\ref{eq:online}）的约束下适用于双模态和三模态。
+
+\lead{对照基线} \pending{选择参考实现，固定配置，统一数据访问权限、预测时点和计算成本。} 表~\ref{tab:plan} 预留新实验的对照结果。
+
+\lead{验证计划} \pending{核实传感器标定和对齐，在先导实验后确定重复次数、变速斜率和重访判据。} 确认性实验需使用独立数据。
+
+\section{结论}
+当设备重返熟悉的转速区间时，哪些传感器分支的调整经历工况变化后依然有效？本研究拟在相同输入上改变继承的模型状态，测量保留各分支历史的收益。实际应用价值取决于能否在独立运行中，仅凭无标签目标数据判断哪些状态值得保留。
+
+\begin{thebibliography}{9}
+\bibitem{tent} D. Wang, E. Shelhamer, S. Liu, B. Olshausen, and T. Darrell, ``Tent: Fully test-time adaptation by entropy minimization,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{cotta} Q. Wang, O. Fink, L. Van Gool, and D. Dai, ``Continual test-time domain adaptation,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{note} T. Gong \emph{et al.}, ``NOTE: Robust continual test-time adaptation against temporal correlation,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022.
+\bibitem{res} G. Vray \emph{et al.}, ``ReservoirTTA: Prolonged test-time adaptation for evolving and recurring domains,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 38, 2025.
+\bibitem{tian} J. Tian, Y. Yu, H. R. Karimi, F. Gao, and J. Lin, ``A continual test-time domain adaptation method for online machinery fault diagnosis under dynamic operating conditions,'' \emph{Neural Netw.}, 2026, doi: 10.1016/j.neunet.2025.108192.
+\bibitem{diag} B. Chen \emph{et al.}, ``DiagConTA: Continual test-time domain adaptation for industrial fault diagnosis under dynamic working conditions,'' \emph{IEEE Trans. Ind. Informat.}, 2026, doi: 10.1109/TII.2026.3691586.
+\bibitem{han} P. Han, Z. Liu, J. Liu, and X. He, ``Dual-stage dynamic adaptation for fault diagnosis with time-varying operating conditions,'' \emph{IEEE/ASME Trans. Mechatronics}, 2026, doi: 10.1109/TMECH.2026.3698965.
+\bibitem{read} M. Yang, Y. Li, C. Zhang, P. Hu, and X. Peng, ``Test-time adaptation against multi-modal reliability bias,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{dasp} Y. He, Z. Guo, and T. Jin, ``Decoupling stability and plasticity for multi-modal test-time adaptation,'' in \emph{Proc. CVPR}, 2026.
+\end{thebibliography}
+\end{document}
