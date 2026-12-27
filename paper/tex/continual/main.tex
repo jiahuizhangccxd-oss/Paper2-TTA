@@ -27,7 +27,7 @@ Continual test-time adaptation, fault diagnosis, multimodal sensing, recurrent o
 \section{Motivation}
 \IEEEPARstart{A}{n} electric drive accelerates, slows under a changed duty cycle, and accelerates again. A vibration sensor and a microphone observe the same machine. On the first pass through an operating range, adapting the classifier may improve diagnosis. On the return pass, its acoustic branch may still reflect noise encountered near the turning point. Its vibration branch may have retained a useful adjustment. These two possibilities lead to a practical question: should the classifier keep the same amount of history in both branches?
 
-Our preceding study asked when a competing sensor prediction should replace a fused diagnosis on the current window. That decision can change the reported class while leaving the next model update intact. Here the object of study is the state that generates the next prediction. Two classifiers can agree on every window before a reversal yet behave differently afterward if one retains its branch adjustments and the other clears them.
+Our preceding study, CPER-TTA (R08+C8), considered a fixed target condition. Class-pair review can change the reported diagnosis without changing the next model update. Each transfer started independently, leaving open which branch states should persist across changes of condition. Here the object of study is the state that generates the next prediction. Two classifiers can agree on every window before a reversal yet behave differently afterward if one retains its branch adjustments and the other clears them.
 
 \begin{table}[!t]
 \caption{Motivating evidence from an earlier wheel--rail study. Fault macro recall excludes the normal class. The final column counts training seeds with a positive paired difference.}
@@ -157,6 +157,8 @@ Each reference stream contains 660 batches of 16 windows with 659 update opportu
 \subsection{Independent HUSTmotor study}
 We propose to pair triaxial vibration and sound for six motor states. The HUSTmotor ramp plan in Table~\ref{tab:motor} uses drive commands. F2 uses available static settings, subject to rig compatibility. Other rows require independent 15-Hz static data. Substituting ramp windows would compromise the split.
 
+Following the E5-A source splits, we plan to sample both modalities synchronously at 25.6~kHz and align 2,048-sample windows (80~ms) within each run. The primary analysis includes only quality-checked windows wholly inside a ramp. We will average recall over the five fault classes, excluding the healthy class. We will report the four folds by direction and evaluate extrapolation (E5-B) separately.
+
 \begin{table}[!t]
 \caption{Planned motor experiments. Each row denotes a source combination and two ramp directions. All entries are drive commands in Hz.}
 \label{tab:motor}\ts
@@ -178,14 +180,21 @@ The separate extrapolation study excludes 20-Hz data from source fitting and sel
 \subsection{Matched history interventions}
 Fig.~\ref{fig:fork} defines a diagnostic experiment at the first complete batch of a return. We copy the full model, optimizer and persistent statistics after the same prefix. Each copy sees the same future window IDs, batches and update schedule. One retains all state. Another restores the source model and clears all adaptation state. Both use the same current-batch normalization procedure. The paired difference estimates the cost or benefit of the prefix under that procedure. A permanently frozen classifier answers a different question.
 
-Branch state includes mutable parameters, persistent buffers, optimizer moments and counters. We hold shared state fixed at the intervention and document any inseparable optimizer state. The first returning prediction measures the immediate effect. Subsequent predictions include learning after the intervention.
+If the update rule changes only shared layers, no branch state can be intervened on. In that case we will report only the overall history effect. Branch state includes mutable parameters, persistent buffers, optimizer moments and counters. We hold shared state fixed at the intervention and document any inseparable optimizer state. The first returning prediction measures the immediate effect. Subsequent predictions include learning after the intervention.
 
 Let $\mathcal M$ index the sensors. Let $R_e(A)$ be fault macro recall on return episode $e$ with history kept for branches $A\subseteq\mathcal M$, all other branches restored, and shared state held at its carried value at the boundary. The conditional value of keeping branch $m$ is
 \begin{equation}
  V_{e,m}=R_e(\mathcal M)-R_e(\mathcal M\setminus\{m\}).
  \label{eq:value}
 \end{equation}
-A negative value favors clearing that branch in this context. For two branches the interaction is
+A negative value favors clearing that branch in this context. 
+Let $R_e^{\rm src}$ denote recall after a full reset. On identical windows, define
+\begin{equation}
+ D_e=R_e(\mathcal M)-R_e^{\rm src},\qquad
+ B_e=V_{e,\mathrm{vib}}-V_{e,\mathrm{aco}} .
+ \label{eq:contrasts}
+\end{equation}
+By (\ref{eq:value}) and (\ref{eq:contrasts}), $D_e>0$ can coexist with a negative conditional value for one branch. The contrast $B_e$ measures asymmetry. If both values are positive, an asymmetry alone gives no reason to clear either branch. For two branches the interaction is
 \begin{equation}
  I_e=R_e(\{1,2\})-R_e(\{1\})-R_e(\{2\})+R_e(\varnothing).
 \end{equation}
@@ -208,7 +217,7 @@ Misses and type confusions use true faults as the denominator. False alarms use 
 We first test whether carrying the full state helps, then compare branch values within blocks. A hindsight choice based on labels provides an upper bound. A deployable rule must improve return recall over a uniform policy while meeting prespecified limits on missed faults and whole-stream loss. We will set these limits and the minimum relevant gain before independent evaluation. Benefits confined to one ordering will be reported as order dependent.
 
 \subsection{Separating recurrence from generic model drift}
-A reset may help late in any stream. We will test resets away from returns, matching update count, class support and speed where possible. A separate control clears optimizer moments alone. For each return we copy the uninterrupted trajectory afresh to avoid compounding diagnostic interventions. Only the deployed policy inherits its own decisions across visits.
+A reset may help late in any stream. We will test resets away from returns, matching update count, class support and speed where possible. A separate control clears optimizer moments alone. Similar reset gains at matched return and nonreturn times would favor a general drift explanation. For each return we copy the uninterrupted trajectory afresh to avoid compounding diagnostic interventions. Only the deployed policy inherits its own decisions across visits.
 
 \subsection{Replication unit and uncertainty}
 We pair by recording, batch, checkpoint and seed. We average five training seeds within a physical block, then weight independent blocks equally. Visits sharing a run, mounting or session remain grouped. With sufficient independent blocks we will bootstrap by block. Otherwise we will show paired changes and descriptive ranges.
