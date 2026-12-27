@@ -1,54 +1,402 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 297" width="1040" height="297">
-<rect x="0" y="0" width="1040" height="297" fill="#ffffff" rx="0"/>
-<text x="6" y="25" font-size="19" text-anchor="start" font-family="Liberation Sans" font-weight="700" fill="#163450">(a)  Modality rankings reverse</text>
-<text x="6" y="54" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#405c72">Recall gap, vibration − electrical (pp)</text>
-<path d="M6,68 L349,68" fill="none" stroke="#9eb7c8" stroke-width="1.3"/>
-<path d="M357,5 L357,290" fill="none" stroke="#B6C9D4" stroke-width="1.2"/>
-<text x="373" y="25" font-size="19" text-anchor="start" font-family="Liberation Sans" font-weight="700" fill="#163450">(b)  Mean and class recall diverge</text>
-<text x="373" y="54" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#405c72">Tent − frozen at 3 → 0 kg (pp)</text>
-<path d="M373,68 L676,68" fill="none" stroke="#9eb7c8" stroke-width="1.3"/>
-<path d="M685,5 L685,290" fill="none" stroke="#B6C9D4" stroke-width="1.2"/>
-<text x="701" y="25" font-size="19" text-anchor="start" font-family="Liberation Sans" font-weight="700" fill="#163450">(c)  Where do new errors go?</text>
-<text x="701" y="54" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#405c72">New errors on screw-nut jams</text>
-<path d="M701,68 L1034,68" fill="none" stroke="#9eb7c8" stroke-width="1.3"/>
-<text x="6" y="110" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#163450">Spline</text>
-<text x="85" y="110" font-size="16" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">3 → 0</text>
-<rect x="195" y="96" width="78.0" height="16" fill="#006E68" rx="0"/>
-<text x="347" y="110" font-size="16" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#006E68">+100.00</text>
-<text x="6" y="152" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#163450">Screw</text>
-<text x="85" y="152" font-size="16" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">3 → 0</text>
-<rect x="117.0" y="138" width="78.0" height="16" fill="#AA4118" rx="0"/>
-<text x="347" y="152" font-size="16" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#AA4118">−100.00</text>
-<text x="6" y="194" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#163450">Spline</text>
-<text x="85" y="194" font-size="16" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">0 → 3</text>
-<rect x="151.5696" y="180" width="43.4304" height="16" fill="#AA4118" rx="0"/>
-<text x="347" y="194" font-size="16" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#AA4118">−55.68</text>
-<text x="6" y="236" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#163450">Screw</text>
-<text x="85" y="236" font-size="16" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">9 → 6</text>
-<rect x="195" y="222" width="77.4384" height="16" fill="#006E68" rx="0"/>
-<text x="347" y="236" font-size="16" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#006E68">+99.28</text>
-<path d="M195,82 L195,253" fill="none" stroke="#547085" stroke-width="1.4"/>
-<path d="M560,82 L560,253" fill="none" stroke="#547085" stroke-width="1.4"/>
-<text x="117" y="278" font-size="15" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">−100</text>
-<text x="195" y="278" font-size="15" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">0</text>
-<text x="273" y="278" font-size="15" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">100</text>
-<text x="491" y="278" font-size="15" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">−60</text>
-<text x="560" y="278" font-size="15" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">0</text>
-<text x="629" y="278" font-size="15" text-anchor="middle" font-family="Liberation Sans" font-weight="400" fill="#405c72">60</text>
-<text x="373" y="129" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#163450">Macro recall</text>
-<rect x="560" y="115" width="35.489" height="16" fill="#006E68" rx="0"/>
-<text x="674" y="129" font-size="16" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#006E68">+30.86</text>
-<text x="373" y="212" font-size="16" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#163450">Screw jam</text>
-<rect x="502.224" y="198" width="57.775999999999996" height="16" fill="#AA4118" rx="0"/>
-<text x="674" y="212" font-size="16" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#AA4118">−50.24</text>
-<text x="703" y="111" font-size="34" text-anchor="start" font-family="Liberation Sans" font-weight="700" fill="#AA4118">636 / 638</text>
-<text x="1030" y="110" font-size="23" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#AA4118">99.69%</text>
-<text x="703" y="142" font-size="18" text-anchor="start" font-family="Liberation Sans" font-weight="700" fill="#163450">classified as spline-nut jams</text>
-<path d="M704,162 L1030,162" fill="none" stroke="#b0c5ce" stroke-width="1.2"/>
-<text x="703" y="194" font-size="17" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#405c72">Missing ball</text>
-<text x="1030" y="194" font-size="18" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#163450">2</text>
-<text x="703" y="229" font-size="17" text-anchor="start" font-family="Liberation Sans" font-weight="400" fill="#405c72">Normal (miss)</text>
-<text x="1030" y="229" font-size="18" text-anchor="end" font-family="Liberation Sans" font-weight="700" fill="#163450">0</text>
-<rect x="703" y="251" width="327" height="39" fill="#EBF2FA" rx="3"/>
-<text x="866" y="277" font-size="16" text-anchor="middle" font-family="Liberation Sans" font-weight="700" fill="#163450">10 corrected, 628 net additional errors</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="180mm" height="86.6mm" viewBox="0 0 1800 866" stroke-linecap="round" stroke-linejoin="round">
+<title>From modality heterogeneity to fault-specific errors</title><desc>Frozen HUSTmotor recall gaps and paired SCARA mixed-stream results. Bar lengths use unrounded counts or the reported differences in percentage points.</desc>
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#d9e7f0"/>
+<stop offset="0.25" stop-color="#8ba7b9"/>
+<stop offset="0.5" stop-color="#b9d3e3"/>
+<stop offset="0.75" stop-color="#658398"/>
+<stop offset="1.0" stop-color="#3b5b71"/>
+</linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#657c8b"/>
+<stop offset="0.3333333333333333" stop-color="#eaf3f8"/>
+<stop offset="0.6666666666666666" stop-color="#bacad3"/>
+<stop offset="1.0" stop-color="#8197a7"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#eaf4fb"/>
+<stop offset="0.5" stop-color="#a5c0d3"/>
+<stop offset="1.0" stop-color="#68889f"/>
+</linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#f9fcfe"/>
+<stop offset="1.0" stop-color="#edf3f8"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="1800" height="866" rx="0" fill="#fff" stroke="none" stroke-width="1.5" />
+<g inkscape:label="(a) Class-wise Modality Heterogeneity" inkscape:groupmode="layer" transform="translate(10 0)">
+<rect x="0" y="10" width="540" height="711" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
+<path d="M1 88V25Q1 11 15 11H525Q539 11 539 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0"/>
+<text x="270.0" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(a) Class-wise Modality Heterogeneity</text>
+<text x="270.0" y="72" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#132634">How does modality preference vary across faults?</text>
+<path d="M18 369L522 369" fill="none" stroke="#c5d2db" stroke-width="1.6"/>
+<text x="270" y="119" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#132634">Multimodal Industrial Sensing</text>
+<g inkscape:label="Motor and instrumented shaft" transform="translate(9 162) scale(0.885)">
+<path d="M8 143L77 118L314 143V154L243 192L8 163Z" fill="#849cac" stroke="#304e63" stroke-width="1.5"/>
+<path d="M8 143L76 113L314 143L243 180Z" fill="#d7e5ed" stroke="#304e63" stroke-width="1.5"/>
+<path d="M243 180L243 191" fill="none" stroke="#304e63" stroke-width="1.6"/>
+<path d="M28 144L72 126L208 139L171 162Z" fill="#afc4d0" stroke="#304e63" stroke-width="0"/>
+<g inkscape:label="Anchor foot" transform="translate(56 109)">
+<path d="M0 11L26 0L128 13V22L112 30L0 18Z" fill="#708da2" stroke="#304e63" stroke-width="1.5"/>
+<path d="M0 11L16 1L128 13L112 22Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="10" cy="11.0" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M8.596 12.0L11.404 10.0" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="99" cy="19.9" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M97.596 20.9L100.404 18.9" fill="none" stroke="#304e63" stroke-width="0.9"/>
+</g>
+<g inkscape:label="Anchor foot" transform="translate(30 126)">
+<path d="M0 11L26 0L128 13V22L112 30L0 18Z" fill="#708da2" stroke="#304e63" stroke-width="1.5"/>
+<path d="M0 11L16 1L128 13L112 22Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="10" cy="11.0" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M8.596 12.0L11.404 10.0" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="99" cy="19.9" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M97.596 20.9L100.404 18.9" fill="none" stroke="#304e63" stroke-width="0.9"/>
+</g>
+<path d="M54 23C4 16 -3 123 46 128L102 133L112 29Z" fill="url(#shell)" stroke="#304e63" stroke-width="1.5"/>
+<path d="M48 23C3 26 1 122 47 129" fill="none" stroke="#304e63" stroke-width="1.2"/>
+<path d="M54 23C9 26 7 122 53 129" fill="none" stroke="#304e63" stroke-width="1.2"/>
+<path d="M60 23C15 26 13 122 59 129" fill="none" stroke="#304e63" stroke-width="1.2"/>
+<path d="M64 24L159 35C201 44 197 144 155 140L56 129C19 124 23 23 64 24Z" fill="url(#shell)" stroke="#304e63" stroke-width="1.5"/>
+<g inkscape:label="Cooling fin" transform="translate(58.32 25.83)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(53.00 28.92)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(48.13 34.16)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(43.94 41.31)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(40.62 50.04)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(38.32 59.96)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(37.15 70.60)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(37.15 81.50)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(38.34 92.14)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(40.65 102.05)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(43.98 110.76)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(48.17 117.90)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(53.05 123.12)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<g inkscape:label="Cooling fin" transform="translate(58.38 126.19)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15"/>
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2"/>
+</g>
+<ellipse cx="158" cy="87" rx="31" ry="52" fill="url(#rim)" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="165" cy="88" rx="31" ry="52" fill="url(#rim)" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="171" cy="89" rx="31" ry="52" fill="url(#rim)" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="174" cy="89" rx="25" ry="44" fill="#b0c8d8" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="179" cy="89" rx="15" ry="25" fill="url(#shell)" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="183" cy="89" rx="11" ry="18" fill="#cbdfea" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="164" cy="48" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M162.752 49L165.248 47" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="193" cy="65" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M191.752 66L194.248 64" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="162" cy="130" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M160.752 131L163.248 129" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="192" cy="114" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M190.752 115L193.248 113" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<path d="M52 55L63 47L112 52L112 101L100 112L51 105Z" fill="#7799b2" stroke="#304e63" stroke-width="1.5"/>
+<path d="M52 55L63 47L112 52L100 60Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5"/>
+<path d="M52 55L100 60L100 112L51 105Z" fill="url(#rim)" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="57" cy="60" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M56.012 61L57.988 59" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="94" cy="65" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M93.012 66L94.988 64" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="57" cy="100" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M56.012 101L57.988 99" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="94" cy="106" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M93.012 107L94.988 105" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<path d="M79 25L103 28L102 32L79 30Z" fill="#99b4c8" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="91" cy="19" rx="8" ry="9" fill="#cbdfea" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="91" cy="19" rx="4" ry="5" fill="#fff" stroke="#304e63" stroke-width="1.45"/>
+<path d="M184 80L265 89L265 107L184 98C177 97 176 81 184 80Z" fill="url(#metal)" stroke="#304e63" stroke-width="1.5"/>
+<path d="M216 145L276 150L293 141L292 154L256 169L216 162Z" fill="#9aafc1" stroke="#304e63" stroke-width="1.5"/>
+<path d="M216 151L254 156L292 141L254 136Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5"/>
+<path d="M224 149L227 96Q231 51 253 57L269 59L270 140L252 152Z" fill="url(#rim)" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="265" cy="99" rx="25" ry="41" fill="#b1c9d7" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="268" cy="99" rx="21" ry="34" fill="url(#shell)" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="268" cy="99" rx="15" ry="26" fill="url(#metal)" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="269" cy="99" rx="11" ry="19" fill="#304e63" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="269" cy="99" rx="9" ry="14" fill="#cbdfea" stroke="#304e63" stroke-width="1.45"/>
+<path d="M269 90L311 94L311 109L269 107Q261 101 269 90Z" fill="url(#metal)" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="311" cy="101.5" rx="5" ry="7.5" fill="#cbdfea" stroke="#304e63" stroke-width="1.45"/>
+<ellipse cx="224" cy="154" rx="2.6" ry="2.8600000000000003" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M222.648 155L225.352 153" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="251" cy="157" rx="2.6" ry="2.8600000000000003" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M249.648 158L252.352 156" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<ellipse cx="280" cy="145" rx="2.6" ry="2.8600000000000003" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1"/>
+<path d="M278.648 146L281.352 144" fill="none" stroke="#304e63" stroke-width="0.9"/>
+<path d="M235 60L240 38L252 40L247 62Z" fill="#3679af" stroke="#304e63" stroke-width="1.5"/>
+<path d="M232 64L235 57L249 59L249 66Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5"/>
+<path d="M231 102L212 111L215 125L236 114Q239 106 231 102Z" fill="url(#shell)" stroke="#304e63" stroke-width="1.5"/>
+<ellipse cx="213" cy="118" rx="6" ry="8" fill="#3679af" stroke="#304e63" stroke-width="1.45"/>
+<path d="M281 96L307 99L307 110L281 107Q273 101 281 96Z" fill="#f4ba66" stroke="#a7621e" stroke-width="1.4"/>
+<ellipse cx="307" cy="104" rx="4" ry="6" fill="#ffd398" stroke="#a7621e" stroke-width="1.6"/>
+</g>
+<text x="76" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">Electric motor</text>
+<path d="M69 157L67 183" fill="none" stroke="#425e71" stroke-width="1.3"/>
+<text x="222" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">Bearing housing</text>
+<path d="M223 157L241 215" fill="none" stroke="#425e71" stroke-width="1.3"/>
+<text x="168" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#132634">Shaft</text>
+<path d="M174 194L187 239" fill="none" stroke="#425e71" stroke-width="1.6"/>
+<g inkscape:label="Operating condition dial" transform="translate(321 160) scale(0.86)">
+<path d="M-25 10 A27 27 0 1 1 25 10" fill="#fff" stroke="#425e71" stroke-width="2"/>
+<path d="M-21 8 A22.5 22.5 0 0 1 10 -20" fill="none" stroke="#c5d9e4" stroke-width="6"/>
+<path d="M10 -20 A22.5 22.5 0 0 1 21 8" fill="none" stroke="#db896c" stroke-width="6"/>
+<path d="M-18.54367709133575 7.49213186831824L-23.179596364169686 9.3651648353978" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M-19.890437907365467 -2.0905692653530745L-24.863047384206833 -2.6132115816913433" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M-16.58075145110083 -11.183858069414939L-20.72593931387604 -13.979822586768673" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M-9.389431255717819 -17.658951857178536L-11.736789069647273 -22.07368982147317" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M1.2246467991473533e-15 -20.0L1.5308084989341915e-15 -25.0" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M9.389431255717817 -17.658951857178536L11.736789069647271 -22.07368982147317" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M16.58075145110083 -11.183858069414939L20.72593931387604 -13.979822586768673" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M19.890437907365467 -2.0905692653530696L24.863047384206833 -2.6132115816913366" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M18.54367709133575 7.49213186831824L23.179596364169686 9.3651648353978" fill="none" stroke="#425e71" stroke-width="1.35"/>
+<path d="M-3 -2 L16 -18 L3 2Z" fill="#17374e" stroke="#17374e" stroke-width="1"/>
+<ellipse cx="0" cy="0" rx="4" ry="4" fill="#425e71" stroke="none" stroke-width="1.6"/>
+</g>
+<text x="432" y="145" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">Speed or</text>
+<text x="432" y="166" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">load change</text>
+<path d="M227 196 C245 167 268 208 303 208" fill="none" stroke="#3679af" stroke-width="3"/>
+<path d="M305.00 209.17L306.68 211.07L308.37 211.41L310.05 211.01L311.73 210.32L313.42 208.93L315.10 206.47L316.78 203.77L318.47 202.65L320.15 204.39L321.83 208.33L323.52 212.22L325.20 213.85L326.88 212.70L328.57 210.00L330.25 207.29L331.93 204.83L333.62 201.96L335.30 199.16L336.98 199.26L338.67 205.23L340.35 215.92L342.03 224.85L343.72 225.09L345.40 215.90L347.08 203.70L348.77 195.92L350.45 194.62L352.13 196.85L353.82 200.11L355.50 205.12L357.18 212.80L358.87 220.33L360.55 222.50L362.23 217.09L363.92 207.65L365.60 200.39L367.28 198.84L368.97 201.83L370.65 205.92L372.33 208.79L374.02 210.36L375.70 211.46L377.38 212.19L379.07 211.63L380.75 209.11L382.43 205.46L384.12 202.79L385.80 202.89L387.48 205.65L389.17 209.13L390.85 211.32L392.53 211.67L394.22 210.98L395.90 210.03L397.58 208.71L399.27 206.58L400.95 204.12L402.63 202.94L404.32 204.37L406.00 208.00L407.68 211.69L409.37 213.25L411.05 212.14L412.73 209.58L414.42 207.16L416.10 205.41L417.78 203.86L419.47 202.35L421.15 202.30L422.83 205.83L424.52 213.05L426.20 220.20L427.88 221.71L429.57 215.26L431.25 204.61L432.93 196.48L434.62 194.51L436.30 197.01L437.98 200.86L439.67 205.78L441.35 213.25L443.03 221.69L444.72 225.52L446.40 220.34L448.08 208.48L449.77 197.72L451.45 194.37L453.13 198.36L454.82 204.86L456.50 209.59L458.18 211.73L459.87 212.59L461.55 212.92L463.23 212.07L464.92 209.37L466.60 205.54L468.28 202.66L469.97 202.56L471.65 205.29L473.33 209.02L475.02 211.54L476.70 211.97L478.38 211.03L480.07 209.78L481.75 208.45L483.43 206.60L485.12 204.41L486.80 203.16L488.48 204.28L490.17 207.70L491.85 211.46L493.53 213.23L495.22 212.21L496.90 209.54L498.58 207.04L500.27 205.55L501.95 204.70L503.63 204.05L505.32 204.20L507.00 206.42" fill="none" stroke="#3679af" stroke-width="1.95"/>
+<text x="404" y="248" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#17374e">Vibration (x, y, z)</text>
+<text x="404" y="269" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#17374e">Three axes, one modality</text>
+<path d="M282 254 C303 260 282 302 309 302" fill="none" stroke="#dc8b27" stroke-width="3"/>
+<path d="M309.00 305.66L310.65 313.84L312.30 315.17L313.95 310.57L315.60 303.22L317.25 295.24L318.90 288.44L320.55 286.52L322.20 293.18L323.85 306.79L325.50 318.79L327.15 320.06L328.80 309.54L330.45 295.49L332.10 288.04L333.75 290.72L335.40 299.11L337.05 306.33L338.70 308.79L340.35 307.25L342.00 304.24L343.65 301.39L345.30 299.16L346.95 297.82L348.60 298.13L350.25 300.69L351.90 304.63L353.55 307.51L355.20 307.01L356.85 303.04L358.50 298.25L360.15 296.04L361.80 297.79L363.45 301.90L365.10 305.41L366.75 306.42L368.40 305.13L370.05 302.88L371.70 300.69L373.35 298.91L375.00 298.01L376.65 298.87L378.30 301.92L379.95 306.01L381.60 308.48L383.25 306.88L384.90 301.30L386.55 295.00L388.20 292.62L389.85 296.52L391.50 304.50L393.15 311.27L394.80 312.66L396.45 308.64L398.10 302.05L399.75 295.40L401.40 290.11L403.05 288.46L404.70 293.82L406.35 306.36L408.00 319.34L409.65 322.64L411.30 312.08L412.95 294.79L414.60 283.55L416.25 285.60L417.90 297.13L419.55 308.36L421.20 312.58L422.85 310.03L424.50 304.92L426.15 300.62L427.80 298.05L429.45 297.06L431.10 297.84L432.75 300.62L434.40 304.56L436.05 307.47L437.70 307.14L439.35 303.36L441.00 298.50L442.65 295.96L444.30 297.46L445.95 301.69L447.60 305.55L449.25 306.75L450.90 305.28L452.55 302.67L454.20 300.36L455.85 298.86L457.50 298.33L459.15 299.24L460.80 301.91L462.45 305.43L464.10 307.55L465.75 306.28L467.40 301.78L469.05 296.80L470.70 294.87L472.35 297.66L474.00 303.56L475.65 308.75L477.30 309.94L478.95 306.77L480.60 301.44L482.25 296.38L483.90 292.85L485.55 291.95L487.20 295.83L488.85 305.53L490.50 317.05L492.15 321.65L493.80 313.11L495.45 295.41L497.10 281.29L498.75 281.42L500.40 294.75L502.05 310.22L503.70 317.29L505.35 314.08L507.00 306.06" fill="none" stroke="#dc8b27" stroke-width="1.95"/>
+<text x="407" y="344" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">Acoustic signal</text>
+<text x="90" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="17.8" font-weight="400" text-anchor="middle" fill="#132634">Vibration sensor</text>
+<path d="M143 334L197 267" fill="none" stroke="#425e71" stroke-width="1.45"/>
+<text x="239" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">Microphone</text>
+<path d="M259 334L279 259" fill="none" stroke="#425e71" stroke-width="1.45"/>
+<text x="270" y="401" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#132634">Class-wise Recall Differences (HUSTmotor)</text>
+<text x="270" y="430" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">Frozen models  ·  Vibration − acoustic recall (pp)</text>
+<g inkscape:label="Recall differences in percentage points" >
+<path d="M48.400000000000006 446L48.400000000000006 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="48.400000000000006" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">−40</text>
+<path d="M159.2 446L159.2 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="159.2" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">−20</text>
+<path d="M270.0 446L270.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="270.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">0</text>
+<path d="M380.8 446L380.8 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="380.8" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">+20</text>
+<path d="M491.6 446L491.6 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="491.6" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">+40</text>
+<rect x="270" y="454" width="197.61180000000002" height="42" rx="0" fill="#3679af" stroke="none" stroke-width="0" data-pp="35.67"/>
+<text x="456.6118" y="482" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#fff">+35.67 pp</text>
+<rect x="63" y="456" width="199" height="43" rx="0" fill="#fff" stroke="none" stroke-width="1.5" />
+<text x="253" y="473" font-family="Arial, Liberation Sans, sans-serif" font-size="18.8" font-weight="700" text-anchor="end" fill="#132634">UNBAL</text>
+<text x="253" y="494" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#425e71">Voltage unbalance</text>
+<rect x="163.909" y="514" width="106.091" height="42" rx="0" fill="#dc8b27" stroke="none" stroke-width="0" data-pp="-19.15"/>
+<text x="174.909" y="542" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#322310">−19.15 pp</text>
+<rect x="280" y="516" width="199" height="43" rx="0" fill="#fff" stroke="none" stroke-width="1.5" />
+<text x="287" y="533" font-family="Arial, Liberation Sans, sans-serif" font-size="18.8" font-weight="700" text-anchor="start" fill="#132634">MISAL</text>
+<text x="287" y="554" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#425e71">Shaft misalignment</text>
+<path d="M28 566L513 566" fill="none" stroke="#425e71" stroke-width="1.6"/>
+<path d="M270 446L270 567" fill="none" stroke="#17374e" stroke-width="1.9"/>
+</g>
+<rect x="17" y="602" width="506" height="56" rx="8" fill="#eff4f8" stroke="none" stroke-width="1.5" />
+<text x="270" y="624" font-family="Arial, Liberation Sans, sans-serif" font-size="18.7" font-weight="400" text-anchor="middle" fill="#132634">Modality rankings reverse from source to target</text>
+<text x="270" y="647" font-family="Arial, Liberation Sans, sans-serif" font-size="18.7" font-weight="400" text-anchor="middle" fill="#132634">in 11 of 72 class–transfer pairs.</text>
+<rect x="16" y="668" width="508" height="40" rx="8" fill="#fff" stroke="#425e71" stroke-width="1.5" />
+<text x="270.0" y="695.14" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">Different faults favor different modalities.</text>
+</g>
+<g inkscape:label="(b) Adaptation Gains and Harms" inkscape:groupmode="layer" transform="translate(630 0)">
+<rect x="0" y="10" width="540" height="711" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
+<path d="M1 88V25Q1 11 15 11H525Q539 11 539 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0"/>
+<text x="270.0" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(b) Adaptation Gains and Harms</text>
+<text x="270.0" y="72" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#132634">Does overall improvement benefit every fault class?</text>
+<path d="M18 369L522 369" fill="none" stroke="#c5d2db" stroke-width="1.6"/>
+<text x="270" y="119" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#132634">Online Test-Time Adaptation</text>
+<text x="270" y="146" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">SCARA load shift from 3 kg to 0 kg</text>
+<text x="206" y="181" font-family="Arial, Liberation Sans, sans-serif" font-size="18.5" font-weight="400" text-anchor="middle" fill="#132634">Unlabeled mixed-class target stream</text>
+<rect x="43" y="194" width="326" height="47" rx="8" fill="#eff4f8" stroke="#8ba2b0" stroke-width="1.5" />
+<rect x="54.0" y="208" width="18" height="18" rx="1" fill="#b5cbd9" stroke="#425e71" stroke-width="1.5" />
+<ellipse cx="94.6" cy="217" rx="10" ry="10" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<path d="M126.2 206l11 20h-22Z" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<path d="M157.8 205l12 12 -12 12 -12 -12Z" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<ellipse cx="189.4" cy="217" rx="10" ry="10" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<path d="M221.0 206l11 20h-22Z" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<rect x="243.60000000000002" y="208" width="18" height="18" rx="1" fill="#b5cbd9" stroke="#425e71" stroke-width="1.5" />
+<path d="M284.20000000000005 205l12 12 -12 12 -12 -12Z" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<path d="M315.8 206l11 20h-22Z" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<ellipse cx="347.40000000000003" cy="217" rx="10" ry="10" fill="#b5cbd9" stroke="#425e71" stroke-width="1.6"/>
+<path d="M369 217 L411 217 L411 258 L294 258 L294.0 274.2" fill="none" stroke="#425e71" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(294 281) rotate(90.0)"/>
+<rect x="18" y="281" width="115" height="65" rx="8" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="75.5" y="309.1" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#132634">Source</text>
+<text x="75.5" y="331.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#132634">model</text>
+<rect x="178" y="281" width="182" height="65" rx="8" fill="#e4eff8" stroke="#425e71" stroke-width="1.5" />
+<text x="269.0" y="320.98" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17374e">Online TTA</text>
+<rect x="404" y="281" width="119" height="65" rx="8" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="463.5" y="309.1" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#132634">Adapted</text>
+<text x="463.5" y="331.5" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#132634">model</text>
+<path d="M133 313 L171.2 313.0" fill="none" stroke="#425e71" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(178 313) rotate(0.0)"/>
+<path d="M360 313 L397.2 313.0" fill="none" stroke="#425e71" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(404 313) rotate(0.0)"/>
+<text x="144" y="265" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#3679af">Predict first, then update</text>
+<text x="270" y="401" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#132634">Overall Gain vs. Class-Specific Harm</text>
+<text x="270" y="430" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">SCARA  ·  Tent − Frozen recall (pp)</text>
+<g inkscape:label="Recall differences in percentage points" >
+<path d="M45.0 446L45.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="45.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">−60</text>
+<path d="M134.0 446L134.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="134.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">−40</text>
+<path d="M223.0 446L223.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="223.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">−20</text>
+<path d="M312.0 446L312.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="312.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">0</text>
+<path d="M401.0 446L401.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="401.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">+20</text>
+<path d="M490.0 446L490.0 567" fill="none" stroke="#c5d2db" stroke-width="1.25"/>
+<text x="490.0" y="589" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e71">+40</text>
+<rect x="312" y="454" width="137.327" height="42" rx="0" fill="#098678" stroke="none" stroke-width="0" data-pp="30.86"/>
+<text x="438.327" y="482" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#fff">+30.86 pp</text>
+<rect x="82" y="460" width="214" height="31" rx="0" fill="#fff" stroke="none" stroke-width="1.5" />
+<text x="297" y="481" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#132634">Overall macro recall</text>
+<rect x="88.43199999999999" y="514" width="223.568" height="42" rx="0" fill="#bd4549" stroke="none" stroke-width="0" data-pp="-50.24"/>
+<text x="99.43199999999999" y="542" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#fff">−50.24 pp</text>
+<rect x="322" y="520" width="214" height="31" rx="0" fill="#fff" stroke="none" stroke-width="1.5" />
+<text x="327" y="541" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#132634">Screw-nut jam recall</text>
+<path d="M28 566L513 566" fill="none" stroke="#425e71" stroke-width="1.6"/>
+<path d="M312 446L312 567" fill="none" stroke="#17374e" stroke-width="1.9"/>
+</g>
+<rect x="17" y="602" width="506" height="56" rx="8" fill="#eff4f8" stroke="none" stroke-width="1.5" />
+<text x="270" y="624" font-family="Arial, Liberation Sans, sans-serif" font-size="18.7" font-weight="400" text-anchor="middle" fill="#132634">12/12 transfers improve overall.</text>
+<text x="270" y="647" font-family="Arial, Liberation Sans, sans-serif" font-size="18.7" font-weight="400" text-anchor="middle" fill="#132634">11/12 transfers lose recall on at least one class.</text>
+<rect x="16" y="668" width="508" height="40" rx="8" fill="#fff" stroke="#425e71" stroke-width="1.5" />
+<text x="270.0" y="695.14" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">Overall gains can mask class-specific harm.</text>
+</g>
+<g inkscape:label="(c) Fault-Specific Error Consequences" inkscape:groupmode="layer" transform="translate(1250 0)">
+<rect x="0" y="10" width="540" height="711" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
+<path d="M1 88V25Q1 11 15 11H525Q539 11 539 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0"/>
+<text x="270.0" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(c) Fault-Specific Error Consequences</text>
+<text x="270.0" y="72" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#132634">Which errors appear after adaptation?</text>
+<path d="M18 369L522 369" fill="none" stroke="#c5d2db" stroke-width="1.6"/>
+<text x="270" y="119" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#132634">Diagnostic Error Taxonomy</text>
+<rect x="14" y="215" width="130" height="76" rx="8" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="79.0" y="249.04" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#132634">True fault</text>
+<text x="79.0" y="269.2" font-family="Arial, Liberation Sans, sans-serif" font-size="17.26" font-weight="700" text-anchor="middle" fill="#132634">Screw-nut jam</text>
+<path d="M144 253 L160 253 L160 168 L172.88 168.0" fill="none" stroke="#388156" stroke-width="2.5"/>
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#388156" transform="translate(179 168) rotate(0.0)"/>
+<rect x="179" y="136" width="157" height="64" rx="8" fill="#eaf6ed" stroke="#388156" stroke-width="1.5" />
+<text x="257.5" y="163.90800000000002" font-family="Arial, Liberation Sans, sans-serif" font-size="18.6" font-weight="700" text-anchor="middle" fill="#132634">Correct</text>
+<text x="257.5" y="184.74" font-family="Arial, Liberation Sans, sans-serif" font-size="18.6" font-weight="700" text-anchor="middle" fill="#132634">diagnosis</text>
+<path d="M336 168 L357.2 168.0" fill="none" stroke="#388156" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#388156" transform="translate(364 168) rotate(0.0)"/>
+<rect x="364" y="136" width="161" height="64" rx="8" fill="#eaf6ed" stroke="#388156" stroke-width="1.5" />
+<text x="460" y="163" font-family="Arial, Liberation Sans, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#132634">Correct</text>
+<text x="460" y="185" font-family="Arial, Liberation Sans, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#132634">fault type</text>
+<ellipse cx="387" cy="168" rx="13" ry="13" fill="#388156" stroke="none" stroke-width="1.6"/>
+<path d="M380 168l5 5 9 -11" fill="none" stroke="#fff" stroke-width="2.7"/>
+<path d="M144 253 L160 253 L160 253 L172.88 253.0" fill="none" stroke="#bd4549" stroke-width="2.5"/>
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#bd4549" transform="translate(179 253) rotate(0.0)"/>
+<rect x="179" y="221" width="157" height="64" rx="8" fill="#fcedee" stroke="#bd4549" stroke-width="1.5" />
+<text x="257.5" y="248.90800000000002" font-family="Arial, Liberation Sans, sans-serif" font-size="18.6" font-weight="700" text-anchor="middle" fill="#132634">False negative</text>
+<text x="257.5" y="269.74" font-family="Arial, Liberation Sans, sans-serif" font-size="18.6" font-weight="700" text-anchor="middle" fill="#132634">(FN)</text>
+<path d="M336 253 L357.2 253.0" fill="none" stroke="#bd4549" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#bd4549" transform="translate(364 253) rotate(0.0)"/>
+<rect x="364" y="221" width="161" height="64" rx="8" fill="#fcedee" stroke="#bd4549" stroke-width="1.5" />
+<text x="460" y="248" font-family="Arial, Liberation Sans, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#132634">Predicted</text>
+<text x="460" y="270" font-family="Arial, Liberation Sans, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#132634">normal</text>
+<path d="M387 240l14 25h-28Z" fill="#bd4549" stroke="#bd4549" stroke-width="1"/>
+<text x="387" y="261" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">!</text>
+<path d="M144 253 L160 253 L160 338 L172.88 338.0" fill="none" stroke="#ad5e0a" stroke-width="2.5"/>
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#ad5e0a" transform="translate(179 338) rotate(0.0)"/>
+<rect x="179" y="306" width="157" height="64" rx="8" fill="#fff2e1" stroke="#ad5e0a" stroke-width="1.5" />
+<text x="257.5" y="333.908" font-family="Arial, Liberation Sans, sans-serif" font-size="18.6" font-weight="700" text-anchor="middle" fill="#132634">Fault confusion</text>
+<text x="257.5" y="354.74" font-family="Arial, Liberation Sans, sans-serif" font-size="18.6" font-weight="700" text-anchor="middle" fill="#132634">(FC)</text>
+<path d="M336 338 L357.2 338.0" fill="none" stroke="#ad5e0a" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#ad5e0a" transform="translate(364 338) rotate(0.0)"/>
+<rect x="364" y="306" width="161" height="64" rx="8" fill="#fff2e1" stroke="#ad5e0a" stroke-width="1.5" />
+<text x="460" y="333" font-family="Arial, Liberation Sans, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#132634">Another</text>
+<text x="460" y="355" font-family="Arial, Liberation Sans, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#132634">fault type</text>
+<path d="M375 338 L382 338 L391 330 L395.92 330.0" fill="none" stroke="#dc8b27" stroke-width="2.6"/>
+<path d="M0 0L-6 -3.3600000000000003L-6 3.3600000000000003Z" fill="#dc8b27" transform="translate(400 330) rotate(0.0)"/>
+<path d="M375 338 L382 338 L391 346 L395.92 346.0" fill="none" stroke="#dc8b27" stroke-width="2.6"/>
+<path d="M0 0L-6 -3.3600000000000003L-6 3.3600000000000003Z" fill="#dc8b27" transform="translate(400 346) rotate(0.0)"/>
+<text x="270" y="401" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#132634">Newly Incorrect Predictions (Tent vs. Frozen)</text>
+<text x="270" y="430" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">Screw-nut jam  ·  SCARA, 3 kg to 0 kg  ·  638 events</text>
+<g inkscape:label="Destinations of newly incorrect predictions" >
+<text x="186" y="476" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#132634">Spline-nut jam (FC)</text>
+<rect x="198" y="453" width="317.00313479623827" height="34" rx="0" fill="#dc8b27" stroke="none" stroke-width="0" data-count="636"/>
+<text x="504" y="477" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#352519">636 cases (99.7%)</text>
+<text x="186" y="524" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#132634">Missing balls (FC)</text>
+<rect x="198" y="501" width="0.9968652037617555" height="34" rx="0" fill="#dc8b27" stroke="none" stroke-width="0" data-count="2"/>
+<text x="214" y="525" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#132634">2 cases (0.3%)</text>
+<text x="186" y="572" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#132634">Normal (FN)</text>
+<text x="214" y="573" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#132634">0 cases (0.0%)</text>
+<path d="M197 448L197 587" fill="none" stroke="#425e71" stroke-width="1.45"/>
+</g>
+<rect x="17" y="602" width="506" height="56" rx="8" fill="#eff4f8" stroke="none" stroke-width="1.5" />
+<text x="270" y="624" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17374e">New FN = 0      |      New FC = 638</text>
+<text x="270" y="647" font-family="Arial, Liberation Sans, sans-serif" font-size="18.3" font-weight="400" text-anchor="middle" fill="#132634">New errors only, excluding recovered predictions.</text>
+<rect x="16" y="668" width="508" height="40" rx="8" fill="#fff" stroke="#425e71" stroke-width="1.5" />
+<text x="270.0" y="695.14" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">New errors here are all fault-type confusions.</text>
+</g>
+<g inkscape:label="Research question" inkscape:groupmode="layer" >
+<path d="M560 354 L611.16 354.0" fill="none" stroke="#425e71" stroke-width="2.8"/>
+<path d="M0 0L-13 -7.280000000000001L-13 7.280000000000001Z" fill="#425e71" transform="translate(620 354) rotate(0.0)"/>
+<text x="590" y="383" font-family="Arial, Liberation Sans, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">Which</text>
+<text x="590" y="404" font-family="Arial, Liberation Sans, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">classes</text>
+<text x="590" y="425" font-family="Arial, Liberation Sans, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">lose?</text>
+<path d="M1180 354 L1231.16 354.0" fill="none" stroke="#425e71" stroke-width="2.8"/>
+<path d="M0 0L-13 -7.280000000000001L-13 7.280000000000001Z" fill="#425e71" transform="translate(1240 354) rotate(0.0)"/>
+<text x="1210" y="383" font-family="Arial, Liberation Sans, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">Which</text>
+<text x="1210" y="404" font-family="Arial, Liberation Sans, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">errors</text>
+<text x="1210" y="425" font-family="Arial, Liberation Sans, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">arise?</text>
+<rect x="10" y="757" width="1780" height="100" rx="13" fill="#eff4f8" stroke="#425e71" stroke-width="1.8" />
+<path d="M280 721 L280 739 L538 739 L538.0 750.2" fill="none" stroke="#425e71" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(538 757) rotate(90.0)"/>
+<path d="M900 721 L900.0 750.2" fill="none" stroke="#425e71" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(900 757) rotate(90.0)"/>
+<path d="M1520 721 L1520 739 L1262 739 L1262.0 750.2" fill="none" stroke="#425e71" stroke-width="2.4"/>
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(1262 757) rotate(90.0)"/>
+<text x="42" y="798" font-family="Arial, Liberation Sans, sans-serif" font-size="18.5" font-weight="700" text-anchor="start" fill="#3679af">Vibration</text>
+<text x="42" y="831" font-family="Arial, Liberation Sans, sans-serif" font-size="18.5" font-weight="700" text-anchor="start" fill="#ad5e0a">Acoustic</text>
+<path d="M137 792 L165 792 L182 806 L193.88 806.0" fill="none" stroke="#3679af" stroke-width="2.3"/>
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#3679af" transform="translate(200 806) rotate(0.0)"/>
+<path d="M137 824 L165 824 L182 811 L193.88 811.0" fill="none" stroke="#dc8b27" stroke-width="2.3"/>
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#dc8b27" transform="translate(200 811) rotate(0.0)"/>
+<rect x="202" y="774" width="218" height="66" rx="8" fill="#fff" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="311.0" y="802.82" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17374e">Same fusion pair</text>
+<text x="311.0" y="824.1" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17374e">Top-1 vs. Top-2</text>
+<path d="M449 772L449 842" fill="none" stroke="#8ba2b0" stroke-width="1.6"/>
+<text x="1120" y="785" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">Research Motivation and Core Question</text>
+<text x="1120" y="815" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#132634">How can unlabeled multimodal evidence guide selective correction across competing fault classes?</text>
+<text x="1120" y="842" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#425e71">Class-pair evidence for multimodal online test-time adaptation</text>
+</g>
 </svg>

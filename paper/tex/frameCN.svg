@@ -1,54 +1,828 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 336" width="1040" height="336">
-<title>CPER-TTA (R08+C8) · R08_C8_FINAL</title>
-<text x="3" y="22" font-size="18" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">(a)  批次前向</text>
-<text x="242" y="22" font-size="18" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">(b)  门控前分流</text>
-<text x="515" y="22" font-size="18" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">(c)  两条互斥路径</text>
-<text x="864" y="22" font-size="18" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">(d)  记录判断</text>
-<rect x="0" y="59" width="209" height="123" fill="#EBF2FA" rx="6"/>
-<rect x="0" y="59" width="4" height="123" fill="#163450" rx="0"/>
-<text x="104.5" y="84" font-size="17" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">多模态编码器</text>
-<text x="104.5" y="108" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">当前批 BN 统计</text>
-<text x="104.5" y="128" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">融合头与冻结 S 头</text>
-<text x="104.5" y="148" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">复用各分支特征</text>
-<rect x="242" y="59" width="219" height="123" fill="#EBF2FA" rx="6"/>
-<rect x="242" y="59" width="4" height="123" fill="#163450" rx="0"/>
-<text x="351.5" y="84" font-size="17" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">S 路径提出候选 b</text>
-<text x="351.5" y="108" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">振动或模态混合</text>
-<text x="351.5" y="128" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">a 为融合首选</text>
-<text x="351.5" y="148" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">t 为融合次选</text>
-<path d="M210,120 L236,120" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M240,120 l-10,-5 v10 Z" fill="#405c72"/>
-<path d="M462,120 L485,120" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M485,78 L485,172" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M485,78 L508,78" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M512,78 l-10,-5 v10 Z" fill="#405c72"/>
-<path d="M485,172 L508,172" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M512,172 l-10,-5 v10 Z" fill="#405c72"/>
-<rect x="514" y="38" width="287" height="81" fill="#FEF1E8" rx="6"/>
-<rect x="514" y="38" width="4" height="81" fill="#AA4118" rx="0"/>
-<text x="657.5" y="63" font-size="17" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" fill="#AA4118">分歧   b ≠ a</text>
-<text x="657.5" y="87" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">分歧历史与当前支持度决定</text>
-<text x="657.5" y="107" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">采纳 b 或保留 a</text>
-<rect x="514" y="133" width="287" height="81" fill="#E6F4F1" rx="6"/>
-<rect x="514" y="133" width="4" height="81" fill="#006E68" rx="0"/>
-<text x="657.5" y="158" font-size="17" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" fill="#006E68">保留首选   b = a</text>
-<text x="657.5" y="182" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">C8 按历史一致率加权</text>
-<text x="657.5" y="202" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">z &gt; 0.1 时改判为 t</text>
-<path d="M802,78 L828,78" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M802,172 L828,172" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M828,78 L828,172" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M828,120 L859,120" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M863,120 l-10,-5 v10 Z" fill="#405c72"/>
-<rect x="865" y="59" width="175" height="123" fill="#EBF2FA" rx="6"/>
-<rect x="865" y="59" width="4" height="123" fill="#163450" rx="0"/>
-<text x="952.5" y="84" font-size="17" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">保存预测</text>
-<text x="952.5" y="108" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">拒绝 b 后</text>
-<text x="952.5" y="128" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">不再复核</text>
-<text x="952.5" y="148" font-size="16" text-anchor="middle" font-family="Noto Sans CJK SC" font-weight="400" fill="#163450">离线评分</text>
-<path d="M952,182 L952,231" fill="none" stroke="#405c72" stroke-width="2"/>
-<path d="M952 239 l-5 -10 h10 Z" fill="#405c72"/>
-<rect x="0" y="240" width="1040" height="94" fill="#F0F4F6" rx="4"/>
-<text x="16" y="266" font-size="17" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="700" fill="#163450">预测完成后</text>
-<text x="16" y="292" font-size="16" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="400" fill="#405c72">每批更新支持度、原始分歧率和 S 头与融合首选的一致计数。</text>
-<text x="16" y="316" font-size="16" text-anchor="start" font-family="Noto Sans CJK SC" font-weight="400" fill="#405c72">每逢第 5 批跳过两次梯度更新。其余批次分别更新 BN 仿射参数和路由参数 θ，最终类别不参与优化。</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="180mm" height="108.0mm" viewBox="0 0 1800 1080" stroke-linecap="round" stroke-linejoin="round">
+<title>CPER-TTA (R08+C8)  /  模态竞争与选择性类别对复核</title><desc>一组 S 头同时为竞争和复核提供概率。保存预测后更新状态。</desc>
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#d9e7f0" />
+<stop offset="0.25" stop-color="#8ba7b9" />
+<stop offset="0.5" stop-color="#b9d3e3" />
+<stop offset="0.75" stop-color="#658398" />
+<stop offset="1.0" stop-color="#3b5b71" />
+</linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#657c8b" />
+<stop offset="0.3333333333333333" stop-color="#eaf3f8" />
+<stop offset="0.6666666666666666" stop-color="#bacad3" />
+<stop offset="1.0" stop-color="#8197a7" />
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#eaf4fb" />
+<stop offset="0.5" stop-color="#a5c0d3" />
+<stop offset="1.0" stop-color="#68889f" />
+</linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.0" stop-color="#f9fcfe" />
+<stop offset="1.0" stop-color="#edf3f8" />
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="1800" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="1.5" />
+<g inkscape:label="A — Multimodal feature extraction" inkscape:groupmode="layer">
+<rect x="10" y="10" width="570" height="825" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
+<path d="M11 88V25Q11 11 25 11H565Q579 11 579 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0" />
+<text x="295.0" y="44" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(a) 多模态特征提取与适应</text>
+<text x="295.0" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">工况变化时，如何调整多模态表征？</text>
+<g inkscape:label="Industrial motor" transform="translate(25 104) scale(0.69)">
+<g inkscape:label="Anchor foot" transform="translate(56 109)">
+<path d="M0 11L26 0L128 13V22L112 30L0 18Z" fill="#708da2" stroke="#304e63" stroke-width="1.5" />
+<path d="M0 11L16 1L128 13L112 22Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5" />
+<ellipse cx="10" cy="11.0" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M8.596 12.0L11.404 10.0" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="99" cy="19.9" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M97.596 20.9L100.404 18.9" fill="none" stroke="#304e63" stroke-width="0.9" />
+</g>
+<g inkscape:label="Anchor foot" transform="translate(30 126)">
+<path d="M0 11L26 0L128 13V22L112 30L0 18Z" fill="#708da2" stroke="#304e63" stroke-width="1.5" />
+<path d="M0 11L16 1L128 13L112 22Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5" />
+<ellipse cx="10" cy="11.0" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M8.596 12.0L11.404 10.0" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="99" cy="19.9" rx="2.7" ry="2.9700000000000006" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M97.596 20.9L100.404 18.9" fill="none" stroke="#304e63" stroke-width="0.9" />
+</g>
+<path d="M54 23C4 16 -3 123 46 128L102 133L112 29Z" fill="url(#shell)" stroke="#304e63" stroke-width="1.5" />
+<path d="M48 23C3 26 1 122 47 129" fill="none" stroke="#304e63" stroke-width="1.2" />
+<path d="M54 23C9 26 7 122 53 129" fill="none" stroke="#304e63" stroke-width="1.2" />
+<path d="M60 23C15 26 13 122 59 129" fill="none" stroke="#304e63" stroke-width="1.2" />
+<path d="M64 24L159 35C201 44 197 144 155 140L56 129C19 124 23 23 64 24Z" fill="url(#shell)" stroke="#304e63" stroke-width="1.5" />
+<g inkscape:label="Cooling fin" transform="translate(58.32 25.83)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(53.00 28.92)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(48.13 34.16)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(43.94 41.31)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(40.62 50.04)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(38.32 59.96)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(37.15 70.60)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(37.15 81.50)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(38.34 92.14)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(40.65 102.05)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(43.98 110.76)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(48.17 117.90)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(53.05 123.12)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<g inkscape:label="Cooling fin" transform="translate(58.38 126.19)">
+<path d="M0 0L97 11L98 16L0 5Z" fill="#89a9bf" stroke="#304e63" stroke-width="1.15" />
+<path d="M2 1L95 12" fill="none" stroke="#e6f4fa" stroke-width="1.2" />
+</g>
+<ellipse cx="158" cy="87" rx="31" ry="52" fill="url(#rim)" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="165" cy="88" rx="31" ry="52" fill="url(#rim)" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="171" cy="89" rx="31" ry="52" fill="url(#rim)" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="174" cy="89" rx="25" ry="44" fill="#b0c8d8" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="179" cy="89" rx="15" ry="25" fill="url(#shell)" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="183" cy="89" rx="11" ry="18" fill="#cbdfea" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="164" cy="48" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M162.752 49L165.248 47" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="193" cy="65" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M191.752 66L194.248 64" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="162" cy="130" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M160.752 131L163.248 129" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="192" cy="114" rx="2.4" ry="2.64" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M190.752 115L193.248 113" fill="none" stroke="#304e63" stroke-width="0.9" />
+<path d="M52 55L63 47L112 52L112 101L100 112L51 105Z" fill="#7799b2" stroke="#304e63" stroke-width="1.5" />
+<path d="M52 55L63 47L112 52L100 60Z" fill="#cbdfea" stroke="#304e63" stroke-width="1.5" />
+<path d="M52 55L100 60L100 112L51 105Z" fill="url(#rim)" stroke="#304e63" stroke-width="1.5" />
+<ellipse cx="57" cy="60" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M56.012 61L57.988 59" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="94" cy="65" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M93.012 66L94.988 64" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="57" cy="100" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M56.012 101L57.988 99" fill="none" stroke="#304e63" stroke-width="0.9" />
+<ellipse cx="94" cy="106" rx="1.9" ry="2.09" fill="#8aa3b4" stroke="#304e63" stroke-width="1.1" />
+<path d="M93.012 107L94.988 105" fill="none" stroke="#304e63" stroke-width="0.9" />
+<path d="M79 25L103 28L102 32L79 30Z" fill="#99b4c8" stroke="#304e63" stroke-width="1.5" />
+<ellipse cx="91" cy="19" rx="8" ry="9" fill="#cbdfea" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="91" cy="19" rx="4" ry="5" fill="#fff" stroke="#304e63" stroke-width="1.45" />
+<path d="M184 80L265 89L265 107L184 98C177 97 176 81 184 80Z" fill="url(#metal)" stroke="#304e63" stroke-width="1.5" />
+<ellipse cx="265" cy="98" rx="6" ry="9" fill="#cbdfea" stroke="#304e63" stroke-width="1.45" />
+<ellipse cx="266" cy="98" rx="2" ry="3" fill="#304e63" stroke="#304e63" stroke-width="1.45" />
+</g>
+<g inkscape:label="Operating condition dial" transform="translate(222 132) scale(0.75)">
+<path d="M-25 10 A27 27 0 1 1 25 10" fill="#fff" stroke="#425e71" stroke-width="2" />
+<path d="M-21 8 A22.5 22.5 0 0 1 10 -20" fill="none" stroke="#c5d9e4" stroke-width="6" />
+<path d="M10 -20 A22.5 22.5 0 0 1 21 8" fill="none" stroke="#db896c" stroke-width="6" />
+<path d="M-18.54367709133575 7.49213186831824L-23.179596364169686 9.3651648353978" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M-19.890437907365467 -2.0905692653530745L-24.863047384206833 -2.6132115816913433" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M-16.58075145110083 -11.183858069414939L-20.72593931387604 -13.979822586768673" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M-9.389431255717819 -17.658951857178536L-11.736789069647273 -22.07368982147317" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M1.2246467991473533e-15 -20.0L1.5308084989341915e-15 -25.0" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M9.389431255717817 -17.658951857178536L11.736789069647271 -22.07368982147317" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M16.58075145110083 -11.183858069414939L20.72593931387604 -13.979822586768673" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M19.890437907365467 -2.0905692653530696L24.863047384206833 -2.6132115816913366" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M18.54367709133575 7.49213186831824L23.179596364169686 9.3651648353978" fill="none" stroke="#425e71" stroke-width="1.35" />
+<path d="M-3 -2 L16 -18 L3 2Z" fill="#17374e" stroke="#17374e" stroke-width="1" />
+<ellipse cx="0" cy="0" rx="4" ry="4" fill="#425e71" stroke="none" stroke-width="1.6" />
+</g>
+<text x="136" y="230" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="400" text-anchor="middle" fill="#425e71">转速或负载变化</text>
+<text x="407" y="120" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">无标签目标流</text>
+<rect x="252" y="137" width="49" height="40" rx="6" fill="#eff4f8" stroke="#c5d2db" stroke-width="2" />
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="B_{1}">
+<tspan x="264.741" y="164.000" font-size="22.000" font-style="italic">B</tspan>
+<tspan x="280.339" y="169.500" font-size="15.840" font-style="normal">1</tspan>
+</text>
+<rect x="326" y="137" width="49" height="40" rx="6" fill="#eff4f8" stroke="#c5d2db" stroke-width="2" />
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="B_{2}">
+<tspan x="338.741" y="164.000" font-size="22.000" font-style="italic">B</tspan>
+<tspan x="354.339" y="169.500" font-size="15.840" font-style="normal">2</tspan>
+</text>
+<rect x="424" y="137" width="49" height="40" rx="6" fill="#e4eff8" stroke="#3679af" stroke-width="2" />
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="B_{k}">
+<tspan x="436.741" y="164.000" font-size="22.000" font-style="italic">B</tspan>
+<tspan x="452.339" y="169.500" font-size="15.840" font-style="italic">k</tspan>
+</text>
+<rect x="503" y="137" width="59" height="40" rx="6" fill="#eff4f8" stroke="#c5d2db" stroke-width="2" />
+<text fill="#425e71" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="B_{k+1}">
+<tspan x="512.315" y="164.000" font-size="22.000" font-style="italic">B</tspan>
+<tspan x="527.913" y="169.500" font-size="15.840" font-style="italic">k+1</tspan>
+</text>
+<path d="M301 157 L320.56 157.0" fill="none" stroke="#425e71" stroke-width="2" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#425e71" transform="translate(326 157) rotate(0.0)" />
+<text x="399" y="162" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#132634">…</text>
+<path d="M473 157 L497.56 157.0" fill="none" stroke="#8ba2b0" stroke-width="1.9" stroke-dasharray="4 4" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#8ba2b0" transform="translate(503 157) rotate(0.0)" />
+<text x="435" y="203" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="16.8" font-weight="700" text-anchor="middle" fill="#3679af">当前批</text>
+<text x="532" y="203" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="16.8" font-weight="400" text-anchor="middle" fill="#425e71">未来批</text>
+<text x="329" y="202" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#425e71">混合类别</text>
+<path d="M448 177 L448 185 L478 185 L478 243 L468 243 L468.0 251.56" fill="none" stroke="#3679af" stroke-width="2" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#3679af" transform="translate(468 257) rotate(90.0)" />
+<path d="M478 243 L113 243 L113.0 251.56" fill="none" stroke="#3679af" stroke-width="2" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#3679af" transform="translate(113 257) rotate(90.0)" />
+<path d="M57.00 277.11L57.93 278.94L58.87 279.26L59.80 278.81L60.73 278.06L61.67 276.67L62.60 274.32L63.53 271.80L64.47 270.84L65.40 272.71L66.33 276.85L67.27 280.96L68.20 282.57L69.13 280.93L70.07 277.39L71.00 273.94L71.93 271.23L72.87 268.72L73.80 266.84L74.73 268.34L75.67 275.68L76.60 286.71L77.53 294.24L78.47 291.87L79.40 280.43L80.33 267.79L81.27 261.57L82.20 262.97L83.13 267.91L84.07 272.83L85.00 277.54L85.93 282.72L86.87 286.60L87.80 286.05L88.73 280.37L89.67 272.89L90.60 268.23L91.53 268.51L92.47 272.21L93.40 276.26L94.33 278.64L95.27 279.31L96.20 279.21L97.13 278.77L98.07 277.54L99.00 275.14L99.93 272.34L100.87 270.95L101.80 272.27L102.73 275.73L103.67 279.14L104.60 280.51L105.53 279.57L106.47 277.56L107.40 275.76L108.33 274.42L109.27 273.21L110.20 272.28L111.13 272.62L112.07 274.94L113.00 278.50L113.93 281.23L114.87 281.24L115.80 278.39L116.73 274.44L117.67 271.57L118.60 270.78L119.53 271.49L120.47 272.86L121.40 275.31L122.33 279.93L123.27 285.89L124.20 289.09L125.13 284.98L126.07 273.82L127.00 262.25L127.93 258.14L128.87 263.57L129.80 273.49L130.73 281.45L131.67 285.32L132.60 286.78L133.53 286.71L134.47 283.46L135.40 276.08L136.33 267.64L137.27 263.50L138.20 266.31L139.13 273.53L140.07 280.05L141.00 282.56L141.93 281.39L142.87 278.86L143.80 276.69L144.73 275.05L145.67 273.44L146.60 272.05L147.53 271.94L148.47 274.00L149.40 277.56L150.33 280.55L151.27 281.02L152.20 278.84L153.13 275.67L154.07 273.42L155.00 272.74L155.93 273.03L156.87 273.67L157.80 274.83L158.73 276.94L159.67 279.49L160.60 280.90L161.53 279.76L162.47 276.34L163.40 272.65L164.33 270.87L165.27 271.74L166.20 274.24L167.13 276.80L168.07 278.76L169.00 280.51" fill="none" stroke="#3679af" stroke-width="1.95" />
+<text x="113" y="316" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#132634">振动</text>
+<text x="113" y="337" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#425e71">三轴合为一个模态</text>
+<path d="M478 243 L294 243 L294.0 251.56" fill="none" stroke="#3679af" stroke-width="2" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#3679af" transform="translate(294 257) rotate(90.0)" />
+<path d="M238.00 277.82L238.93 281.90L239.87 283.00L240.80 281.38L241.73 278.03L242.67 273.21L243.60 267.30L244.53 263.17L245.47 265.58L246.40 276.21L247.33 289.54L248.27 295.68L249.20 289.14L250.13 274.52L251.07 262.55L252.00 260.55L252.93 267.14L253.87 275.73L254.80 281.31L255.73 283.17L256.67 282.66L257.60 280.40L258.53 276.47L259.47 272.05L260.40 269.55L261.33 270.71L262.27 274.95L263.20 279.54L264.13 281.60L265.07 280.12L266.00 276.51L266.93 273.28L267.87 272.13L268.80 272.97L269.73 274.71L270.67 276.50L271.60 278.13L272.53 279.37L273.47 279.41L274.40 277.49L275.33 274.13L276.27 271.34L277.20 271.28L278.13 274.28L279.07 278.36L280.00 280.76L280.93 280.16L281.87 277.41L282.80 274.47L283.73 272.72L284.67 272.31L285.60 272.90L286.53 274.62L287.47 277.93L288.40 282.19L289.33 284.64L290.27 281.77L291.20 273.19L292.13 263.81L293.07 261.06L294.00 268.22L294.93 280.74L295.87 289.86L296.80 290.33L297.73 283.92L298.67 275.89L299.60 269.60L300.53 265.59L301.47 264.53L302.40 268.21L303.33 276.63L304.27 285.50L305.20 288.77L306.13 284.15L307.07 275.34L308.00 268.66L308.93 267.77L309.87 271.59L310.80 276.43L311.73 279.40L312.67 279.92L313.60 278.96L314.53 277.44L315.47 275.60L316.40 273.53L317.33 272.04L318.27 272.43L319.20 275.18L320.13 278.95L321.07 281.16L322.00 280.13L322.93 276.53L323.87 272.91L324.80 271.53L325.73 272.76L326.67 275.22L327.60 277.37L328.53 278.62L329.47 279.09L330.40 278.70L331.33 277.00L332.27 274.06L333.20 271.25L334.13 270.72L335.07 273.76L336.00 279.18L336.93 283.57L337.87 283.53L338.80 278.56L339.73 271.75L340.67 267.36L341.60 267.38L342.53 270.76L343.47 275.68L344.40 281.51L345.33 287.29L346.27 289.64L347.20 284.38L348.13 271.98L349.07 259.94L350.00 257.47" fill="none" stroke="#dc8b27" stroke-width="1.95" />
+<text x="294" y="316" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#132634">声学、电气信号</text>
+<text x="294" y="337" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#425e71">或三相电流</text>
+<path d="M412.00 279.06L412.93 280.32L413.87 281.17L414.80 281.64L415.73 281.82L416.67 281.83L417.60 281.77L418.53 281.77L419.47 281.91L420.40 282.22L421.33 282.71L422.27 283.32L423.20 283.96L424.13 284.50L425.07 284.82L426.00 284.78L426.93 284.30L427.87 283.31L428.80 281.80L429.73 279.84L430.67 277.53L431.60 275.01L432.53 272.47L433.47 270.08L434.40 268.02L435.33 266.43L436.27 265.38L437.20 264.93L438.13 265.05L439.07 265.66L440.00 266.64L440.93 267.85L441.87 269.15L442.80 270.39L443.73 271.47L444.67 272.34L445.60 272.97L446.53 273.42L447.47 273.74L448.40 274.06L449.33 274.47L450.27 275.09L451.20 275.98L452.13 277.19L453.07 278.71L454.00 280.45L454.93 282.33L455.87 284.18L456.80 285.85L457.73 287.17L458.67 288.01L459.60 288.27L460.53 287.90L461.47 286.91L462.40 285.37L463.33 283.41L464.27 281.18L465.20 278.86L466.13 276.62L467.07 274.61L468.00 272.94L468.93 271.68L469.87 270.83L470.80 270.36L471.73 270.18L472.67 270.17L473.60 270.23L474.53 270.23L475.47 270.09L476.40 269.78L477.33 269.29L478.27 268.68L479.20 268.04L480.13 267.50L481.07 267.18L482.00 267.22L482.93 267.70L483.87 268.69L484.80 270.20L485.73 272.16L486.67 274.47L487.60 276.99L488.53 279.53L489.47 281.92L490.40 283.98L491.33 285.57L492.27 286.62L493.20 287.07L494.13 286.95L495.07 286.34L496.00 285.36L496.93 284.15L497.87 282.85L498.80 281.61L499.73 280.53L500.67 279.66L501.60 279.03L502.53 278.58L503.47 278.26L504.40 277.94L505.33 277.53L506.27 276.91L507.20 276.02L508.13 274.81L509.07 273.29L510.00 271.55L510.93 269.67L511.87 267.82L512.80 266.15L513.73 264.83L514.67 263.99L515.60 263.73L516.53 264.10L517.47 265.09L518.40 266.63L519.33 268.59L520.27 270.82L521.20 273.14L522.13 275.38L523.07 277.39L524.00 279.06" fill="none" stroke="#8368a0" stroke-width="1.95" />
+<text x="468" y="316" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#132634">转矩</text>
+<text x="468" y="337" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#425e71">仅 MCC5</text>
+<text x="296" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="15.5" font-weight="700" text-anchor="middle" fill="#17374e">HUSTmotor  振动＋声学 ｜ SCARA  振动＋电气 ｜ MCC5  振动＋电流＋转矩</text>
+<path d="M26 378L564 378" fill="none" stroke="#c5d2db" stroke-width="1.6" />
+<text x="295" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">各模态的特征提取</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="24.000" aria-label="x_{i}^{m}">
+<tspan x="35.776" y="447.000" font-size="24.000" font-style="italic">x</tspan>
+<tspan x="48.784" y="453.000" font-size="17.280" font-style="italic">i</tspan>
+<tspan x="48.784" y="436.680" font-size="17.280" font-style="italic">m</tspan>
+</text>
+<path d="M66 440 L84.2 440.0" fill="none" stroke="#425e71" stroke-width="2.4" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(91 440) rotate(0.0)" />
+<rect x="91" y="415" width="126" height="51" rx="8" fill="#eff4f8" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="154.0" y="436.43" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#132634">冻结</text>
+<text x="154.0" y="457.15000000000003" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#132634">一维卷积</text>
+<path d="M196 430v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#425e71" stroke-width="2" />
+<rect x="193" y="429" width="14" height="11" rx="2" fill="#425e71" stroke="none" stroke-width="1.5" />
+<ellipse cx="200" cy="434" rx="1.6" ry="1.6" fill="#fff" stroke="none" stroke-width="1.6" />
+<path d="M217 440 L239.2 440.0" fill="none" stroke="#425e71" stroke-width="2.4" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(246 440) rotate(0.0)" />
+<rect x="246" y="415" width="156" height="51" rx="8" fill="#e4eff8" stroke="#3679af" stroke-width="1.5" />
+<text x="324.0" y="436.43" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#17374e">可适应的 BN</text>
+<text x="324.0" y="457.15000000000003" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#17374e">仿射参数 γ、β</text>
+<path d="M402 440 L427.2 440.0" fill="none" stroke="#425e71" stroke-width="2.4" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(434 440) rotate(0.0)" />
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="23.000" aria-label="h_{i}^{m} ∈ ℝ^{512}">
+<tspan x="443.784" y="447.000" font-size="23.000" font-style="italic">h</tspan>
+<tspan x="456.250" y="452.750" font-size="16.560" font-style="italic">i</tspan>
+<tspan x="456.250" y="437.110" font-size="16.560" font-style="italic">m</tspan>
+<tspan x="474.881" y="447.000" font-size="23.000" font-style="normal">∈</tspan>
+<tspan x="498.520" y="447.000" font-size="23.000" font-style="italic">ℝ</tspan>
+<tspan x="517.376" y="437.110" font-size="16.560" font-style="normal">512</tspan>
+</text>
+<text x="298" y="490" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#425e71">采用当前批统计量 · 编码器仅前向一次</text>
+<g inkscape:label="Feature fan-out before concatenation">
+<path d="M493 461V507H49V662" fill="none" stroke="#425e71" stroke-width="2.3" />
+<ellipse cx="49" cy="558" rx="3.5" ry="3.5" fill="#425e71" stroke="none" stroke-width="1.6" />
+<path d="M49 558 L70.88 558.0" fill="none" stroke="#425e71" stroke-width="2.2" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#425e71" transform="translate(77 558) rotate(0.0)" />
+<rect x="77" y="522" width="378" height="72" rx="8" fill="#e9f7f4" stroke="#098678" stroke-width="1.5" />
+<path d="M92 545v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#425e71" stroke-width="2" />
+<rect x="89" y="544" width="14" height="11" rx="2" fill="#425e71" stroke="none" stroke-width="1.5" />
+<ellipse cx="96" cy="549" rx="1.6" ry="1.6" fill="#fff" stroke="none" stroke-width="1.6" />
+<text x="270" y="552" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="20.5" font-weight="700" text-anchor="middle" fill="#17374e">冻结的批统计匹配辅助头（S 头）</text>
+<text x="267" y="578" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.6" font-weight="400" text-anchor="middle" fill="#132634">用源域批统计特征训练，每个模态一个头</text>
+<path d="M455 558 L475.2 558.0" fill="none" stroke="#098678" stroke-width="2.4" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(482 558) rotate(0.0)" />
+<rect x="482" y="535" width="75" height="46" rx="8" fill="#fff" stroke="#098678" stroke-width="1.7" />
+<text fill="#098678" font-family="Times New Roman, Liberation Serif, serif" font-size="26.000" aria-label="q_{i}^{m}">
+<tspan x="504.674" y="565.000" font-size="26.000" font-style="italic">q</tspan>
+<tspan x="518.766" y="571.500" font-size="18.720" font-style="italic">i</tspan>
+<tspan x="518.766" y="553.820" font-size="18.720" font-style="italic">m</tspan>
+</text>
+<ellipse cx="49" cy="662" rx="3.5" ry="3.5" fill="#425e71" stroke="none" stroke-width="1.6" />
+<path d="M49 662 L70.88 662.0" fill="none" stroke="#425e71" stroke-width="2.2" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#425e71" transform="translate(77 662) rotate(0.0)" />
+<rect x="77" y="626" width="378" height="72" rx="8" fill="#e4eff8" stroke="#3679af" stroke-width="1.5" />
+<path d="M92 649v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#425e71" stroke-width="2" />
+<rect x="89" y="648" width="14" height="11" rx="2" fill="#425e71" stroke="none" stroke-width="1.5" />
+<ellipse cx="96" cy="653" rx="1.6" ry="1.6" fill="#fff" stroke="none" stroke-width="1.6" />
+<text x="270" y="656" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="20.5" font-weight="700" text-anchor="middle" fill="#17374e">冻结的融合分类器</text>
+<text x="267" y="682" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.6" font-weight="400" text-anchor="middle" fill="#132634">输入各模态拼接后的特征</text>
+<path d="M455 662 L475.2 662.0" fill="none" stroke="#3679af" stroke-width="2.4" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#3679af" transform="translate(482 662) rotate(0.0)" />
+<rect x="482" y="639" width="75" height="46" rx="8" fill="#fff" stroke="#3679af" stroke-width="1.7" />
+<text fill="#3679af" font-family="Times New Roman, Liberation Serif, serif" font-size="26.000" aria-label="p_{i}^{F}">
+<tspan x="506.749" y="669.000" font-size="26.000" font-style="italic">p</tspan>
+<tspan x="520.841" y="675.500" font-size="18.720" font-style="italic">i</tspan>
+<tspan x="520.841" y="657.820" font-size="18.720" font-style="italic">F</tspan>
+</text>
+<rect x="34" y="724" width="524" height="78" rx="8" fill="#ebf6f4" stroke="#8cbbb5" stroke-width="1.5" />
+<text x="296" y="759" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#096c62">CPER-TTA  /  R08+C8</text>
+<text x="296" y="785" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#17374e">候选提名、分歧门控和类别对复核共用同一组 S 头。</text>
+</g>
+</g>
+<g inkscape:label="B — Proposal and gating" inkscape:groupmode="layer">
+<rect x="620" y="10" width="565" height="825" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
+<path d="M621 88V25Q621 11 635 11H1170Q1184 11 1184 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0" />
+<text x="902.5" y="44" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(b) 模态竞争与选择性门控</text>
+<text x="902.5" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">何时应采纳模态证据，改变融合判断？</text>
+<rect x="640" y="132" width="525" height="147" rx="10" fill="#eff4f8" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="902" y="160" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">基于熵的模态路由</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="23.000" aria-label="δ_{k} = (1/B) ∑_{i} [h(p_{i}^{F}) − h(p_{i}^{V})]">
+<tspan x="766.990" y="193.000" font-size="23.000" font-style="italic">δ</tspan>
+<tspan x="778.795" y="198.750" font-size="16.560" font-style="italic">k</tspan>
+<tspan x="792.825" y="193.000" font-size="23.000" font-style="normal">=</tspan>
+<tspan x="811.545" y="193.000" font-size="23.000" font-style="normal">(</tspan>
+<tspan x="819.203" y="193.000" font-size="23.000" font-style="normal">1</tspan>
+<tspan x="830.703" y="193.000" font-size="23.000" font-style="normal">/</tspan>
+<tspan x="837.093" y="193.000" font-size="23.000" font-style="italic">B</tspan>
+<tspan x="853.401" y="193.000" font-size="23.000" font-style="normal">)</tspan>
+<tspan x="866.809" y="193.000" font-size="23.000" font-style="normal">∑</tspan>
+<tspan x="883.207" y="198.750" font-size="16.560" font-style="italic">i</tspan>
+<tspan x="893.558" y="193.000" font-size="23.000" font-style="normal">[</tspan>
+<tspan x="901.216" y="193.000" font-size="23.000" font-style="italic">h</tspan>
+<tspan x="913.682" y="193.000" font-size="23.000" font-style="normal">(</tspan>
+<tspan x="921.340" y="193.000" font-size="23.000" font-style="italic">p</tspan>
+<tspan x="933.806" y="198.750" font-size="16.560" font-style="italic">i</tspan>
+<tspan x="933.806" y="183.110" font-size="16.560" font-style="italic">F</tspan>
+<tspan x="943.015" y="193.000" font-size="23.000" font-style="normal">)</tspan>
+<tspan x="956.424" y="193.000" font-size="23.000" font-style="normal">−</tspan>
+<tspan x="975.143" y="193.000" font-size="23.000" font-style="italic">h</tspan>
+<tspan x="987.609" y="193.000" font-size="23.000" font-style="normal">(</tspan>
+<tspan x="995.268" y="193.000" font-size="23.000" font-style="italic">q</tspan>
+<tspan x="1007.734" y="198.750" font-size="16.560" font-style="italic">i</tspan>
+<tspan x="1007.734" y="183.110" font-size="16.560" font-style="italic">V</tspan>
+<tspan x="1019.693" y="193.000" font-size="23.000" font-style="normal">)</tspan>
+<tspan x="1027.351" y="193.000" font-size="23.000" font-style="normal">]</tspan>
+</text>
+<text x="902" y="217" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.8" font-weight="400" text-anchor="middle" fill="#425e71">归一化熵 h · 以振动模态 V 为参照</text>
+<path d="M900 227L900 269" fill="none" stroke="#c5d2db" stroke-width="1.6" />
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="20.000" aria-label="δ_{k} &gt; 0">
+<tspan x="745.628" y="242.000" font-size="20.000" font-style="italic">δ</tspan>
+<tspan x="755.893" y="247.000" font-size="14.400" font-style="italic">k</tspan>
+<tspan x="768.093" y="242.000" font-size="20.000" font-style="normal">&gt;</tspan>
+<tspan x="784.372" y="242.000" font-size="20.000" font-style="normal">0</tspan>
+</text>
+<text x="770" y="266" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#132634">仅用振动模态</text>
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="20.000" aria-label="δ_{k} ≤ 0">
+<tspan x="1008.778" y="242.000" font-size="20.000" font-style="italic">δ</tspan>
+<tspan x="1019.043" y="247.000" font-size="14.400" font-style="italic">k</tspan>
+<tspan x="1031.243" y="242.000" font-size="20.000" font-style="normal">≤</tspan>
+<tspan x="1047.222" y="242.000" font-size="20.000" font-style="normal">0</tspan>
+</text>
+<text x="1033" y="266" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#132634">各模态加权混合</text>
+<path d="M902 279 L902.0 299.88" fill="none" stroke="#425e71" stroke-width="2.2" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#425e71" transform="translate(902 306) rotate(90.0)" />
+<text x="980" y="298" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.3" font-weight="400" text-anchor="start" fill="#425e71">路由分布</text>
+<text fill="#425e71" font-family="Times New Roman, Liberation Serif, serif" font-size="19.000" aria-label="Q_{i}">
+<tspan x="1083.840" y="298.000" font-size="19.000" font-style="italic">Q</tspan>
+<tspan x="1098.360" y="302.750" font-size="13.680" font-style="italic">i</tspan>
+</text>
+<rect x="640" y="306" width="525" height="166" rx="8" fill="#fff" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="902" y="333" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">模态引导的候选生成</text>
+<text x="688" y="360" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="400" text-anchor="start" fill="#132634">融合首选</text>
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="a_{i}">
+<tspan x="788.455" y="360.000" font-size="22.000" font-style="italic">a</tspan>
+<tspan x="799.145" y="365.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<text x="843" y="360" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="400" text-anchor="start" fill="#132634">挑战类别</text>
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="j_{i}">
+<tspan x="923.282" y="360.000" font-size="22.000" font-style="italic">j</tspan>
+<tspan x="930.318" y="365.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<text x="968" y="360" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="start" fill="#425e71">按概率选自</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="20.000" aria-label="Q_{i}">
+<tspan x="1072.358" y="360.000" font-size="20.000" font-style="italic">Q</tspan>
+<tspan x="1087.642" y="365.000" font-size="14.400" font-style="italic">i</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="18.000" aria-label="j_{i} ≠ a_{i}">
+<tspan x="1106.708" y="360.000" font-size="18.000" font-style="italic">j</tspan>
+<tspan x="1112.465" y="364.500" font-size="12.960" font-style="italic">i</tspan>
+<tspan x="1120.565" y="360.000" font-size="18.000" font-style="normal">≠</tspan>
+<tspan x="1134.945" y="360.000" font-size="18.000" font-style="italic">a</tspan>
+<tspan x="1143.692" y="364.500" font-size="12.960" font-style="italic">i</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="E_{i} = Q_{i}(j_{i}) − Q_{i}(a_{i})">
+<tspan x="680.810" y="404.000" font-size="21.000" font-style="italic">E</tspan>
+<tspan x="694.518" y="409.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="703.969" y="404.000" font-size="21.000" font-style="normal">=</tspan>
+<tspan x="721.061" y="404.000" font-size="21.000" font-style="italic">Q</tspan>
+<tspan x="737.109" y="409.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="741.309" y="404.000" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="748.302" y="404.000" font-size="21.000" font-style="italic">j</tspan>
+<tspan x="755.018" y="409.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="759.218" y="404.000" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="771.460" y="404.000" font-size="21.000" font-style="normal">−</tspan>
+<tspan x="788.553" y="404.000" font-size="21.000" font-style="italic">Q</tspan>
+<tspan x="804.600" y="409.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="808.801" y="404.000" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="815.793" y="404.000" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="825.997" y="409.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="830.198" y="404.000" font-size="21.000" font-style="normal">)</tspan>
+</text>
+<path d="M867 374L867 421" fill="none" stroke="#c5d2db" stroke-width="1.6" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="20.000" aria-label="D_{i} =">
+<tspan x="905.956" y="403.400" font-size="20.000" font-style="italic">D</tspan>
+<tspan x="921.240" y="408.400" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="930.241" y="403.400" font-size="20.000" font-style="normal">=</tspan>
+</text>
+<path d="M947.51875 398L1130.043625 398" fill="none" stroke="#132634" stroke-width="1.35" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="20.000" aria-label="p_{i}^{F}(a_{i}) − p_{i}^{F}(j_{i})">
+<tspan x="983.918" y="388.800" font-size="20.000" font-style="italic">p</tspan>
+<tspan x="994.758" y="393.800" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="994.758" y="380.200" font-size="14.400" font-style="italic">F</tspan>
+<tspan x="1002.766" y="388.800" font-size="20.000" font-style="normal">(</tspan>
+<tspan x="1009.425" y="388.800" font-size="20.000" font-style="italic">a</tspan>
+<tspan x="1019.143" y="393.800" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="1023.144" y="388.800" font-size="20.000" font-style="normal">)</tspan>
+<tspan x="1034.803" y="388.800" font-size="20.000" font-style="normal">−</tspan>
+<tspan x="1051.081" y="388.800" font-size="20.000" font-style="italic">p</tspan>
+<tspan x="1061.921" y="393.800" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="1061.921" y="380.200" font-size="14.400" font-style="italic">F</tspan>
+<tspan x="1069.929" y="388.800" font-size="20.000" font-style="normal">(</tspan>
+<tspan x="1076.588" y="388.800" font-size="20.000" font-style="italic">j</tspan>
+<tspan x="1082.985" y="393.800" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="1086.985" y="388.800" font-size="20.000" font-style="normal">)</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="20.000" aria-label="p_{i}^{F}(a_{i}) + p_{i}^{F}(j_{i}) + 10^{−12}">
+<tspan x="952.019" y="418.400" font-size="20.000" font-style="italic">p</tspan>
+<tspan x="962.859" y="423.400" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="962.859" y="409.800" font-size="14.400" font-style="italic">F</tspan>
+<tspan x="970.866" y="418.400" font-size="20.000" font-style="normal">(</tspan>
+<tspan x="977.526" y="418.400" font-size="20.000" font-style="italic">a</tspan>
+<tspan x="987.244" y="423.400" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="991.244" y="418.400" font-size="20.000" font-style="normal">)</tspan>
+<tspan x="1002.904" y="418.400" font-size="20.000" font-style="normal">+</tspan>
+<tspan x="1019.182" y="418.400" font-size="20.000" font-style="italic">p</tspan>
+<tspan x="1030.022" y="423.400" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="1030.022" y="409.800" font-size="14.400" font-style="italic">F</tspan>
+<tspan x="1038.030" y="418.400" font-size="20.000" font-style="normal">(</tspan>
+<tspan x="1044.689" y="418.400" font-size="20.000" font-style="italic">j</tspan>
+<tspan x="1051.085" y="423.400" font-size="14.400" font-style="italic">i</tspan>
+<tspan x="1055.086" y="418.400" font-size="20.000" font-style="normal">)</tspan>
+<tspan x="1066.745" y="418.400" font-size="20.000" font-style="normal">+</tspan>
+<tspan x="1083.023" y="418.400" font-size="20.000" font-style="normal">1</tspan>
+<tspan x="1093.023" y="418.400" font-size="20.000" font-style="normal">0</tspan>
+<tspan x="1103.023" y="409.800" font-size="14.400" font-style="normal">−12</tspan>
+</text>
+<rect x="704" y="429" width="397" height="35" rx="6" fill="#e4eff8" stroke="none" stroke-width="1.5" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="b_{i} = j_{i}">
+<tspan x="736.417" y="453.000" font-size="22.000" font-style="italic">b</tspan>
+<tspan x="748.341" y="458.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="758.241" y="453.000" font-size="22.000" font-style="normal">=</tspan>
+<tspan x="776.147" y="453.000" font-size="22.000" font-style="italic">j</tspan>
+<tspan x="783.183" y="458.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<text x="814" y="453" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">若</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="E_{i} &gt; D_{i}">
+<tspan x="839.310" y="453.000" font-size="22.000" font-style="italic">E</tspan>
+<tspan x="853.671" y="458.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="863.572" y="453.000" font-size="22.000" font-style="normal">&gt;</tspan>
+<tspan x="881.478" y="453.000" font-size="22.000" font-style="italic">D</tspan>
+<tspan x="898.290" y="458.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<text x="984" y="453" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">否则取</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="a_{i}">
+<tspan x="1046.455" y="453.000" font-size="22.000" font-style="italic">a</tspan>
+<tspan x="1057.145" y="458.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<path d="M902 472 L902.0 490.88" fill="none" stroke="#425e71" stroke-width="2.4" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#425e71" transform="translate(902 497) rotate(90.0)" />
+<path d="M731 545 L902 497 L1073 545 L902 593Z" fill="#e4eff8" stroke="#425e71" stroke-width="1.8" />
+<text x="902" y="542" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.7" font-weight="700" text-anchor="middle" fill="#17374e">门控前一致？</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="b_{i} = a_{i}">
+<tspan x="874.590" y="568.000" font-size="22.000" font-style="italic">b</tspan>
+<tspan x="886.514" y="573.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="896.414" y="568.000" font-size="22.000" font-style="normal">=</tspan>
+<tspan x="914.320" y="568.000" font-size="22.000" font-style="italic">a</tspan>
+<tspan x="925.010" y="573.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<text x="1100" y="532" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#006d62">是</text>
+<path d="M902 593 L902.0 612.2" fill="none" stroke="#425e71" stroke-width="2.7" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(902 619) rotate(90.0)" />
+<text x="937" y="612" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#425e71">否</text>
+<rect x="640" y="619" width="525" height="103" rx="9" fill="#eff4f8" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="902" y="644" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">选择性候选门控</text>
+<text x="902" y="668" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#425e71">历史分歧率与当前窗口的模态支持</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="J_{i} = q_{k} + (1 − q_{k})s_{i}">
+<tspan x="693.334" y="702.000" font-size="22.000" font-style="italic">J</tspan>
+<tspan x="702.821" y="707.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="712.722" y="702.000" font-size="22.000" font-style="normal">=</tspan>
+<tspan x="730.628" y="702.000" font-size="22.000" font-style="italic">γ</tspan>
+<tspan x="742.552" y="707.500" font-size="15.840" font-style="italic">k</tspan>
+<tspan x="755.972" y="702.000" font-size="22.000" font-style="normal">+</tspan>
+<tspan x="773.878" y="702.000" font-size="22.000" font-style="normal">(</tspan>
+<tspan x="781.203" y="702.000" font-size="22.000" font-style="normal">1</tspan>
+<tspan x="797.703" y="702.000" font-size="22.000" font-style="normal">−</tspan>
+<tspan x="815.609" y="702.000" font-size="22.000" font-style="italic">γ</tspan>
+<tspan x="827.533" y="707.500" font-size="15.840" font-style="italic">k</tspan>
+<tspan x="835.453" y="702.000" font-size="22.000" font-style="normal">)</tspan>
+<tspan x="842.778" y="702.000" font-size="22.000" font-style="italic">s</tspan>
+<tspan x="852.265" y="707.500" font-size="15.840" font-style="italic">i</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="c_{i} = p_{i}^{F}(a_{i}) − p_{i}^{F}(b_{i})">
+<tspan x="952.687" y="702.000" font-size="21.000" font-style="italic">c</tspan>
+<tspan x="962.891" y="707.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="972.342" y="702.000" font-size="21.000" font-style="normal">=</tspan>
+<tspan x="989.434" y="702.000" font-size="21.000" font-style="italic">p</tspan>
+<tspan x="1000.816" y="707.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1000.816" y="692.970" font-size="15.120" font-style="italic">F</tspan>
+<tspan x="1009.224" y="702.000" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1016.216" y="702.000" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1026.420" y="707.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1030.621" y="702.000" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1042.863" y="702.000" font-size="21.000" font-style="normal">−</tspan>
+<tspan x="1059.955" y="702.000" font-size="21.000" font-style="italic">p</tspan>
+<tspan x="1071.337" y="707.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1071.337" y="692.970" font-size="15.120" font-style="italic">F</tspan>
+<tspan x="1079.745" y="702.000" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1086.738" y="702.000" font-size="21.000" font-style="italic">b</tspan>
+<tspan x="1098.120" y="707.250" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1102.320" y="702.000" font-size="21.000" font-style="normal">)</tspan>
+</text>
+<path d="M806 748 L902 722 L998 748 L902 774Z" fill="#fff" stroke="#425e71" stroke-width="1.8" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="J_{i} ≥ c_{i} ?">
+<tspan x="868.340" y="754.000" font-size="22.000" font-style="italic">J</tspan>
+<tspan x="877.827" y="759.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="887.727" y="754.000" font-size="22.000" font-style="normal">≥</tspan>
+<tspan x="905.303" y="754.000" font-size="22.000" font-style="italic">c</tspan>
+<tspan x="915.993" y="759.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="925.894" y="754.000" font-size="22.000" font-style="normal">?</tspan>
+</text>
+<path d="M806 748 L762 748 L762.0 764.88" fill="none" stroke="#3679af" stroke-width="2.5" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#3679af" transform="translate(762 771) rotate(90.0)" />
+<path d="M998 748 L1042 748 L1042.0 764.88" fill="none" stroke="#425e71" stroke-width="2.5" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#425e71" transform="translate(1042 771) rotate(90.0)" />
+<text x="732" y="754" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#3679af">是</text>
+<text x="1072" y="754" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#425e71">否</text>
+<rect x="647" y="771" width="230" height="53" rx="9" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="762.0" y="792" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#17374e">采纳候选</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="b_{i}">
+<tspan x="754.209" y="814.000" font-size="21.000" font-style="italic">b</tspan>
+<tspan x="765.591" y="819.250" font-size="15.120" font-style="italic">i</tspan>
+</text>
+<rect x="927" y="771" width="230" height="53" rx="9" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="1042.0" y="792" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#17374e">保留融合首选</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="a_{i}">
+<tspan x="1034.798" y="814.000" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1045.002" y="819.250" font-size="15.120" font-style="italic">i</tspan>
+</text>
+</g>
+<g inkscape:label="C — Selective class-pair review" inkscape:groupmode="layer">
+<rect x="1230" y="10" width="560" height="825" rx="14" fill="#f2faf8" stroke="#006d62" stroke-width="2" />
+<path d="M1231 88V25Q1231 11 1245 11H1775Q1789 11 1789 25V88Z" fill="#deefeb" stroke="none" stroke-width="0" />
+<text x="1510.0" y="44" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(c) 类别对证据复核</text>
+<text x="1510.0" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">次选类别的证据足以改变融合首选吗？</text>
+<rect x="1247" y="108" width="299" height="108" rx="9" fill="#fff" stroke="#80ada8" stroke-width="1.5" />
+<text x="1373" y="135" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.7" font-weight="700" text-anchor="middle" fill="#17374e">融合概率最高的两类</text>
+<text fill="#3679af" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="p_{i}^{F}">
+<tspan x="1489.634" y="135.000" font-size="22.000" font-style="italic">p</tspan>
+<tspan x="1501.558" y="140.500" font-size="15.840" font-style="italic">i</tspan>
+<tspan x="1501.558" y="125.540" font-size="15.840" font-style="italic">F</tspan>
+</text>
+<text x="1322" y="161" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#425e71">首选</text>
+<text x="1468" y="161" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#425e71">次选</text>
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="24.000" aria-label="a_{i}">
+<tspan x="1291.769" y="194.000" font-size="24.000" font-style="italic">a</tspan>
+<tspan x="1303.431" y="200.000" font-size="17.280" font-style="italic">i</tspan>
+</text>
+<text fill="#006d62" font-family="Times New Roman, Liberation Serif, serif" font-size="24.000" aria-label="t_{i}">
+<tspan x="1439.762" y="194.000" font-size="24.000" font-style="italic">t</tspan>
+<tspan x="1447.437" y="200.000" font-size="17.280" font-style="italic">i</tspan>
+</text>
+<rect x="1327" y="174" width="9" height="22" rx="0" fill="#3679af" stroke="none" stroke-width="1.5" />
+<rect x="1339" y="182" width="9" height="14" rx="0" fill="#c5d2db" stroke="none" stroke-width="1.5" />
+<rect x="1351" y="189" width="9" height="7" rx="0" fill="#c5d2db" stroke="none" stroke-width="1.5" />
+<path d="M1324 196L1363 196" fill="none" stroke="#425e71" stroke-width="1.1" />
+<rect x="1473" y="174" width="9" height="22" rx="0" fill="#c5d2db" stroke="none" stroke-width="1.5" />
+<rect x="1485" y="182" width="9" height="14" rx="0" fill="#098678" stroke="none" stroke-width="1.5" />
+<rect x="1497" y="189" width="9" height="7" rx="0" fill="#c5d2db" stroke="none" stroke-width="1.5" />
+<path d="M1470 196L1509 196" fill="none" stroke="#425e71" stroke-width="1.1" />
+<path d="M1396 149L1396 199" fill="none" stroke="#c5d2db" stroke-width="1.6" />
+<path d="M1397 216 L1397.0 236.88" fill="none" stroke="#098678" stroke-width="2.5" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#098678" transform="translate(1397 243) rotate(90.0)" />
+<rect x="1247" y="243" width="299" height="214" rx="9" fill="#fff" stroke="#80ada8" stroke-width="1.5" />
+<text x="1397" y="268" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="20.5" font-weight="700" text-anchor="middle" fill="#17374e">S 头的类别对证据</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="L_{im} =">
+<tspan x="1289.138" y="306.670" font-size="21.000" font-style="italic">L</tspan>
+<tspan x="1302.847" y="311.920" font-size="15.120" font-style="italic">im</tspan>
+<tspan x="1324.058" y="306.670" font-size="21.000" font-style="normal">=</tspan>
+</text>
+<path d="M1341.8999281249999 301L1504.861559375 301" fill="none" stroke="#132634" stroke-width="1.35" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="q_{i}^{m}(t_{i}) − q_{i}^{m}(a_{i})">
+<tspan x="1362.422" y="291.340" font-size="21.000" font-style="italic">q</tspan>
+<tspan x="1373.804" y="296.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1373.804" y="282.310" font-size="15.120" font-style="italic">m</tspan>
+<tspan x="1385.564" y="291.340" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1392.557" y="291.340" font-size="21.000" font-style="italic">t</tspan>
+<tspan x="1399.273" y="296.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1403.473" y="291.340" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1415.716" y="291.340" font-size="21.000" font-style="normal">−</tspan>
+<tspan x="1432.808" y="291.340" font-size="21.000" font-style="italic">q</tspan>
+<tspan x="1444.190" y="296.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1444.190" y="282.310" font-size="15.120" font-style="italic">m</tspan>
+<tspan x="1455.950" y="291.340" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1462.943" y="291.340" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1473.147" y="296.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1477.347" y="291.340" font-size="21.000" font-style="normal">)</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="q_{i}^{m}(t_{i}) + q_{i}^{m}(a_{i}) + ε">
+<tspan x="1346.400" y="322.420" font-size="21.000" font-style="italic">q</tspan>
+<tspan x="1357.782" y="327.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1357.782" y="313.390" font-size="15.120" font-style="italic">m</tspan>
+<tspan x="1369.542" y="322.420" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1376.535" y="322.420" font-size="21.000" font-style="italic">t</tspan>
+<tspan x="1383.251" y="327.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1387.451" y="322.420" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1399.694" y="322.420" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1416.786" y="322.420" font-size="21.000" font-style="italic">q</tspan>
+<tspan x="1428.168" y="327.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1428.168" y="313.390" font-size="15.120" font-style="italic">m</tspan>
+<tspan x="1439.928" y="322.420" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1446.921" y="322.420" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1457.125" y="327.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1461.325" y="322.420" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1473.568" y="322.420" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1490.660" y="322.420" font-size="21.000" font-style="italic">ε</tspan>
+</text>
+<path d="M1396 346 L1376.44 346.0" fill="none" stroke="#3679af" stroke-width="3" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#3679af" transform="translate(1371 346) rotate(180.0)" />
+<path d="M1396 346 L1415.56 346.0" fill="none" stroke="#098678" stroke-width="3" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#098678" transform="translate(1421 346) rotate(0.0)" />
+<text x="1309" y="352" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="700" text-anchor="middle" fill="#3679af">支持首选</text>
+<text x="1484" y="352" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="700" text-anchor="middle" fill="#006d62">支持次选</text>
+<path d="M1396 338L1396 354" fill="none" stroke="#425e71" stroke-width="1.6" />
+<path d="M1262 364L1530 364" fill="none" stroke="#c5d2db" stroke-width="1.6" />
+<text x="1397" y="386" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17374e">融合首选的相对优势</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="A_{i} =">
+<tspan x="1297.201" y="426.670" font-size="21.000" font-style="italic">A</tspan>
+<tspan x="1313.249" y="431.920" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1322.700" y="426.670" font-size="21.000" font-style="normal">=</tspan>
+</text>
+<path d="M1340.54181875 421L1496.798675 421" fill="none" stroke="#132634" stroke-width="1.35" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="p_{i}^{F}(a_{i}) − p_{i}^{F}(t_{i})">
+<tspan x="1361.064" y="411.340" font-size="21.000" font-style="italic">p</tspan>
+<tspan x="1372.446" y="416.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1372.446" y="402.310" font-size="15.120" font-style="italic">F</tspan>
+<tspan x="1380.854" y="411.340" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1387.846" y="411.340" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1398.050" y="416.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1402.251" y="411.340" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1414.493" y="411.340" font-size="21.000" font-style="normal">−</tspan>
+<tspan x="1431.585" y="411.340" font-size="21.000" font-style="italic">p</tspan>
+<tspan x="1442.967" y="416.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1442.967" y="402.310" font-size="15.120" font-style="italic">F</tspan>
+<tspan x="1451.375" y="411.340" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1458.368" y="411.340" font-size="21.000" font-style="italic">t</tspan>
+<tspan x="1465.084" y="416.590" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1469.284" y="411.340" font-size="21.000" font-style="normal">)</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="p_{i}^{F}(a_{i}) + p_{i}^{F}(t_{i}) + ε">
+<tspan x="1345.042" y="442.420" font-size="21.000" font-style="italic">p</tspan>
+<tspan x="1356.424" y="447.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1356.424" y="433.390" font-size="15.120" font-style="italic">F</tspan>
+<tspan x="1364.832" y="442.420" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1371.824" y="442.420" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1382.028" y="447.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1386.229" y="442.420" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1398.471" y="442.420" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1415.563" y="442.420" font-size="21.000" font-style="italic">p</tspan>
+<tspan x="1426.945" y="447.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1426.945" y="433.390" font-size="15.120" font-style="italic">F</tspan>
+<tspan x="1435.353" y="442.420" font-size="21.000" font-style="normal">(</tspan>
+<tspan x="1442.346" y="442.420" font-size="21.000" font-style="italic">t</tspan>
+<tspan x="1449.062" y="447.670" font-size="15.120" font-style="italic">i</tspan>
+<tspan x="1453.262" y="442.420" font-size="21.000" font-style="normal">)</tspan>
+<tspan x="1465.505" y="442.420" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1482.597" y="442.420" font-size="21.000" font-style="italic">ε</tspan>
+</text>
+<rect x="1561" y="108" width="212" height="349" rx="9" fill="#fff" stroke="#80ada8" stroke-width="1.5" />
+<text x="1667" y="135" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.3" font-weight="700" text-anchor="middle" fill="#17374e">历史一致性</text>
+<text x="1667" y="158" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.3" font-weight="700" text-anchor="middle" fill="#17374e">加权</text>
+<rect x="1572" y="176" width="190" height="83" rx="7" fill="#e9f7f4" stroke="none" stroke-width="1.5" />
+<text x="1667" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.2" font-weight="400" text-anchor="middle" fill="#132634">S 头预测</text>
+<text x="1667" y="220" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.7" font-weight="400" text-anchor="middle" fill="#132634">与融合首选是否一致</text>
+<text x="1667" y="243" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.7" font-weight="400" text-anchor="middle" fill="#132634">统计全部历史窗口</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="r_{k,m} =">
+<tspan x="1591.428" y="307.670" font-size="21.000" font-style="italic">r</tspan>
+<tspan x="1599.303" y="312.920" font-size="15.120" font-style="italic">k,m</tspan>
+<tspan x="1627.653" y="307.670" font-size="21.000" font-style="normal">=</tspan>
+</text>
+<path d="M1645.4950718750001 302L1742.5718281250001 302" fill="none" stroke="#132634" stroke-width="1.35" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="H_{k−1,m} + 1">
+<tspan x="1649.995" y="292.340" font-size="21.000" font-style="italic">H</tspan>
+<tspan x="1666.043" y="297.590" font-size="15.120" font-style="italic">k−1,m</tspan>
+<tspan x="1710.480" y="292.340" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1727.572" y="292.340" font-size="21.000" font-style="normal">1</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="n_{k−1} + 2">
+<tspan x="1660.098" y="323.420" font-size="21.000" font-style="italic">n</tspan>
+<tspan x="1671.480" y="328.670" font-size="15.120" font-style="italic">k−1</tspan>
+<tspan x="1700.377" y="323.420" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1717.469" y="323.420" font-size="21.000" font-style="normal">2</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="ρ_{k,m} =">
+<tspan x="1590.739" y="380.670" font-size="21.000" font-style="italic">ρ</tspan>
+<tspan x="1602.101" y="385.920" font-size="15.120" font-style="italic">k,m</tspan>
+<tspan x="1630.452" y="380.670" font-size="21.000" font-style="normal">=</tspan>
+</text>
+<path d="M1648.29365 375L1743.26121875 375" fill="none" stroke="#132634" stroke-width="1.35" />
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="r_{k,m}">
+<tspan x="1680.290" y="365.340" font-size="21.000" font-style="italic">r</tspan>
+<tspan x="1688.164" y="370.590" font-size="15.120" font-style="italic">k,m</tspan>
+</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="∑_{ℓ} r_{k,ℓ} + ε">
+<tspan x="1652.794" y="396.420" font-size="21.000" font-style="normal">∑</tspan>
+<tspan x="1667.766" y="401.670" font-size="15.120" font-style="italic">ℓ</tspan>
+<tspan x="1680.259" y="396.420" font-size="21.000" font-style="italic">r</tspan>
+<tspan x="1688.134" y="401.670" font-size="15.120" font-style="italic">k,ℓ</tspan>
+<tspan x="1711.967" y="396.420" font-size="21.000" font-style="normal">+</tspan>
+<tspan x="1729.059" y="396.420" font-size="21.000" font-style="italic">ε</tspan>
+</text>
+<text x="1667" y="421" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#425e71">H 为一致次数</text>
+<text x="1667" y="444" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#425e71">n 为历史窗口数</text>
+<path d="M1397 457 L1397.0 476.2" fill="none" stroke="#098678" stroke-width="2.6" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(1397 483) rotate(90.0)" />
+<path d="M1667 457 L1667.0 476.2" fill="none" stroke="#098678" stroke-width="2.6" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(1667 483) rotate(90.0)" />
+<rect x="1247" y="483" width="526" height="144" rx="10" fill="#def3ef" stroke="#098678" stroke-width="1.9" />
+<text x="1510" y="514" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#006d62">类别对证据的历史赋权（C8）</text>
+<text x="1510" y="543" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="400" text-anchor="middle" fill="#132634">仅复核原始候选与融合首选一致的窗口</text>
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="30.000" aria-label="z_{i} = ∑_{m} ρ_{k,m} L_{im} − A_{i}">
+<tspan x="1380.927" y="584.000" font-size="30.000" font-style="italic">z</tspan>
+<tspan x="1395.504" y="591.500" font-size="21.600" font-style="italic">i</tspan>
+<tspan x="1409.005" y="584.000" font-size="30.000" font-style="normal">=</tspan>
+<tspan x="1433.422" y="584.000" font-size="30.000" font-style="normal">∑</tspan>
+<tspan x="1454.811" y="591.500" font-size="21.600" font-style="italic">m</tspan>
+<tspan x="1479.112" y="584.000" font-size="30.000" font-style="italic">ρ</tspan>
+<tspan x="1495.344" y="591.500" font-size="21.600" font-style="italic">k,m</tspan>
+<tspan x="1535.845" y="584.000" font-size="30.000" font-style="italic">L</tspan>
+<tspan x="1555.428" y="591.500" font-size="21.600" font-style="italic">im</tspan>
+<tspan x="1585.729" y="584.000" font-size="30.000" font-style="normal">−</tspan>
+<tspan x="1610.147" y="584.000" font-size="30.000" font-style="italic">A</tspan>
+<tspan x="1633.072" y="591.500" font-size="21.600" font-style="italic">i</tspan>
+</text>
+<text fill="#425e71" font-family="Times New Roman, Liberation Serif, serif" font-size="19.000" aria-label="ε = 10^{−8}">
+<tspan x="1478.727" y="613.000" font-size="19.000" font-style="italic">ε</tspan>
+<tspan x="1492.255" y="613.000" font-size="19.000" font-style="normal">=</tspan>
+<tspan x="1507.719" y="613.000" font-size="19.000" font-style="normal">1</tspan>
+<tspan x="1517.219" y="613.000" font-size="19.000" font-style="normal">0</tspan>
+<tspan x="1526.719" y="604.830" font-size="13.680" font-style="normal">−8</tspan>
+</text>
+<path d="M1510 627 L1510.0 640.88" fill="none" stroke="#098678" stroke-width="2.6" />
+<path d="M0 0L-9 -5.040000000000001L-9 5.040000000000001Z" fill="#098678" transform="translate(1510 647) rotate(90.0)" />
+<path d="M1387 686 L1510 647 L1633 686 L1510 725Z" fill="#fff" stroke="#098678" stroke-width="1.8" />
+<text fill="#006d62" font-family="Times New Roman, Liberation Serif, serif" font-size="26.000" aria-label="z_{i} &gt; 0.1 ?">
+<tspan x="1461.981" y="694.000" font-size="26.000" font-style="italic">z</tspan>
+<tspan x="1474.615" y="700.500" font-size="18.720" font-style="italic">i</tspan>
+<tspan x="1486.316" y="694.000" font-size="26.000" font-style="normal">&gt;</tspan>
+<tspan x="1507.477" y="694.000" font-size="26.000" font-style="normal">0</tspan>
+<tspan x="1520.477" y="694.000" font-size="26.000" font-style="normal">.</tspan>
+<tspan x="1526.977" y="694.000" font-size="26.000" font-style="normal">1</tspan>
+<tspan x="1546.477" y="694.000" font-size="26.000" font-style="normal">?</tspan>
+</text>
+<path d="M1387 686 L1369 686 L1369.0 764.2" fill="none" stroke="#098678" stroke-width="2.7" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(1369 771) rotate(90.0)" />
+<path d="M1633 686 L1651 686 L1651.0 764.2" fill="none" stroke="#425e71" stroke-width="2.7" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(1651 771) rotate(90.0)" />
+<text x="1334" y="729" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#006d62">是</text>
+<text x="1681" y="729" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#425e71">否</text>
+<rect x="1254" y="771" width="230" height="53" rx="9" fill="#e9f7f4" stroke="#098678" stroke-width="1.5" />
+<text x="1369.0" y="792" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#006d62">采用次选类别</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="t_{i}">
+<tspan x="1363.542" y="814.000" font-size="21.000" font-style="italic">t</tspan>
+<tspan x="1370.258" y="819.250" font-size="15.120" font-style="italic">i</tspan>
+</text>
+<rect x="1536" y="771" width="230" height="53" rx="9" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="1651.0" y="792" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#17374e">保留首选类别</text>
+<text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="a_{i}">
+<tspan x="1643.798" y="814.000" font-size="21.000" font-style="italic">a</tspan>
+<tspan x="1654.002" y="819.250" font-size="15.120" font-style="italic">i</tspan>
+</text>
+</g>
+<g inkscape:label="Shared probability paths and raw agreement" inkscape:groupmode="layer">
+<path d="M557 558 L590 558 L590 109 L1214 109 L1214 318 L1240.2 318.0" fill="none" stroke="#098678" stroke-width="2.7" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(1247 318) rotate(0.0)" />
+<path d="M590 171 L633.2 171.0" fill="none" stroke="#098678" stroke-width="2.45" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(640 171) rotate(0.0)" />
+<path d="M557 662 L609 662 L609 247 L633.2 247.0" fill="none" stroke="#3679af" stroke-width="2.45" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#3679af" transform="translate(640 247) rotate(0.0)" />
+<path d="M1073 545 L1239.52 545.0" fill="none" stroke="#098678" stroke-width="3.4" />
+<path d="M0 0L-11 -6.16L-11 6.16Z" fill="#098678" transform="translate(1247 545) rotate(0.0)" />
+<circle cx="590" cy="171" r="4" fill="#098678" /></g>
+<g inkscape:label="Final selector — mutually exclusive paths" inkscape:groupmode="layer">
+<path d="M762 824L762 853" fill="none" stroke="#425e71" stroke-width="2.6" />
+<path d="M1042 824L1042 853" fill="none" stroke="#425e71" stroke-width="2.6" />
+<path d="M1369 824L1369 853" fill="none" stroke="#098678" stroke-width="2.6" />
+<path d="M1651 824L1651 853" fill="none" stroke="#098678" stroke-width="2.6" />
+<path d="M762 853L1651 853" fill="none" stroke="#425e71" stroke-width="2.6" />
+<ellipse cx="1042" cy="853" rx="3.7" ry="3.7" fill="#425e71" stroke="none" stroke-width="1.6" />
+<ellipse cx="1369" cy="853" rx="3.7" ry="3.7" fill="#098678" stroke="none" stroke-width="1.6" />
+<path d="M1507 853 L1507.0 870.2" fill="none" stroke="#425e71" stroke-width="2.8" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(1507 877) rotate(90.0)" />
+<rect x="1334" y="877" width="346" height="41" rx="8" fill="#eff4f8" stroke="#425e71" stroke-width="1.5" />
+<text x="1507.0" y="904.64" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">最终决策选择</text>
+<path d="M1507 918 L1507.0 933.2" fill="none" stroke="#425e71" stroke-width="2.8" />
+<path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#425e71" transform="translate(1507 940) rotate(90.0)" />
+<rect x="1334" y="940" width="346" height="48" rx="8" fill="#e4eff8" stroke="#425e71" stroke-width="1.8" />
+<text x="1485" y="971" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17374e">最终故障预测</text>
+<text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="26.000" aria-label="ŷ_{i}">
+<tspan x="1624.354" y="971.000" font-size="26.000" font-style="italic">ŷ</tspan>
+<tspan x="1638.446" y="977.500" font-size="18.720" font-style="italic">i</tspan>
+</text>
+<text x="1507" y="1014" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.8" font-weight="700" text-anchor="middle" fill="#132634">先保存预测，再更新状态</text>
+<path d="M1212 1045 L1237.56 1045.0" fill="none" stroke="#3679af" stroke-width="2.3" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#3679af" transform="translate(1243 1045) rotate(0.0)" />
+<text x="1250" y="1051" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#132634">预测</text>
+<path d="M1357 1045 L1382.56 1045.0" fill="none" stroke="#098678" stroke-width="2.3" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#098678" transform="translate(1388 1045) rotate(0.0)" />
+<text x="1395" y="1051" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#132634">复核</text>
+<path d="M1502 1045 L1527.56 1045.0" fill="none" stroke="#bd4549" stroke-width="2.3" stroke-dasharray="6 4" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#bd4549" transform="translate(1533 1045) rotate(0.0)" />
+<text x="1540" y="1051" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#132634">参数更新</text>
+<path d="M1647 1045 L1672.56 1045.0" fill="none" stroke="#425e71" stroke-width="2.3" stroke-dasharray="4 4" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#425e71" transform="translate(1678 1045) rotate(0.0)" />
+<text x="1685" y="1051" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#132634">历史更新</text>
+</g>
+<g inkscape:label="Post-prediction updates" inkscape:groupmode="layer">
+<rect x="10" y="873" width="1175" height="196" rx="12" fill="#eff4f8" stroke="#425e71" stroke-width="1.7" />
+<text x="597" y="901" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17374e">预测后的在线状态更新</text>
+<rect x="25" y="913" width="335" height="88" rx="8" fill="#fff" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="192.5" y="937" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.8" font-weight="700" text-anchor="middle" fill="#17374e">在线 BN 适应</text>
+<text x="192.5" y="962" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">最大化融合预测的信息量</text>
+<text x="148.025" y="987" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.4" font-weight="400" text-anchor="end" fill="#132634">Adam，0.001</text>
+<path d="M157.025 981 L179.585 981.0" fill="none" stroke="#bd4549" stroke-width="2.1" stroke-dasharray="5 4" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#bd4549" transform="translate(185.025 981) rotate(0.0)" />
+<text x="193.025" y="987" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.4" font-weight="700" text-anchor="start" fill="#bd4549">仅更新仿射参数</text>
+<rect x="375" y="913" width="388" height="88" rx="8" fill="#fff" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="569.0" y="937" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.8" font-weight="700" text-anchor="middle" fill="#17374e">路由权重优化</text>
+<text x="569.0" y="962" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">融合头和 S 头的输出均停止梯度传播</text>
+<text x="520.02" y="987" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="16.2" font-weight="400" text-anchor="end" fill="#132634">CPU Adam  0.05</text>
+<path d="M529.02 981 L551.5799999999999 981.0" fill="none" stroke="#bd4549" stroke-width="2.1" stroke-dasharray="5 4" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#bd4549" transform="translate(557.02 981) rotate(0.0)" />
+<text x="565.02" y="987" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.4" font-weight="700" text-anchor="start" fill="#bd4549">仅更新 θ</text>
+<rect x="778" y="913" width="391" height="88" rx="8" fill="#fff" stroke="#8ba2b0" stroke-width="1.5" />
+<text x="973.5" y="937" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.8" font-weight="700" text-anchor="middle" fill="#17374e">历史统计更新</text>
+<text x="973.5" y="962" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.5" font-weight="400" text-anchor="middle" fill="#132634">累积支持统计，分歧率取指数移动平均</text>
+<text x="924.265" y="987" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.4" font-weight="400" text-anchor="end" fill="#132634">所有窗口</text>
+<path d="M933.265 981 L955.8249999999999 981.0" fill="none" stroke="#425e71" stroke-width="2.1" stroke-dasharray="5 4" />
+<path d="M0 0L-8 -4.48L-8 4.48Z" fill="#425e71" transform="translate(961.265 981) rotate(0.0)" />
+<text x="969.265" y="987" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.4" font-weight="700" text-anchor="start" fill="#425e71">累计一致次数</text>
+<text x="597" y="1028" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17374e">保存当前批预测　→　按计划更新参数并推进历史统计　→　处理下一批</text>
+<text x="597" y="1056" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="400" text-anchor="middle" fill="#132634">批次序号为 5 的倍数时，两个优化器均跳过更新。每批均用更新前的输出更新历史统计。</text>
+</g>
 </svg>
