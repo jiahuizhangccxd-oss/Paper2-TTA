@@ -30,7 +30,7 @@
 <rect x="10" y="10" width="570" height="825" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
 <path d="M11 88V25Q11 11 25 11H565Q579 11 579 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0" />
 <text x="295.0" y="44" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(a) 多模态特征提取与适应</text>
-<text x="295.0" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">工况变化时，如何调整多模态表征？</text>
+<text x="295.0" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">融合与模态辅助头如何共享在线特征？</text>
 <g inkscape:label="Industrial motor" transform="translate(25 104) scale(0.69)">
 <g inkscape:label="Anchor foot" transform="translate(56 109)">
 <path d="M0 11L26 0L128 13V22L112 30L0 18Z" fill="#708da2" stroke="#304e63" stroke-width="1.5" />
@@ -233,7 +233,7 @@
 <tspan x="498.520" y="447.000" font-size="23.000" font-style="italic">ℝ</tspan>
 <tspan x="517.376" y="437.110" font-size="16.560" font-style="normal">512</tspan>
 </text>
-<text x="298" y="490" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#425e71">采用当前批统计量 · 编码器仅前向一次</text>
+<text x="298" y="490" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.4" font-weight="400" text-anchor="middle" fill="#425e71">每路编码器在更新前执行一次前向计算</text>
 <g inkscape:label="Feature fan-out before concatenation">
 <path d="M493 461V507H49V662" fill="none" stroke="#425e71" stroke-width="2.3" />
 <ellipse cx="49" cy="558" rx="3.5" ry="3.5" fill="#425e71" stroke="none" stroke-width="1.6" />
@@ -244,7 +244,7 @@
 <rect x="89" y="544" width="14" height="11" rx="2" fill="#425e71" stroke="none" stroke-width="1.5" />
 <ellipse cx="96" cy="549" rx="1.6" ry="1.6" fill="#fff" stroke="none" stroke-width="1.6" />
 <text x="270" y="552" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="20.5" font-weight="700" text-anchor="middle" fill="#17374e">冻结的批统计匹配辅助头（S 头）</text>
-<text x="267" y="578" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.6" font-weight="400" text-anchor="middle" fill="#132634">用源域批统计特征训练，每个模态一个头</text>
+<text x="267" y="578" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#132634">源端按批统计量训练，每个模态一个头</text>
 <path d="M455 558 L475.2 558.0" fill="none" stroke="#098678" stroke-width="2.4" />
 <path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(482 558) rotate(0.0)" />
 <rect x="482" y="535" width="75" height="46" rx="8" fill="#fff" stroke="#098678" stroke-width="1.7" />
@@ -272,14 +272,14 @@
 </text>
 <rect x="34" y="724" width="524" height="78" rx="8" fill="#ebf6f4" stroke="#8cbbb5" stroke-width="1.5" />
 <text x="296" y="759" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#096c62">CPER-TTA  /  R08+C8</text>
-<text x="296" y="785" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#17374e">候选提名、分歧门控和类别对复核共用同一组 S 头。</text>
+<text x="296" y="785" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#17374e">两条决策路径共用每个模态的同一个 S 头。</text>
 </g>
 </g>
 <g inkscape:label="B — Proposal and gating" inkscape:groupmode="layer">
 <rect x="620" y="10" width="565" height="825" rx="14" fill="#fff" stroke="#425e71" stroke-width="2" />
 <path d="M621 88V25Q621 11 635 11H1170Q1184 11 1184 25V88Z" fill="#eff4f8" stroke="none" stroke-width="0" />
 <text x="902.5" y="44" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(b) 模态竞争与选择性门控</text>
-<text x="902.5" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">何时应采纳模态证据，改变融合判断？</text>
+<text x="902.5" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">原始候选能否取代融合首选？</text>
 <rect x="640" y="132" width="525" height="147" rx="10" fill="#eff4f8" stroke="#8ba2b0" stroke-width="1.5" />
 <text x="902" y="160" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17374e">基于熵的模态路由</text>
 <text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="23.000" aria-label="δ_{k} = (1/B) ∑_{i} [h(p_{i}^{F}) − h(p_{i}^{V})]">
@@ -526,7 +526,7 @@
 <rect x="1230" y="10" width="560" height="825" rx="14" fill="#f2faf8" stroke="#006d62" stroke-width="2" />
 <path d="M1231 88V25Q1231 11 1245 11H1775Q1789 11 1789 25V88Z" fill="#deefeb" stroke="none" stroke-width="0" />
 <text x="1510.0" y="44" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17374e">(c) 类别对证据复核</text>
-<text x="1510.0" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">次选类别的证据足以改变融合首选吗？</text>
+<text x="1510.0" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#132634">两类竞争时，模态证据更支持哪一类？</text>
 <rect x="1247" y="108" width="299" height="108" rx="9" fill="#fff" stroke="#80ada8" stroke-width="1.5" />
 <text x="1373" y="135" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="19.7" font-weight="700" text-anchor="middle" fill="#17374e">融合概率最高的两类</text>
 <text fill="#3679af" font-family="Times New Roman, Liberation Serif, serif" font-size="22.000" aria-label="p_{i}^{F}">
@@ -656,7 +656,7 @@
 <rect x="1572" y="176" width="190" height="83" rx="7" fill="#e9f7f4" stroke="none" stroke-width="1.5" />
 <text x="1667" y="197" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.2" font-weight="400" text-anchor="middle" fill="#132634">S 头预测</text>
 <text x="1667" y="220" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.7" font-weight="400" text-anchor="middle" fill="#132634">与融合首选是否一致</text>
-<text x="1667" y="243" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.7" font-weight="400" text-anchor="middle" fill="#132634">统计全部历史窗口</text>
+<text x="1667" y="243" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#132634">仅用此前窗口</text>
 <text fill="#132634" font-family="Times New Roman, Liberation Serif, serif" font-size="21.000" aria-label="r_{k,m} =">
 <tspan x="1591.428" y="307.670" font-size="21.000" font-style="italic">r</tspan>
 <tspan x="1599.303" y="312.920" font-size="15.120" font-style="italic">k,m</tspan>
@@ -701,7 +701,7 @@
 <path d="M0 0L-10 -5.6000000000000005L-10 5.6000000000000005Z" fill="#098678" transform="translate(1667 483) rotate(90.0)" />
 <rect x="1247" y="483" width="526" height="144" rx="10" fill="#def3ef" stroke="#098678" stroke-width="1.9" />
 <text x="1510" y="514" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#006d62">类别对证据的历史赋权（C8）</text>
-<text x="1510" y="543" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="18.5" font-weight="400" text-anchor="middle" fill="#132634">仅复核原始候选与融合首选一致的窗口</text>
+<text x="1510" y="543" font-family="Noto Sans CJK SC, Microsoft YaHei, Source Han Sans SC, sans-serif" font-size="17.7" font-weight="400" text-anchor="middle" fill="#132634">仅复核门控前的一致窗口。拒绝候选后保留首选。</text>
 <text fill="#17374e" font-family="Times New Roman, Liberation Serif, serif" font-size="30.000" aria-label="z_{i} = ∑_{m} ρ_{k,m} L_{im} − A_{i}">
 <tspan x="1380.927" y="584.000" font-size="30.000" font-style="italic">z</tspan>
 <tspan x="1395.504" y="591.500" font-size="21.600" font-style="italic">i</tspan>

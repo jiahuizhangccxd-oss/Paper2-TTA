@@ -1,0 +1,495 @@
+% Paper Revision 2 | R08+C8 frozen | ME-5 and ME-6B | bilingual edition
+% G13-EN.pdf is the original repository path for Fig. 2. Its content is the R08+C8 framework.
+% Revision 2 | R08_C8_FINAL (R08+C8) | Stage 10G-FS-Freeze + 10G-ME
+
+
+\documentclass[journal,onecolumn,10pt]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\definecolor{teal}{RGB}{0,104,100}
+\definecolor{sea}{RGB}{0,104,100}
+\definecolor{rust}{RGB}{165,67,18}
+\definecolor{deep}{RGB}{29,72,120}
+
+\newcommand{\pp}{\ensuremath{\mathrm{pp}}}
+\newcommand{\argm}{\operatorname*{arg\,max}}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\tabstyle}{\centering\footnotesize\renewcommand{\arraystretch}{1.06}}
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\textheight}{697pt}
+\raggedbottom
+\begin{document}
+\pagestyle{empty}
+\raggedright
+
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S1}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S1\quad Head accuracy and complementarity on fusion errors}\par\smallskip
+We compare F and S at 445 modality positions in 215 source models. F uses source running statistics during feature extraction for head fitting. S uses source batch statistics. Both heads read identical pre-update R1 target features. Values are means and sample standard deviations across five training seeds after task aggregation.\par
+\par\medskip{\sffamily\bfseries\color{teal}S1.1   Discrimination and probability quality}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.5}{11}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Setting / sensor} & \textbf{Head} & \textbf{Accuracy (\%)} & \textbf{NLL} & \textbf{Brier score} & \textbf{Task ECE (\%)}\\\midrule
+HUST V & F & 73.7993$\pm$1.6682 & 0.8579$\pm$0.0751 & 0.3948$\pm$0.0269 & 13.9121$\pm$1.5145\\
+ & S & 77.7118$\pm$1.4159 & 0.6319$\pm$0.0503 & 0.3257$\pm$0.0211 & 10.3831$\pm$1.2492\\
+\addlinespace[2.1pt]
+HUST A & F & 31.5211$\pm$0.3942 & 4.6818$\pm$0.2315 & 1.0339$\pm$0.0092 & 42.8471$\pm$0.9001\\
+ & S & 34.5678$\pm$0.8339 & 3.1808$\pm$0.1921 & 0.9112$\pm$0.0152 & 34.5804$\pm$1.5456\\
+\addlinespace[2.1pt]
+SCARA V & F & 90.8261$\pm$1.3156 & 0.4732$\pm$0.0943 & 0.1528$\pm$0.0225 & 6.3962$\pm$1.0401\\
+ & S & 93.0956$\pm$0.8379 & 0.1936$\pm$0.0230 & 0.1073$\pm$0.0131 & 4.9300$\pm$0.7262\\
+\addlinespace[2.1pt]
+SCARA E & F & 79.2756$\pm$0.7384 & 1.3546$\pm$0.1320 & 0.3699$\pm$0.0166 & 18.1523$\pm$0.9240\\
+ & S & 80.3867$\pm$0.6784 & 0.9297$\pm$0.0584 & 0.3302$\pm$0.0132 & 15.7572$\pm$0.7989\\
+\addlinespace[2.1pt]
+MCC-R V & F & 65.3229$\pm$1.4155 & 1.2546$\pm$0.0610 & 0.4747$\pm$0.0090 & 10.8758$\pm$1.8141\\
+ & S & 67.5243$\pm$0.7444 & 1.1248$\pm$0.0782 & 0.4329$\pm$0.0188 & 8.5982$\pm$1.9273\\
+\addlinespace[2.1pt]
+MCC-R C & F & 37.7569$\pm$2.8392 & 3.0143$\pm$0.9120 & 0.8769$\pm$0.0929 & 29.4834$\pm$8.5407\\
+ & S & 48.6250$\pm$7.8895 & 1.8599$\pm$0.3168 & 0.6914$\pm$0.0936 & 16.3702$\pm$2.7056\\
+\addlinespace[2.1pt]
+MCC-R T & F & 13.7465$\pm$0.5319 & 2.8241$\pm$0.3911 & 0.9638$\pm$0.0452 & 17.1869$\pm$6.3277\\
+ & S & 14.2917$\pm$0.8279 & 2.3504$\pm$0.0699 & 0.8986$\pm$0.0125 & 8.4883$\pm$2.1131\\
+\addlinespace[2.1pt]
+MCC-A V & F & 70.8160$\pm$1.8042 & 1.1076$\pm$0.0452 & 0.4137$\pm$0.0098 & 10.7699$\pm$2.6484\\
+ & S & 71.3993$\pm$1.1811 & 0.9976$\pm$0.0682 & 0.3825$\pm$0.0222 & 7.5765$\pm$1.3714\\
+\addlinespace[2.1pt]
+MCC-A C & F & 45.6563$\pm$5.3655 & 2.3481$\pm$1.0527 & 0.7585$\pm$0.1359 & 23.5653$\pm$11.7855\\
+ & S & 59.7465$\pm$8.6804 & 1.3181$\pm$0.2788 & 0.5497$\pm$0.0981 & 14.1463$\pm$2.5084\\
+\addlinespace[2.1pt]
+MCC-A T & F & 14.7604$\pm$0.4022 & 2.7013$\pm$0.3628 & 0.9401$\pm$0.0361 & 16.4019$\pm$4.5664\\
+ & S & 14.8021$\pm$0.8285 & 2.2742$\pm$0.0448 & 0.8887$\pm$0.0104 & 7.5151$\pm$1.3851\\
+\bottomrule\end{tabular*}\par}
+\par{\small V denotes vibration, A audio, E electrical signals, C current and T torque under the frozen protocol. R and A suffixes identify random and aligned orders. NLL uses natural logarithms. Brier scores sum over classes. ECE uses 15 equal-width bins per task.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S1.2   F to S on matched subsets defined by R1 fusion}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.1}{11.7}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Setting / sensor} & \textbf{Fusion wrong, head right / total} & \textbf{$C_m$ (\%)} & \textbf{Fusion right, head wrong / total} & \textbf{$B_m$ (\%)}\\\midrule
+HUST V & 72,072$\to$74,479 /134,797 & 53.467$\to$55.253 & 50,462$\to$35,967 /297,203 & 16.979$\to$12.102\\
+HUST A & 10,786$\to$11,685 /134,797 & 8.002$\to$8.669 & 171,818$\to$159,555 /297,203 & 57.812$\to$53.686\\
+SCARA V & 25,182$\to$23,938 /28,125 & 89.536$\to$85.113 & 13,570$\to$8,241 /151,875 & 8.935$\to$5.426\\
+SCARA E & 1,651$\to$1,169 /28,125 & 5.870$\to$4.156 & 10,830$\to$8,348 /151,875 & 7.131$\to$5.497\\
+MCC-R V & 1,067$\to$1,227 /5,406 & 19.737$\to$22.697 & 5,648$\to$5,174 /23,394 & 24.143$\to$22.117\\
+MCC-R C & 1,241$\to$1,580 /5,406 & 22.956$\to$29.227 & 13,761$\to$10,970 /23,394 & 58.823$\to$46.892\\
+MCC-R T & 492$\to$407 /5,406 & 9.101$\to$7.529 & 19,927$\to$19,685 /23,394 & 85.180$\to$84.146\\
+MCC-A V & 589$\to$786 /3,996 & 14.740$\to$19.670 & 4,998$\to$5,027 /24,804 & 20.150$\to$20.267\\
+MCC-A C & 1,147$\to$1,462 /3,996 & 28.704$\to$36.587 & 12,802$\to$9,059 /24,804 & 51.613$\to$36.522\\
+MCC-A T & 222$\to$224 /3,996 & 5.556$\to$5.606 & 20,775$\to$20,765 /24,804 & 83.757$\to$83.716\\
+\bottomrule\end{tabular*}\par}
+\par{\small Counts refer to model--window evaluations. Denominators stay fixed across F and S. On SCARA, vibration makes 5,329 fewer mistakes where fusion succeeds but supplies 1,244 fewer correct labels where fusion fails. A correct head prediction does not imply a changed system decision.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S1.3   Why report task-level calibration?}\par
+\par{\small For the MCC5-A current S-head, task-level ECE is 14.146\%. Pooling before binning yields 6.957\%. Opposite calibration gaps can cancel within a pooled bin. We use the task-level measure throughout.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S2}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S2\quad HUSTmotor heads by transfer}\par\smallskip
+Conditions are in Hz. V uses three vibration axes and A uses audio. H denotes the healthy class. Each transfer spans five folds, five training seeds and three stream seeds.\par
+\par{\small Acc is accuracy and Br is the Brier score. Acc, ECE and all class recalls are percentages. F and S share each target representation.\par}
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.5}{10.8}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}\toprule
+\textbf{Transfer} & \textbf{} & \textbf{Acc} & \textbf{NLL} & \textbf{Br} & \textbf{ECE} & \textbf{BF} & \textbf{BOW} & \textbf{BROKEN} & \textbf{H} & \textbf{MISAL} & \textbf{UNBAL}\\\midrule
+5$\to$10 V & F & 86.83 & .471 & .220 & 9.14 & 99.83 & 53.72 & 90.95 & 95.97 & 96.80 & 83.73\\
+ & S & 87.58 & .353 & .187 & 5.19 & 99.98 & 59.60 & 94.63 & 96.97 & 97.70 & 76.60\\
+5$\to$10 A & F & 11.34 & 9.982 & 1.431 & 64.19 & 15.87 & 13.93 & 5.70 & 30.22 & 0 & 2.33\\
+ & S & 24.58 & 3.251 & .981 & 33.21 & 52.65 & 35.90 & 24.50 & 22.32 & 12.08 & 0\\
+\addlinespace[2.1pt]
+5$\to$20 V & F & 81.05 & .539 & .285 & 10.35 & 100 & 57.75 & 83.30 & 95.93 & 88.88 & 60.43\\
+ & S & 80.26 & .496 & .280 & 8.37 & 100 & 58.90 & 92.92 & 95.77 & 92.67 & 41.28\\
+5$\to$20 A & F & 5.62 & 10.468 & 1.539 & 70.98 & 2.38 & 8.15 & 6.75 & 14.60 & 0 & 1.85\\
+ & S & 12.97 & 3.944 & 1.162 & 46.12 & 18.25 & 25.78 & 23.97 & 5.70 & 4.13 & 0\\
+\addlinespace[2.1pt]
+5$\to$30 V & F & 61.11 & 1.227 & .540 & 15.96 & 99.78 & 30.83 & 58.38 & 40.63 & 82.70 & 54.33\\
+ & S & 62.45 & .941 & .514 & 16.69 & 99.93 & 40.80 & 81.93 & 36.77 & 86.95 & 28.33\\
+5$\to$30 A & F & 4.60 & 10.374 & 1.592 & 74.59 & 9.80 & 5.05 & 8.68 & 4.02 & .05 & .02\\
+ & S & 15.29 & 4.573 & 1.162 & 47.70 & 48.28 & 14.67 & 17.63 & 4.70 & 6.45 & 0\\
+\addlinespace[2.1pt]
+10$\to$5 V & F & 83.20 & .531 & .269 & 9.39 & 99.35 & 34.98 & 98.35 & 88.95 & 82.33 & 95.22\\
+ & S & 86.62 & .392 & .207 & 6.71 & 99.72 & 45.65 & 98.38 & 91.97 & 86.67 & 97.33\\
+10$\to$5 A & F & 15.98 & 4.574 & 1.116 & 37.79 & 7.97 & 23.73 & 39.13 & 17.97 & 6.85 & .22\\
+ & S & 16.23 & 4.245 & 1.109 & 37.04 & 11.48 & 23.93 & 35.08 & 20.47 & 5.88 & .53\\
+\addlinespace[2.1pt]
+10$\to$20 V & F & 82.42 & .477 & .265 & 9.35 & 100 & 94.83 & 95.82 & 97.93 & 46.30 & 59.63\\
+ & S & 84.82 & .389 & .225 & 7.06 & 100 & 99.67 & 95.23 & 99.70 & 46.43 & 67.88\\
+10$\to$20 A & F & 58.46 & 1.057 & .542 & 13.50 & 99.35 & 48.58 & 31.62 & 23.37 & 98.32 & 49.55\\
+ & S & 59.61 & .979 & .520 & 11.68 & 99.85 & 58.00 & 30.82 & 21.90 & 96.90 & 50.20\\
+\addlinespace[2.1pt]
+10$\to$30 V & F & 47.39 & 1.407 & .754 & 30.12 & 75.33 & 41.65 & 81.97 & 51.43 & 7.08 & 26.87\\
+ & S & 56.51 & 1.139 & .630 & 23.91 & 92.62 & 58.52 & 86.97 & 73.65 & 6.90 & 20.43\\
+10$\to$30 A & F & 43.46 & 1.547 & .729 & 28.78 & 99.73 & 6.77 & 29.47 & 10.33 & 97.98 & 16.47\\
+ & S & 43.82 & 1.535 & .717 & 28.09 & 99.98 & 10.53 & 26.58 & 6.90 & 96.32 & 22.58\\
+\addlinespace[2.1pt]
+20$\to$5 V & F & 70.23 & 1.258 & .493 & 17.94 & 94.18 & 4.87 & 79.10 & 77.57 & 68.80 & 96.85\\
+ & S & 77.22 & .683 & .347 & 9.83 & 96.72 & 27.43 & 82.92 & 79.97 & 83.87 & 92.42\\
+20$\to$5 A & F & 12.45 & 4.507 & 1.263 & 52.33 & 2.32 & 23.32 & 35.35 & 7.48 & 5.30 & .92\\
+ & S & 10.19 & 6.187 & 1.260 & 51.36 & 4.37 & 9.28 & 25.08 & 17.23 & 5.00 & .18\\
+\addlinespace[2.1pt]
+20$\to$10 V & F & 84.00 & .558 & .252 & 9.26 & 98.40 & 49.97 & 68.72 & 98.40 & 91.45 & 97.08\\
+ & S & 91.48 & .262 & .130 & 3.42 & 99.72 & 78.67 & 80.43 & 99.50 & 96.65 & 93.93\\
+20$\to$10 A & F & 54.05 & 1.618 & .655 & 23.23 & 87.28 & 61.55 & 29.82 & 14.93 & 99.97 & 30.75\\
+ & S & 56.68 & 1.182 & .569 & 17.20 & 97.55 & 51.75 & 30.23 & 22.13 & 99.97 & 38.45\\
+\addlinespace[2.1pt]
+20$\to$30 V & F & 76.50 & .674 & .361 & 11.72 & 63.55 & 71.37 & 64.38 & 88.48 & 86.67 & 84.57\\
+ & S & 85.25 & .372 & .214 & 5.61 & 90.05 & 92.62 & 83.98 & 97.45 & 91 & 56.38\\
+20$\to$30 A & F & 60.21 & 1.511 & .591 & 22.55 & 92.60 & 80.67 & 42.68 & 13.73 & 99.90 & 31.68\\
+ & S & 63.39 & 1.473 & .534 & 18.10 & 99.83 & 78.73 & 58.67 & 11.73 & 99.75 & 31.65\\
+\addlinespace[2.1pt]
+30$\to$5 V & F & 63.44 & 1.391 & .541 & 17.45 & 89.88 & 34.47 & 68.52 & 50.17 & 60.20 & 77.38\\
+ & S & 65.88 & 1.157 & .503 & 16.17 & 93.90 & 43.93 & 57.12 & 55.63 & 69.20 & 75.50\\
+30$\to$5 A & F & 13.51 & 5.617 & 1.333 & 57.69 & 3.62 & 24.32 & 42.62 & 5.98 & 4.37 & .15\\
+ & S & 14.56 & 6.002 & 1.311 & 56.64 & 6.23 & 18 & 50.43 & 8.73 & 3.85 & .12\\
+\addlinespace[2.1pt]
+30$\to$10 V & F & 65.26 & 1.237 & .517 & 17.67 & 98.22 & 25.53 & 63.40 & 67.85 & 68.92 & 67.62\\
+ & S & 68.71 & .979 & .461 & 15.02 & 99.72 & 36.88 & 51.60 & 70.18 & 79.12 & 74.78\\
+30$\to$10 A & F & 44.00 & 2.926 & .902 & 38.76 & 85.45 & 27.62 & 23.57 & 3.15 & 98.33 & 25.87\\
+ & S & 43.68 & 2.828 & .888 & 38.40 & 92.27 & 17.48 & 26.03 & 4.20 & 97.82 & 24.25\\
+\addlinespace[2.1pt]
+30$\to$20 V & F & 84.17 & .525 & .241 & 8.60 & 99.98 & 99.13 & 62.10 & 81.52 & 91.20 & 71.07\\
+ & S & 85.76 & .419 & .211 & 6.61 & 100 & 97.35 & 59.68 & 86.25 & 92.25 & 79\\
+30$\to$20 A & F & 54.57 & 2.001 & .715 & 29.78 & 89.03 & 44.95 & 51.28 & 16.25 & 97.17 & 28.75\\
+ & S & 53.82 & 1.969 & .723 & 29.44 & 95.38 & 33.45 & 60.87 & 16.23 & 93.60 & 23.37\\
+\bottomrule\end{tabular*}\par}
+\par{\small The heads differ in the feature state used during fitting. Class recalls are offline diagnostics and never enter routing or review.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S3}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S3\quad SCARA heads by transfer}\par\smallskip
+Loads are in kg. V denotes vibration and E electrical signals. SNJ and HNJ refer to spline-nut and screw-nut jams. BF denotes missing balls in this table.\par
+\par{\small Acc is accuracy and Br is the Brier score. Acc, ECE and all class recalls are percentages. F and S share each target representation.\par}
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.5}{10.8}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+\textbf{Transfer} & \textbf{} & \textbf{Acc} & \textbf{NLL} & \textbf{Br} & \textbf{ECE} & \textbf{SNJ} & \textbf{HNJ} & \textbf{Normal} & \textbf{BF}\\\midrule
+0$\to$3 V & F & 92.10 & .350 & .130 & 5.10 & 91.17 & 92.40 & 85.71 & 99.12\\
+ & S & 93.95 & .187 & .097 & 5.81 & 97.71 & 89.31 & 90.45 & 98.32\\
+0$\to$3 E & F & 74.17 & 1.192 & .444 & 21.01 & 92.93 & 3.76 & 100 & 100\\
+ & S & 77.27 & .688 & .332 & 15.17 & 99.79 & 9.79 & 99.57 & 99.95\\
+\addlinespace[2.1pt]
+0$\to$6 V & F & 89.24 & .533 & .178 & 7.27 & 100 & 89.76 & 67.87 & 99.33\\
+ & S & 91.20 & .237 & .136 & 4.92 & 100 & 82.13 & 83.95 & 98.72\\
+0$\to$6 E & F & 50.03 & 4.220 & .946 & 46.67 & .05 & .08 & 100 & 99.97\\
+ & S & 50.46 & 2.701 & .880 & 42.37 & 2 & 0 & 99.84 & 100\\
+\addlinespace[2.1pt]
+0$\to$9 V & F & 91.31 & .494 & .148 & 6.26 & 99.95 & 90.61 & 75.92 & 98.75\\
+ & S & 89.69 & .291 & .161 & 5.66 & 100 & 81.89 & 80.99 & 95.89\\
+0$\to$9 E & F & 55.25 & 2.607 & .804 & 39.68 & 19.63 & 1.87 & 99.97 & 99.55\\
+ & S & 58.66 & 1.920 & .681 & 29.75 & 39.07 & .13 & 95.65 & 99.79\\
+\addlinespace[2.1pt]
+3$\to$0 V & F & 87.58 & .494 & .200 & 7.35 & 98.69 & 91.09 & 61.63 & 98.91\\
+ & S & 85.12 & .361 & .214 & 6.79 & 99.97 & 67.68 & 77.20 & 95.63\\
+3$\to$0 E & F & 77.55 & .861 & .370 & 17.75 & 98.27 & 12.21 & 99.81 & 99.89\\
+ & S & 78.93 & .614 & .316 & 13.97 & 99.39 & 17.31 & 99.68 & 99.33\\
+\addlinespace[2.1pt]
+3$\to$6 V & F & 90.54 & .437 & .157 & 7.05 & 100 & 98.48 & 64.37 & 99.31\\
+ & S & 95.74 & .107 & .061 & 3.00 & 100 & 95.71 & 88.16 & 99.09\\
+3$\to$6 E & F & 98.73 & .035 & .019 & 1.36 & 99.63 & 95.36 & 99.95 & 99.97\\
+ & S & 99.79 & .017 & .005 & 1.37 & 100 & 99.76 & 99.55 & 99.84\\
+\addlinespace[2.1pt]
+3$\to$9 V & F & 92.66 & .403 & .125 & 5.41 & 100 & 94.51 & 77.60 & 98.53\\
+ & S & 92.03 & .216 & .123 & 4.45 & 100 & 89.07 & 81.47 & 97.57\\
+3$\to$9 E & F & 95.22 & .166 & .075 & 3.60 & 99.49 & 81.81 & 99.71 & 99.87\\
+ & S & 93.31 & .182 & .100 & 4.11 & 99.44 & 81.47 & 92.77 & 99.55\\
+\addlinespace[2.1pt]
+6$\to$0 V & F & 90.37 & .355 & .156 & 5.54 & 91.68 & 97.44 & 76.43 & 95.92\\
+ & S & 89.02 & .305 & .175 & 7.04 & 98.72 & 89.63 & 87.36 & 80.37\\
+6$\to$0 E & F & 53.25 & 3.371 & .852 & 42.30 & 14.08 & .13 & 98.77 & 100\\
+ & S & 52.73 & 2.525 & .841 & 42.04 & 11.23 & 0 & 99.79 & 99.92\\
+\addlinespace[2.1pt]
+6$\to$3 V & F & 96.41 & .171 & .061 & 3.15 & 99.41 & 97.01 & 89.97 & 99.25\\
+ & S & 97.50 & .096 & .044 & 4.48 & 99.97 & 97.28 & 94.27 & 98.48\\
+6$\to$3 E & F & 97.37 & .087 & .042 & 2.26 & 98.85 & 91.36 & 99.25 & 100\\
+ & S & 99.15 & .038 & .016 & 2.20 & 99.17 & 98.32 & 99.09 & 100\\
+\addlinespace[2.1pt]
+6$\to$9 V & F & 96.66 & .199 & .060 & 3.00 & 100 & 99.87 & 88.27 & 98.51\\
+ & S & 97.09 & .107 & .053 & 4.30 & 100 & 98.88 & 93.25 & 96.24\\
+6$\to$9 E & F & 96.36 & .133 & .059 & 3.06 & 99.92 & 85.79 & 99.79 & 99.95\\
+ & S & 96.59 & .095 & .052 & 2.90 & 99.97 & 89.97 & 96.48 & 99.95\\
+\addlinespace[2.1pt]
+9$\to$0 V & F & 84.39 & .890 & .258 & 10.22 & 91.41 & 94.51 & 53.23 & 98.40\\
+ & S & 91.27 & .244 & .136 & 5.59 & 98.59 & 92.45 & 83.31 & 90.72\\
+9$\to$0 E & F & 60.19 & 3.374 & .721 & 34.77 & 48.24 & .48 & 92.19 & 99.84\\
+ & S & 63.59 & 2.205 & .648 & 29.13 & 60.32 & .19 & 93.97 & 99.89\\
+\addlinespace[2.1pt]
+9$\to$3 V & F & 89.83 & .583 & .166 & 6.92 & 97.47 & 97.17 & 64.88 & 99.79\\
+ & S & 96.26 & .122 & .063 & 4.35 & 99.41 & 98 & 91.09 & 96.53\\
+9$\to$3 E & F & 95.27 & .154 & .075 & 3.49 & 98.32 & 84.32 & 98.43 & 100\\
+ & S & 95.35 & .125 & .069 & 3.50 & 99.79 & 83.20 & 98.43 & 100\\
+\addlinespace[2.1pt]
+9$\to$6 V & F & 88.83 & .769 & .195 & 9.49 & 100 & 100 & 56.11 & 99.23\\
+ & S & 98.28 & .052 & .027 & 2.78 & 100 & 99.87 & 97.68 & 95.57\\
+9$\to$6 E & F & 97.93 & .056 & .030 & 1.88 & 99.92 & 95.17 & 96.64 & 100\\
+ & S & 98.81 & .046 & .022 & 2.58 & 100 & 97.33 & 97.89 & 100\\
+\bottomrule\end{tabular*}\par}
+\par{\small The heads differ in the feature state used during fitting. Class recalls are offline diagnostics and never enter routing or review.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S4}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S4\quad MCC5 heads by transfer}\par\smallskip
+R and A denote random and aligned order. Each of four transfers per order uses five training and three stream seeds.\par
+\par{\small Acc is accuracy and Br is the Brier score. Acc, ECE and all class recalls are percentages. F and S share each target representation.\par}
+\par{\small Class 0 is healthy. IDs 1--6 are ball, inner and outer H/L pairs. IDs 7--9 are bending, broken bar and dynamic eccentricity, 10--11 static eccentricity H/L, 12 voltage unbalance and 13--14 winding H/L.\par}
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{6.7}{10.1}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrrrrrrrrr@{}}\toprule
+\textbf{Transfer} & \textbf{} & \textbf{Acc} & \textbf{NLL} & \textbf{Br} & \textbf{ECE} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14}\\\midrule
+R A$\to$B V & F & 84.61 & .572 & .237 & 9.20 & 96.88 & 99.38 & 77.50 & 100 & 90.83 & 88.96 & 61.25 & 96.67 & 98.75 & 95.21 & 90.21 & 98.54 & 72.29 & 81.46 & 21.25\\
+ & S & 87.10 & .370 & .177 & 4.31 & 96.67 & 98.54 & 87.29 & 100 & 93.75 & 93.75 & 65 & 98.12 & 98.75 & 99.17 & 94.79 & 98.96 & 72.08 & 73.96 & 35.62\\
+R A$\to$B C & F & 33.94 & 3.777 & .961 & 35.44 & 28.33 & 11.04 & 15.83 & 68.96 & 12.92 & 40.62 & 25.83 & 27.08 & 64.17 & 6.88 & 22.71 & 48.96 & 88.33 & 28.75 & 18.75\\
+ & S & 43.83 & 2.532 & .774 & 21.20 & 49.38 & 30.83 & 33.96 & 54.79 & 33.96 & 50.83 & 40.62 & 13.75 & 42.08 & 33.54 & 56.46 & 77.29 & 90.21 & 22.29 & 27.50\\
+R A$\to$B T & F & 13.78 & 2.771 & .966 & 17.28 & 9.38 & 7.08 & 7.92 & 9.37 & 6.25 & 11.46 & 21.46 & 50 & 12.71 & 16.67 & 10 & 30.83 & 1.25 & 7.29 & 5\\
+ & S & 14.76 & 2.368 & .901 & 9.06 & 4.58 & 18.13 & 13.54 & 16.04 & 5 & 8.75 & 19.17 & 16.88 & 33.75 & 8.96 & 22.29 & 33.75 & 4.17 & 8.75 & 7.71\\
+\addlinespace[2.1pt]
+R A$\to$C V & F & 48.99 & 1.965 & .677 & 9.92 & 34.79 & 56.88 & 74.79 & 72.92 & 71.04 & 0 & 86.67 & 36.88 & 90.42 & 9.58 & 36.46 & 68.75 & 42.08 & 22.08 & 31.46\\
+ & S & 48.57 & 2.039 & .691 & 13.18 & 26.04 & 40.62 & 81.67 & 76.88 & 84.17 & 0 & 83.54 & 37.08 & 79.37 & 13.75 & 40 & 73.33 & 42.92 & 2.92 & 46.25\\
+R A$\to$C C & F & 36.97 & 2.922 & .872 & 27.85 & 38.96 & 21.87 & 12.29 & 33.33 & 21.04 & 8.33 & 39.17 & 36.88 & 73.33 & 13.75 & 17.71 & 38.33 & 94.38 & 44.79 & 60.42\\
+ & S & 48.18 & 1.940 & .694 & 15.09 & 51.46 & 44.38 & 34.17 & 25.83 & 45.83 & 5.42 & 48.75 & 28.33 & 52.50 & 56.25 & 72.50 & 63.54 & 94.17 & 47.92 & 51.67\\
+R A$\to$C T & F & 12.58 & 3.427 & .978 & 19.00 & 8.12 & 8.12 & 6.25 & 5.83 & 2.92 & 2.92 & 29.38 & 56.46 & 6.04 & 14.17 & 9.79 & 30.83 & .83 & 3.54 & 3.54\\
+ & S & 13.46 & 2.512 & .915 & 10.68 & 2.29 & 28.96 & 10.83 & 7.29 & 4.79 & 4.58 & 16.67 & 19.79 & 25.83 & 9.58 & 24.58 & 36.46 & 2.50 & 3.96 & 3.75\\
+\addlinespace[2.1pt]
+R B$\to$A V & F & 86.32 & .482 & .222 & 12.29 & 97.08 & 86.04 & 96.04 & 99.58 & 95.21 & 93.96 & 78.96 & 83.54 & 97.08 & 99.58 & 91.67 & 99.79 & 65 & 84.79 & 26.46\\
+ & S & 89.67 & .330 & .158 & 6.60 & 100 & 96.88 & 98.75 & 100 & 98.75 & 97.08 & 88.12 & 89.79 & 98.96 & 100 & 96.46 & 100 & 64.58 & 63.12 & 52.50\\
+R B$\to$A C & F & 35.79 & 3.200 & .872 & 25.84 & 37.29 & 15.21 & 15.21 & 57.50 & 2.29 & 56.04 & 70 & 12.08 & 25.21 & 15 & 30 & 55.21 & 98.33 & 30 & 17.50\\
+ & S & 50.28 & 1.363 & .627 & 9.21 & 53.12 & 41.88 & 52.71 & 70.21 & 13.12 & 65.21 & 63.75 & 10.21 & 52.92 & 30.42 & 64.17 & 60.21 & 100 & 42.08 & 34.17\\
+R B$\to$A T & F & 15.07 & 2.576 & .953 & 15.83 & 22.92 & 8.54 & 12.50 & .42 & .83 & 3.12 & 46.46 & 28.12 & 28.54 & 20.21 & 40.83 & 4.17 & 1.46 & 0 & 7.92\\
+ & S & 14.15 & 2.223 & .883 & 6.33 & 1.04 & 8.75 & 25.62 & 1.88 & 2.08 & 9.58 & 7.71 & 8.33 & 11.88 & 6.67 & 42.29 & 44.17 & 9.38 & 22.29 & 10.62\\
+\addlinespace[2.1pt]
+R C$\to$A V & F & 41.38 & 1.999 & .763 & 12.09 & 10.62 & 41.25 & 74.37 & 38.33 & 97.71 & 14.79 & 48.33 & 12.92 & 34.79 & 46.67 & .42 & 73.54 & 53.96 & 72.71 & .21\\
+ & S & 44.76 & 1.761 & .707 & 10.30 & 7.50 & 43.54 & 75.21 & 82.50 & 96.67 & 9.58 & 52.29 & 7.08 & 34.58 & 14.79 & 16.04 & 78.54 & 75.42 & 71.04 & 6.67\\
+R C$\to$A C & F & 44.32 & 2.159 & .803 & 28.81 & 40.42 & 11.88 & 43.75 & 68.12 & 16.46 & 21.46 & 46.67 & 47.08 & 69.17 & 7.08 & 39.38 & 50.21 & 98.54 & 67.08 & 37.50\\
+ & S & 52.21 & 1.605 & .671 & 19.98 & 49.79 & 31.25 & 45 & 73.96 & 36.04 & 4.38 & 51.04 & 47.50 & 68.33 & 38.33 & 62.71 & 73.33 & 100 & 75.83 & 25.62\\
+R C$\to$A T & F & 13.56 & 2.523 & .959 & 16.64 & 38.54 & 5.21 & 5.83 & 3.96 & 5.42 & 21.25 & 7.50 & 61.46 & 26.88 & 9.58 & 2.29 & 10.21 & .83 & 3.12 & 1.25\\
+ & S & 14.79 & 2.299 & .895 & 7.88 & .42 & 23.12 & 9.79 & 38.54 & .42 & 5.21 & 8.54 & 6.67 & 4.38 & 5.21 & 10.21 & 73.96 & 27.71 & 4.17 & 3.54\\
+\addlinespace[2.1pt]
+A A$\to$B V & F & 89.39 & .399 & .175 & 8.72 & 99.79 & 100 & 80.21 & 100 & 100 & 98.54 & 93.75 & 99.58 & 100 & 96.04 & 98.12 & 100 & 65.21 & 86.46 & 23.12\\
+ & S & 90.99 & .240 & .129 & 4.13 & 99.58 & 98.96 & 89.58 & 100 & 100 & 99.79 & 95 & 99.58 & 100 & 100 & 99.58 & 100 & 65.62 & 75 & 42.08\\
+A A$\to$B C & F & 53.71 & 1.761 & .659 & 20.29 & 53.96 & 24.79 & 37.50 & 80.83 & 24.58 & 85.83 & 55.42 & 42.71 & 64.58 & 11.25 & 28.33 & 82.29 & 100 & 60.42 & 53.12\\
+ & S & 73.97 & .821 & .386 & 9.22 & 85.83 & 42.92 & 80.62 & 74.79 & 57.08 & 89.58 & 83.33 & 60 & 82.08 & 64.38 & 82.29 & 97.29 & 100 & 39.79 & 69.58\\
+A A$\to$B T & F & 16.88 & 2.420 & .928 & 13.89 & 8.96 & 11.25 & 5.21 & 2.92 & 9.17 & 18.33 & 43.75 & 66.46 & 13.96 & 28.12 & 6.46 & 19.17 & 5.62 & 6.25 & 7.50\\
+ & S & 15.53 & 2.176 & .881 & 7.44 & 4.38 & 33.75 & 25.21 & 7.71 & 5.21 & 7.29 & 15.83 & 35.83 & 34.79 & 21.04 & 24.38 & 8.54 & 2.92 & 4.58 & 1.46\\
+\addlinespace[2.1pt]
+A A$\to$C V & F & 53.19 & 1.955 & .642 & 11.01 & 36.88 & 73.75 & 87.92 & 84.37 & 87.29 & 0 & 94.58 & 38.54 & 95.21 & 7.29 & 47.71 & 71.25 & 14.58 & 20.21 & 38.33\\
+ & S & 52.56 & 2.011 & .649 & 12.62 & 27.50 & 62.92 & 90.62 & 87.29 & 96.04 & 0 & 94.79 & 43.75 & 85 & 9.17 & 50.21 & 73.33 & 17.08 & .83 & 49.79\\
+A A$\to$C C & F & 38.82 & 2.896 & .844 & 27.98 & 37.29 & 26.25 & 8.12 & 26.04 & 32.92 & 3.54 & 44.58 & 31.67 & 79.38 & 17.50 & 17.50 & 49.58 & 99.38 & 46.04 & 62.50\\
+ & S & 51.31 & 1.894 & .650 & 16.20 & 44.58 & 57.08 & 32.71 & 25.42 & 58.33 & 4.38 & 45.63 & 25.62 & 51.88 & 70 & 66.88 & 77.08 & 99.58 & 76.67 & 33.75\\
+A A$\to$C T & F & 11.39 & 3.605 & .966 & 19.13 & 5.83 & 4.38 & 10 & .42 & 5.42 & .21 & 32.50 & 60.83 & 1.67 & 10.42 & 9.17 & 26.25 & 1.88 & 1.46 & .42\\
+ & S & 13.19 & 2.510 & .910 & 9.31 & 1.46 & 38.13 & 20 & 2.71 & .62 & 1.88 & 8.96 & 23.12 & 25.62 & 4.38 & 34.79 & 30 & .21 & 5.83 & .21\\
+\addlinespace[2.1pt]
+A B$\to$A V & F & 90.06 & .345 & .161 & 10.99 & 99.58 & 93.12 & 99.58 & 99.58 & 100 & 99.79 & 91.67 & 87.08 & 99.58 & 100 & 99.38 & 100 & 70 & 92.08 & 19.38\\
+ & S & 91.44 & .231 & .118 & 4.71 & 100 & 99.79 & 100 & 100 & 100 & 100 & 97.29 & 95.21 & 100 & 100 & 100 & 100 & 70.62 & 61.88 & 46.87\\
+A B$\to$A C & F & 40.57 & 3.011 & .809 & 22.12 & 41.87 & 18.33 & 28.54 & 69.79 & 2.50 & 64.17 & 74.17 & 10 & 25.21 & 12.92 & 38.33 & 62.92 & 99.79 & 39.38 & 20.62\\
+ & S & 57.47 & 1.214 & .572 & 14.79 & 51.46 & 36.25 & 76.25 & 65.62 & 20 & 80.42 & 75.62 & 15 & 67.08 & 36.04 & 72.92 & 71.88 & 100 & 58.33 & 35.21\\
+A B$\to$A T & F & 17.63 & 2.415 & .926 & 14.44 & 13.12 & 10.62 & 9.17 & 0 & .62 & .83 & 74.17 & 51.88 & 35.21 & 28.96 & 31.88 & 3.33 & 2.71 & .42 & 1.46\\
+ & S & 14.63 & 2.178 & .880 & 5.31 & 1.67 & 29.58 & 34.38 & 1.04 & .83 & 3.75 & 1.67 & 11.67 & 18.33 & .83 & 48.96 & 28.75 & 3.96 & 30.62 & 3.33\\
+\addlinespace[2.1pt]
+A C$\to$A V & F & 50.63 & 1.732 & .677 & 12.37 & 17.29 & 52.92 & 93.12 & 60 & 100 & 3.54 & 63.96 & 18.12 & 47.08 & 61.46 & 0 & 82.71 & 69.38 & 89.79 & 0\\
+ & S & 50.61 & 1.508 & .634 & 8.85 & 11.46 & 62.92 & 91.67 & 94.38 & 100 & .42 & 64.58 & 7.50 & 42.50 & 7.50 & 4.17 & 93.12 & 83.54 & 93.12 & 2.29\\
+A C$\to$A C & F & 49.53 & 1.725 & .722 & 23.87 & 47.08 & 14.17 & 53.96 & 71.87 & 15.21 & 12.50 & 56.04 & 48.33 & 74.79 & 11.25 & 49.58 & 54.79 & 98.75 & 95.62 & 38.96\\
+ & S & 56.24 & 1.343 & .591 & 16.37 & 55.21 & 37.29 & 50.62 & 76.67 & 43.54 & 1.04 & 56.88 & 39.58 & 69.17 & 53.75 & 74.58 & 74.38 & 100 & 96.88 & 13.96\\
+A C$\to$A T & F & 13.15 & 2.365 & .940 & 18.15 & 39.38 & 2.71 & 4.79 & 7.08 & 8.75 & 8.12 & 7.92 & 80.21 & 20.63 & 10 & .62 & 1.25 & .62 & 4.58 & .62\\
+ & S & 15.86 & 2.234 & .884 & 8.00 & 0 & 27.50 & 9.79 & 26.04 & 0 & 1.04 & 6.67 & 6.88 & 8.12 & 9.38 & 7.08 & 78.12 & 47.50 & 3.12 & 6.67\\
+\bottomrule\end{tabular*}\par}
+\par{\small The auxiliary analysis log called T temperature. We retain the frozen torque-channel designation. S-head accuracies and correct counts on fusion errors match the frozen records in both orders. No sensor-specific physical inference rests on that label.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S5}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S5\quad Proposals, gating and path differences}\par\smallskip
+Both paths share network features and maintain separate routing and gate histories. We compare raw proposals $d$ with gated decisions $g$. The path difference is S minus F. A gate increment compares $g$ with $d$ on the same path.\par
+\par\medskip{\sffamily\bfseries\color{teal}S5.1   Stage differences under equal setting weights (pp)}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{9}{12.6}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Term} & \textbf{Mean and SD} & \textbf{Fixed transfers, 95\% CI} & \textbf{Resampled transfers, 95\% CI}\\\midrule
+$\Delta g$ & +0.51418$\pm$0.33085 & {[}0.23905,0.85501{]} & {[}-0.22643,1.16709{]}\\
+$\Delta d$ & +0.71683$\pm$0.37545 & {[}0.40071,1.08448{]} & {[}-0.09058,1.43457{]}\\
+$G_S$ & +0.11046$\pm$0.04167 & {[}0.02465,0.19849{]} & {[}-0.00152,0.23813{]}\\
+$G_F$ & +0.31311$\pm$0.07499 & {[}0.19694,0.44142{]} & {[}0.13142,0.54562{]}\\
+$G_S-G_F$ & -0.20265$\pm$0.09855 & {[}-0.29751,-0.11461{]} & {[}-0.37700,-0.06118{]}\\
+\bottomrule\end{tabular*}\par}
+\par{\small The 5,000 paired resamples retain fold structure and share transfer weights across MCC5 orders. The transfer interval for the path difference includes zero. On SCARA, the initial advantage of S is smaller than its relative loss in gate increment.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S5.2   Decision regions and consequences of rejection}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.6}{11.8}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Path} & \textbf{Agreement} & \textbf{Accepted} & \textbf{Rejected} & \textbf{Errors avoided} & \textbf{Corrections blocked}\\\midrule
+H F & 370384 / 280541 & 60542 / 38930 & 1074 / 404 & 618 & 404\\
+H S & 372016 / 286042 & 59101 / 43002 & 883 / 414 & 419 & 414\\
+\addlinespace[2.1pt]
+SCARA F & 151342 / 144743 & 26492 / 21191 & 2166 / 48 & 2107 & 48\\
+SCARA S & 159883 / 149312 & 19238 / 17067 & 879 / 140 & 727 & 140\\
+\addlinespace[2.1pt]
+MCC-R F & 27054 / 22755 & 1707 / 799 & 39 / 13 & 21 & 13\\
+MCC-R S & 26752 / 22650 & 1984 / 930 & 64 / 20 & 42 & 20\\
+\addlinespace[2.1pt]
+MCC-A F & 27704 / 24321 & 1060 / 530 & 36 / 12 & 21 & 12\\
+MCC-A S & 27481 / 24271 & 1264 / 641 & 55 / 19 & 30 & 19\\
+\bottomrule\end{tabular*}\par}
+\par{\small The three regions give evaluations / correct raw proposals. The last columns count harms prevented and corrections lost by rejecting a challenge. H denotes HUSTmotor.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S5.3   Which proposals challenge fusion?}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.7}{12}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Challenger} & \textbf{HUST} & \textbf{SCARA} & \textbf{MCC5-R} & \textbf{MCC5-A} & \textbf{M4 (pp)}\\\midrule
+Neither & 350641/0 & 149598/0 & 25990/0 & 26978/0 & 0\\
+F only & 21375/+1441 & 10285/-1168 & 762/+20 & 503/+47 & -0.02067\\
+S only & 19743/+7483 & 1744/+168 & 1064/+32 & 726/+27 & +0.50759\\
+Both & 40241/+450 & 18373/+65 & 984/-5 & 593/-4 & +0.02726\\
+\bottomrule\end{tabular*}\par}
+\par{\small Entries give counts / net correct changes. Contributions use full task denominators. These regions depend on actual proposals. The comparison does not swap gates on fixed proposals.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S5.4   Class examples and fixed-transfer paired intervals}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.2}{11.6}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Case} & \textbf{Eval./windows} & \textbf{$d_F$$\to$$g_F$} & \textbf{$d_S$$\to$$g_S$} & \textbf{Gap (pp)} & \textbf{95\% CI}\\\midrule
+R A$\to$C W-H & 480/32 & 256$\to$256 & 147$\to$149 & -22.292 & {[}-34.792,-4.578{]}\\
+A A$\to$C W-H & 480/32 & 261$\to$262 & 230$\to$230 & -6.667 & {[}-23.750,13.958{]}\\
+SCARA 6$\to$0 HNJ & 3750/50 & 3068$\to$3068 & 1804$\to$1802 & -33.760 & {[}-44.213,-21.838{]}\\
+HUST 20$\to$5 UNBAL & 6000/80 & 2631$\to$2608 & 1609$\to$1607 & -16.683 & {[}-22.900,-10.550{]}\\
+HUST 10$\to$30 MISAL & 6000/80 & 5379$\to$5391 & 4928$\to$4975 & -6.933 & {[}-10.667,-3.016{]}\\
+SCARA 9$\to$0 Normal & 3750/50 & 2650$\to$2658 & 3490$\to$3492 & +22.240 & {[}15.546,30.800{]}\\
+\bottomrule\end{tabular*}\par}
+\par{\small Arrows join correct counts before and after gating. W-H is high-level winding fault. The last row is the largest observed path gain and has no independent validation.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S6}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S6\quad Direction and physical meaning of fault confusions}\par\smallskip
+Chen et al. (arXiv:2601.02278v2, pp. 5--9, Tables 5 and 6) specify raceway widths of 0.2 and 0.6 mm at a common depth of 0.5 mm. Winding levels refer to circulating currents equivalent to 5\% and 10\% of rated phase current. They do not specify the fraction of shorted turns.\par
+\par{\small Only inner, outer and winding pairs support directional severity counts. Remaining fault confusions retain the recorded cross-family and unresolved (U) groups. We withhold severity interpretations for static eccentricity and rolling elements because the label mapping is incomplete. Misses are separate.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S6.1   Confusion partition and other diagnostic errors}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.7}{11}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+\textbf{Order and method} & \textbf{H$\to$L} & \textbf{L$\to$H} & \textbf{Cross} & \textbf{U} & \textbf{All FC} & \textbf{Miss} & \textbf{False alarm}\\\midrule
+R Tent & 461 & 1083 & 2517 & 726 & 4787 & 356 & 512\\
+R R1 & 468 & 1014 & 2461 & 615 & 4558 & 379 & 469\\
+R G13 & 470 & 1067 & 2325 & 624 & 4486 & 374 & 365\\
+R P3-C0 & 567 & 1020 & 2192 & 566 & 4345 & 315 & 359\\
+R S-base & 607 & 1039 & 2256 & 556 & 4458 & 282 & 438\\
+R R08 & 622 & 1021 & 2209 & 543 & 4395 & 241 & 433\\
+R Final & 634 & 996 & 2153 & 531 & 4314 & 244 & 428\\
+\addlinespace[2.1pt]
+A Tent & 464 & 1248 & 1508 & 740 & 3960 & 72 & 354\\
+A R1 & 503 & 1141 & 1444 & 545 & 3633 & 80 & 283\\
+A G13 & 442 & 1186 & 1490 & 526 & 3644 & 88 & 196\\
+A P3-C0 & 484 & 1166 & 1406 & 478 & 3534 & 66 & 191\\
+A S-base & 520 & 1208 & 1388 & 445 & 3561 & 55 & 242\\
+A R08 & 513 & 1197 & 1359 & 428 & 3497 & 42 & 235\\
+A Final & 531 & 1164 & 1347 & 423 & 3465 & 39 & 228\\
+\bottomrule\end{tabular*}\par}
+\par{\small Each order contains 26,880 fault and 1,920 normal evaluations. Confirmed H and L each have 5,760 evaluations. Final denotes CPER-TTA.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S6.2   Within-family counts (high to low / low to high)}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.6}{10.7}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\textbf{Order and method} & \textbf{Inner} & \textbf{Outer} & \textbf{Winding}\\\midrule
+R Tent & 1/6 & 3/0 & 457/1077\\
+R R1 & 3/5 & 3/0 & 462/1009\\
+R G13 & 8/18 & 3/0 & 459/1049\\
+R P3-C0 & 7/19 & 3/0 & 557/1001\\
+R S-base & 1/21 & 4/1 & 602/1017\\
+R R08 & 1/22 & 4/1 & 617/998\\
+R Final & 1/22 & 4/1 & 629/973\\
+\addlinespace[2.1pt]
+A Tent & 1/0 & 1/0 & 462/1248\\
+A R1 & 1/0 & 1/0 & 501/1141\\
+A G13 & 0/1 & 1/0 & 441/1185\\
+A P3-C0 & 0/1 & 2/0 & 482/1165\\
+A S-base & 0/0 & 1/0 & 519/1208\\
+A R08 & 0/0 & 1/0 & 512/1197\\
+A Final & 0/0 & 2/0 & 529/1164\\
+\bottomrule\end{tabular*}\par}
+\par\medskip{\sffamily\bfseries\color{teal}S6.3   Change in downgrade rate (second minus first, pp)}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.5}{11}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Contrast} & \textbf{Order} & \textbf{Change} & \textbf{Fixed transfers, 95\% CI} & \textbf{Resampled transfers, 95\% CI}\\\midrule
+Tent$\to$Final & R & +3.0035 & {[}0.6406,5.4340{]} & {[}-2.6389,9.4449{]}\\
+ & A & +1.1632 & {[}-3.4722,4.7396{]} & {[}-7.3976,8.0734{]}\\
+G13$\to$S-base & R & +2.3785 & {[}0.2778,4.4792{]} & {[}-1.2153,6.7882{]}\\
+ & A & +1.3542 & {[}-1.1285,3.6636{]} & {[}-2.0842,4.9306{]}\\
+P3-C0$\to$Final & R & +1.1632 & {[}-0.2778,2.7257{]} & {[}-1.0243,3.3333{]}\\
+ & A & +0.8160 & {[}-1.1458,2.5347{]} & {[}-1.9792,3.4028{]}\\
+\bottomrule\end{tabular*}\par}
+\par{\small With transfers fixed, the random-order interval against Tent lies above zero. Both intervals include zero under transfer resampling.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S7}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S7\quad Severity by transfer and training seed}\par\smallskip
+Each level per row has 480 evaluations of 32 physical windows, with 96 evaluations per training seed. Pairs give downgrades / upgrades and recalls give high / low. Seed counts run from 0 to 4.\par
+\par\medskip{\sffamily\bfseries\color{teal}S7.1   Bidirectional errors, recall and affected windows for CPER-TTA}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.1}{11.1}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{Order, transfer, family} & \textbf{Errors} & \textbf{Recall (\%)} & \textbf{Windows} & \textbf{Downgrades by seed} & \textbf{Upgrades by seed}\\\midrule
+R A$\to$B Inner & 0/16 & 100/91.250 & 0/8 & 0,0,0,0,0 & 0,3,4,6,3\\
+R A$\to$B Outer & 0/1 & 96.667/73.125 & 0/1 & 0,0,0,0,0 & 1,0,0,0,0\\
+R A$\to$B Winding & 129/234 & 54.583/37.292 & 28/28 & 31,41,18,12,27 & 37,41,52,61,43\\
+\addlinespace[2.1pt]
+R A$\to$C Inner & 0/5 & 91.667/91.042 & 0/4 & 0,0,0,0,0 & 0,1,0,0,4\\
+R A$\to$C Outer & 0/0 & 0.208/95.208 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+R A$\to$C Winding & 339/105 & 28.125/71.042 & 32/23 & 60,74,52,67,86 & 16,22,30,25,12\\
+\addlinespace[2.1pt]
+R B$\to$A Inner & 0/0 & 99.375/99.792 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+R B$\to$A Outer & 0/0 & 98.750/96.042 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+R B$\to$A Winding & 108/283 & 73.750/41.042 & 27/32 & 46,10,24,12,16 & 27,80,41,73,62\\
+\addlinespace[2.1pt]
+R C$\to$A Inner & 1/1 & 98.125/96.875 & 1/1 & 0,0,0,0,1 & 0,0,0,0,1\\
+R C$\to$A Outer & 4/0 & 4.167/83.750 & 3/0 & 1,3,0,0,0 & 0,0,0,0,0\\
+R C$\to$A Winding & 53/351 & 86.042/23.333 & 22/31 & 19,6,9,15,4 & 53,82,77,64,75\\
+\addlinespace[2.1pt]
+A A$\to$B Inner & 0/0 & 100/100 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A A$\to$B Outer & 0/0 & 100/98.750 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A A$\to$B Winding & 144/238 & 68.958/48.333 & 22/31 & 42,44,15,8,35 & 36,30,59,73,40\\
+\addlinespace[2.1pt]
+A A$\to$C Inner & 0/0 & 97.292/99.792 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A A$\to$C Outer & 0/0 & 0/99.792 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A A$\to$C Winding & 268/144 & 44.167/66.042 & 29/24 & 38,50,34,72,74 & 24,47,25,27,21\\
+\addlinespace[2.1pt]
+A B$\to$A Inner & 0/0 & 100/100 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A B$\to$A Outer & 0/0 & 100/99.583 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A B$\to$A Winding & 114/353 & 76.250/26.458 & 27/32 & 61,0,29,11,13 & 40,90,63,84,76\\
+\addlinespace[2.1pt]
+A C$\to$A Inner & 0/0 & 99.167/100 & 0/0 & 0,0,0,0,0 & 0,0,0,0,0\\
+A C$\to$A Outer & 2/0 & 1.042/96.250 & 2/0 & 0,1,1,0,0 & 0,0,0,0,0\\
+A C$\to$A Winding & 3/429 & 99.375/10.625 & 3/32 & 3,0,0,0,0 & 80,91,89,80,89\\
+\bottomrule\end{tabular*}\par}
+\par\medskip{\sffamily\bfseries\color{teal}S7.2   Paired transitions and destinations}\par
+\par{\small Each cell gives additions (windows) / removals (windows), then recovered / still incorrect among removals. A window may appear in both sets.\par}
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.2}{11.3}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Order and contrast} & \textbf{High to low} & \textbf{Low to high}\\\midrule
+R Tent$\to$R1 & +51(33)/-44(31)\enspace / \enspace 43/1 & +25(23)/-94(39)\enspace / \enspace 92/2\\
+R R1$\to$S-base & +267(66)/-128(51)\enspace / \enspace 126/2 & +169(68)/-144(52)\enspace / \enspace 136/8\\
+R S-base$\to$R08 & +21(18)/-6(5)\enspace / \enspace 6/0 & +9(9)/-27(19)\enspace / \enspace 27/0\\
+R R08$\to$Final & +20(17)/-8(7)\enspace / \enspace 8/0 & +4(4)/-29(19)\enspace / \enspace 28/1\\
+R P3-C0$\to$Final & +137(67)/-70(54)\enspace / \enspace 70/0 & +85(55)/-109(59)\enspace / \enspace 96/13\\
+R G13$\to$S-base & +225(73)/-88(62)\enspace / \enspace 88/0 & +136(69)/-164(69)\enspace / \enspace 150/14\\
+R Tent$\to$Final & +318(77)/-145(53)\enspace / \enspace 143/2 & +165(69)/-252(60)\enspace / \enspace 241/11\\
+\addlinespace[2.1pt]
+A Tent$\to$R1 & +78(46)/-39(26)\enspace / \enspace 39/0 & +40(18)/-147(58)\enspace / \enspace 147/0\\
+A R1$\to$S-base & +181(61)/-164(57)\enspace / \enspace 164/0 & +181(60)/-114(55)\enspace / \enspace 111/3\\
+A S-base$\to$R08 & +2(2)/-9(8)\enspace / \enspace 9/0 & +5(5)/-16(12)\enspace / \enspace 16/0\\
+A R08$\to$Final & +21(17)/-3(3)\enspace / \enspace 3/0 & +3(3)/-36(21)\enspace / \enspace 36/0\\
+A P3-C0$\to$Final & +99(55)/-52(33)\enspace / \enspace 52/0 & +99(52)/-101(51)\enspace / \enspace 98/3\\
+A G13$\to$S-base & +166(69)/-88(50)\enspace / \enspace 88/0 & +158(61)/-136(58)\enspace / \enspace 133/3\\
+A Tent$\to$Final & +246(66)/-179(53)\enspace / \enspace 179/0 & +172(55)/-256(68)\enspace / \enspace 251/5\\
+\bottomrule\end{tabular*}\par}
+\par{\small For example, on random streams 109 upgrades disappear from P3-C0 to Final. Only 96 recover the correct label and 13 change to another error.\par}
+\clearpage
+{\sffamily\bfseries\color{deep}CPER-TTA\quad / \quad SUPPLEMENTARY MATERIAL\hfill MULTIMODAL ONLINE TEST-TIME ADAPTATION\quad / \quad S8}\par{\color{teal}\hrule height 1pt}\vspace{7pt}
+{\sffamily\Large\bfseries S8\quad Stream order, local failures and verification scope}\par\smallskip
+Matching MCC5 by physical window yields 60 task pairs and 28,800 evaluation pairs on 1,440 distinct windows. The frozen classifier agrees on every pair.\par
+\par\medskip{\sffamily\bfseries\color{teal}S8.1   From random to time-aligned order}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{9}{12.8}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Method} & \textbf{Correct to wrong} & \textbf{Wrong to correct} & \textbf{Net correct} & \textbf{Macro recall change (pp)}\\\midrule
+Tent & 886 & 2155 & +1269 & +4.4063\\
+R1 & 904 & 2314 & +1410 & +4.8958\\
+G13 & 943 & 2240 & +1297 & +4.5035\\
+P3-C0 & 907 & 2135 & +1228 & +4.2639\\
+S-base & 902 & 2222 & +1320 & +4.5833\\
+R08 & 883 & 2178 & +1295 & +4.4965\\
+Final & 865 & 2119 & +1254 & +4.3542\\
+\bottomrule\end{tabular*}\par}
+\par{\small For Final, 25,324 predictions agree and 492 pairs disagree with both labels wrong. Transfer A to C contributes 448 of 1,254 additional correct evaluations. Batch context and accumulated history change together.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S8.2   Winding severity trade-offs on transfer A to C}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.6}{11}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\textbf{Order and method} & \textbf{H$\to$L} & \textbf{L$\to$H} & \textbf{High recall (\%)} & \textbf{Low recall (\%)}\\\midrule
+R Tent & 164 & 217 & 65.208 & 52.083\\
+R R1 & 148 & 204 & 68.542 & 55.208\\
+R G13 & 215 & 156 & 53.333 & 63.542\\
+R P3-C0 & 304 & 98 & 35.417 & 75.833\\
+R S-base & 322 & 143 & 31.042 & 62.708\\
+R R08 & 329 & 127 & 30.000 & 66.250\\
+R Final & 339 & 105 & 28.125 & 71.042\\
+\addlinespace[2.1pt]
+A Tent & 115 & 268 & 76.042 & 43.333\\
+A R1 & 131 & 228 & 72.708 & 51.667\\
+A G13 & 218 & 170 & 54.583 & 63.750\\
+A P3-C0 & 273 & 124 & 43.125 & 73.333\\
+A S-base & 250 & 191 & 47.917 & 56.250\\
+A R08 & 251 & 178 & 47.708 & 58.958\\
+A Final & 268 & 144 & 44.167 & 66.042\\
+\bottomrule\end{tabular*}\par}
+\par{\small For high-level outer-race faults on this transfer, random order yields one correct label, one miss and 478 confusions with other faults. Aligned order yields 480 such confusions. Neither order yields a downgrade.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S8.3   SCARA error destinations at 6 to 0 kg}\par
+{\par\setlength{\tabcolsep}{1.1pt}\fontsize{8.8}{12}\selectfont\renewcommand{\arraystretch}{1.0}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\textbf{True label} & \textbf{Method} & \textbf{Pred. SNJ} & \textbf{Pred. HNJ} & \textbf{Pred. normal} & \textbf{Pred. BF}\\\midrule
+HNJ & P3-C0 & 615 & 3063 & 0 & 72\\
+HNJ & Final & 1893 & 1798 & 0 & 59\\
+\addlinespace[2.1pt]
+BF & Tent & 0 & 0 & 2 & 3748\\
+BF & Final & 0 & 16 & 116 & 3618\\
+\bottomrule\end{tabular*}\par}
+\par{\small Each row covers 3,750 evaluations of 50 physical windows. The comparators differ by case. Neither case enters MCC5 severity counts.\par}
+\par\medskip{\sffamily\bfseries\color{teal}S8.4   Evidence and replay boundaries}\par
+\par{\small The analysis covers 1,920 tasks and 669,600 evaluations. Recomputing the linear heads on stored features reproduced the top two labels. Recall, confusion matrices and calibration summaries were checked from records for all tasks. A separate trajectory reconstruction checked proposals and gating on four tasks (1,640 windows). This check did not retrain from raw signals or test a self-contained replay on a new machine.\par}
+\end{document}
