@@ -43,10 +43,10 @@ Bearing studies show how the diagnostic value of a vibration trace depends on si
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{Motivation-EN.pdf}
-\caption{From modality differences to error consequences. (a) Frozen vibration minus audio recall across 12 HUSTmotor transfers. (b) On MCC5-R, transfer A to C, the mean gain over G13 hides opposing shifts in the two winding severity classes. (c) Paired transitions into and out of missed detection across all four settings. Only 213 of the 306 former misses receive the correct fault label.}\label{fig:mot}
+\caption{Modality differences, adaptation gains and diagnostic errors. (a) Mean vibration minus acoustic recall across 12 HUSTmotor transfers with frozen models. (b) On the fixed mixed-class SCARA stream, Tent raises macro recall but lowers screw-nut jam recall for the 3 to 0 kg transfer. (c) Predictions that change from correct to incorrect for this fault, grouped by the new diagnosis. The counts exclude recoveries.}\label{fig:mot}
 \end{figure*}
 
-On the fixed mixed SCARA stream, Tent \cite{tent} improves macro recall over the frozen model in all 12 transfers, yet at least one class declines in 11. From 3 to 0 kg, mean recall rises 30.86 pp while screw-nut jam recall falls 50.24 pp. Of 638 newly incorrect screw-nut decisions, 636 name the spline nut and two indicate missing balls. A class loss can thus concentrate in one competing diagnosis. Fig.~\ref{fig:mot}(b) shows a related trade-off between winding severities. Panel (c) separates recovery of the correct class from a switch to another wrong class.
+On the fixed mixed-class SCARA stream, Tent \cite{tent} improves macro recall over the frozen model on all 12 transfers, yet at least one class loses recall on 11. As the load drops from 3 to 0 kg, macro recall rises 30.86 pp while screw-nut jam recall falls 50.24 pp (Fig.~\ref{fig:mot}(b)). Of the 638 screw-nut jam predictions that change from correct to incorrect, 636 become spline-nut jam and two become missing balls (Fig.~\ref{fig:mot}(c)). None becomes normal. The concentration of errors in one competing diagnosis motivates comparing the evidence for specific pairs of classes.
 
 Our core comparator, G13, lets a modality-based proposal (D5) challenge the fusion winner. If they disagree, a gate can accept or veto the challenge. In 576,484 of 669,600 evaluations the two labels already coincide, so either choice returns the same label. Even then, individual sensors may favor the second-ranked fusion class. P3-C0 asks whether their relative support for that specific alternative is strong enough to change the diagnosis, without feeding the change back into training.
 
@@ -86,7 +86,7 @@ We record $\hat{\boldsymbol y}_k$ before applying $U$. Batch normalization (BN) 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{G13-EN.pdf}
-\caption{P3-C0 on a mixed-class stream. (a) All heads read the same features. (b) The raw D5 proposal determines the path. A veto by G13 ends the decision. On agreement, the second class must overcome the fusion lead and a margin of 0.1. Counts pool the four settings. (c) The two optimizers and the history use pre-update outputs after prediction.}\label{fig:net}
+\caption{Online decisions in P3-C0. (a) Each encoder supplies the fusion classifier and two frozen modality heads in one pass. (b) When the raw proposal disagrees with fusion, the gate makes the final choice. (c) Only raw agreements enter review. The fusion runner-up replaces the winner if its history-weighted support exceeds the fusion lead by more than 0.1. Both optimizers and the histories use pre-update outputs after predictions are saved.}\label{fig:net}
 \end{figure*}
 
 \section{P3-C0: Selective Review of Agreement}
@@ -156,7 +156,7 @@ Unlike the routing weights $w_{k,m}$ in (\ref{eq:route}), these weights affect a
 The acceptance test uses an absolute gap. For $q_k\ge c_i$, the proposal passes even with zero support. Otherwise the minimum support is $(c_i-q_k)/(1-q_k)$. Entropy ties use the mixture, $E_i=D_i$ keeps fusion, and $J_i=c_i$ accepts D5. Update disagreement and support history after each prediction batch, including batches without gradient updates. The decision module stores probabilities and support accumulators in CPU FP32. Disagreement smoothing and the NumPy acceptance test use FP64 arithmetic in part.
 
 \subsection{Reviewing a shared decision with S-heads}
-Let $t_i$ be the second-ranked fusion class, obtained by excluding $a_i$ and breaking ties by the lowest index. Define the review region by the \emph{raw} proposal, $\Omega_0=\{i:b_i=a_i\}$. If $b_i\ne a_i$ and G13 returns $a_i$, the window is still outside $\Omega_0$. Thus review can add corrections but cannot reverse mistakes made by accepting a challenge.
+In Fig.~\ref{fig:net}(c), $t_i$ is the highest-ranked fusion class after excluding $a_i$, with ties broken by the lowest index. Define the review region by the \emph{raw} proposal, $\Omega_0=\{i:b_i=a_i\}$. If $b_i\ne a_i$ and G13 returns $a_i$, the window is still outside $\Omega_0$. Thus review can add corrections but cannot reverse mistakes made by accepting a challenge.
 
 For each modality let $H_{k-1,m}$ count past agreements between the S-head and fusion winners over the $n_{k-1}$ windows already scored. Both counts start at zero in each task. The C8 rule uses smoothed agreement rates
 \begin{equation}\label{eq:c8}
@@ -376,7 +376,7 @@ SCARA & Spline jam & 97.460 & 97.473 & 97.211\\
 \subsection{Class-specific effects and error consequences}
 In Table~\ref{tab:class}, review raises BROKEN recall but lowers UNBAL recall. On SCARA, healthy recall improves and both jam classes decline. In the 3-to-0 kg transfer, screw-nut jams diagnosed as spline-nut jams rise from 601 to 794 paired evaluations and screw-nut recall falls 5.2 pp. Of the 26 transfer--order cells that improve overall, 20 lose recall on at least one fault. The largest local loss is 17.9167 pp for \texttt{winding\_H} on MCC5-R, $\mathrm{A}\to\mathrm{C}$.
 
-\subhead{Reference and scale of harm} With BN-only as the common reference, $H_{\max}$ falls from 2.7604 pp for G13 to 2.2917 pp for P3-C0. The paired interval for the difference is wide ($-2.7083$ to $+4.9479$ pp). With G13 itself as reference, $H_{\max}$ is 4.0104 pp. In Fig.~\ref{fig:mot}(b), the mean rises 0.5972 pp while winding H recall falls from 53.3333\% to 35.4167\% and winding L gains 12.2917 pp. A smaller point estimate against BN-only offers no protection on an individual transfer.
+\subhead{Reference and scale of harm} With BN-only as the common reference, $H_{\max}$ falls from 2.7604 pp for G13 to 2.2917 pp for P3-C0. The paired interval for the difference is wide ($-2.7083$ to $+4.9479$ pp). With G13 itself as reference, $H_{\max}$ is 4.0104 pp. On MCC5-R, transfer $\mathrm{A}\to\mathrm{C}$, P3-C0 gains 0.5972 pp in macro recall over G13 (Table~\ref{tab:dir}) while winding H recall falls from 53.3333\% to 35.4167\% and winding L gains 12.2917 pp. A smaller point estimate against BN-only offers no protection on an individual transfer.
 
 % Stage 10G-Final B1 and paired transition matrices, G13 as the starting method, each row as the destination.
 \begin{table*}[!t]
@@ -420,7 +420,7 @@ FN and FC count misses and fault-type confusions among 360,000, 135,000, 26,880 
 
 \subhead{Consequences of review (RQ3)} Table~\ref{tab:risk} pairs decisions by task, stream and original window. Relative to G13, P3-C0 reduces missed faults by 76 and type confusions by 1,923, while adding 218 false alarms. HUSTmotor alone adds 414 false alarms. The other three settings reduce false alarms by 185, 6 and 5. Equal weighting therefore lowers the mean FAR from 14.4373\% to 14.3350\% even as the pooled count rises. Fault macro recall rises from 83.8346\% to 84.2181\% and macro F1 from 82.5313\% to 82.9517\%.
 
-\subhead{Where misses go} Of 4,460 G13 misses, 4,154 persist, 213 become correct diagnoses and 93 become type confusions. Another 78 correct fault decisions and 152 type confusions become misses (Fig.~\ref{fig:mot}(c)). This leaves 4,384 misses. The paired 95\% interval for the net change includes zero. Even within a fault, the two outcomes can diverge. HUSTmotor MISAL recall rises 0.9306 pp while misses increase by 40.
+\subhead{Where misses go} Of 4,460 G13 misses across the four settings, 4,154 persist. Of the 306 faults now detected, 213 receive the correct diagnosis and 93 become type confusions. Another 78 correct fault decisions and 152 type confusions become misses. This leaves 4,384 misses. The paired 95\% interval for the net change includes zero. Even within a fault, the two outcomes can diverge. HUSTmotor MISAL recall rises 0.9306 pp while misses increase by 40.
 
 \subhead{Effect of the gate} Relative to R1+D5, G13 reduced type confusions by 196, 76, 9 and 10 in table order. Misses fell by 2 and 32 on the two dual-modal systems but rose by 2 and 1 on the two MCC5 orders. On SCARA, 52 misses became correct diagnoses and 1 became a type confusion. Conversely, 13 correct fault diagnoses and 8 type confusions became misses.
 
